@@ -4,53 +4,59 @@
 public class PlayerMovement : MonoBehaviour
 {
     public float moveSpeed = 5f;
-    [Range(0.01f, 1f)] public float rotationSmooth = 0.15f;
     public float gravity = 20f;
-    public float stickToGroundForce = 10f;
 
     private CharacterController controller;
-    private Vector3 moveInput = Vector3.zero;
-    private Vector3 lastMoveDirection = Vector3.forward;  // 新增：记住最后一次移动方向
+    private Vector3 moveInput;
     private Vector3 velocity;
 
     void Awake()
     {
         controller = GetComponent<CharacterController>();
+        // 强制确保鼠标不会被物理锁定在中心
+        Cursor.lockState = CursorLockMode.Confined;
+        Cursor.visible = false;
     }
 
     void Update()
     {
-        float moveX = Input.GetAxisRaw("Horizontal");
-        float moveZ = Input.GetAxisRaw("Vertical");
-        moveInput = new Vector3(moveX, 0f, moveZ);
+        // 1. 移动输入
+        moveInput = new Vector3(Input.GetAxisRaw("Horizontal"), 0f, Input.GetAxisRaw("Vertical")).normalized;
 
-        // 关键修复：只要有输入就更新 lastMoveDirection，松手时保持最后方向
-        if (moveInput.sqrMagnitude > 0.01f)
+        // 2. 只有当鼠标在屏幕内移动时才处理旋转
+        RotatePlayerToMouse();
+
+        // 调试用：如果按 R 键可以重置鼠标状态
+        if (Input.GetKeyDown(KeyCode.R))
         {
-            moveInput.Normalize();
-            lastMoveDirection = moveInput;  // 记住最后一次有效方向
+            Cursor.lockState = CursorLockMode.Confined;
         }
-        // 松手时 moveInput 保持为 zero，但 lastMoveDirection 不变！
+    }
+
+    void RotatePlayerToMouse()
+    {
+        // 直接使用屏幕坐标，即使鼠标没被显示也能获取位置
+        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+        Plane groundPlane = new Plane(Vector3.up, transform.position);
+
+        if (groundPlane.Raycast(ray, out float hitDist))
+        {
+            Vector3 targetPoint = ray.GetPoint(hitDist);
+            Vector3 lookDir = targetPoint - transform.position;
+            lookDir.y = 0;
+
+            if (lookDir.sqrMagnitude > 0.01f)
+            {
+                transform.rotation = Quaternion.LookRotation(lookDir);
+            }
+        }
     }
 
     void FixedUpdate()
     {
-        // 移动
         Vector3 motion = moveInput * moveSpeed;
-
-        // 转向：永远面向最后一次移动的方向（松手也不乱转！）
-        if (moveInput.sqrMagnitude > 0.01f)  // 只有在移动时才实时转向
-        {
-            Quaternion targetRotation = Quaternion.LookRotation(moveInput);
-            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSmooth);
-        }
-        // 松手时什么都不做，角色保持最后面向的方向！！！
-
-        // 重力贴地
-        if (controller.isGrounded && velocity.y < 0)
-            velocity.y = -stickToGroundForce;
-        else
-            velocity.y -= gravity * Time.fixedDeltaTime;
+        if (controller.isGrounded && velocity.y < 0) velocity.y = -2f;
+        else velocity.y -= gravity * Time.fixedDeltaTime;
 
         motion.y = velocity.y;
         controller.Move(motion * Time.fixedDeltaTime);
