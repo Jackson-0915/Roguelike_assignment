@@ -134,6 +134,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: NHP_Rock_Wall_B1_01
       objectReference: {fileID: 0}
+    - target: {fileID: 5120199697915644705, guid: 34ee05c16e142c845bd71ecdc9d51bc2, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5120199697915644705, guid: 34ee05c16e142c845bd71ecdc9d51bc2, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 8166648624064100658, guid: 34ee05c16e142c845bd71ecdc9d51bc2, type: 3}
       propertyPath: m_RootOrder
       value: 6
@@ -181,7 +189,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5120199697915644705, guid: 34ee05c16e142c845bd71ecdc9d51bc2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 135674755}
   m_SourcePrefab: {fileID: 100100000, guid: 34ee05c16e142c845bd71ecdc9d51bc2, type: 3}
 --- !u!4 &6107444 stripped
 Transform:
@@ -192,6 +203,11 @@ Transform:
 Transform:
   m_CorrespondingSourceObject: {fileID: 4297254308915038173, guid: 556cc4aabb9e8264bbfbd42442b37575, type: 3}
   m_PrefabInstance: {fileID: 4297254308920250508}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &14653943 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+  m_PrefabInstance: {fileID: 302735393}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &27086822
 GameObject:
@@ -370,6 +386,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4a56fd9d774d8104bb3c82c3be7c4407, type: 3}
+--- !u!1 &39017926 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+  m_PrefabInstance: {fileID: 1414385524}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &43371722
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -391,12 +412,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_Round_A1_01 (6)
       objectReference: {fileID: 0}
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 7879107133653114084, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_RootOrder
@@ -445,7 +470,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1364517633}
   m_SourcePrefab: {fileID: 100100000, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
 --- !u!1001 &48048042
 PrefabInstance:
@@ -460,12 +488,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (25)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_RootOrder
@@ -514,7 +546,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 499830125}
   m_SourcePrefab: {fileID: 100100000, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
 --- !u!4 &48048043 stripped
 Transform:
@@ -534,12 +569,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (26)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_RootOrder
@@ -588,12 +627,20 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 363351217}
   m_SourcePrefab: {fileID: 100100000, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
 --- !u!4 &49164824 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
   m_PrefabInstance: {fileID: 49164823}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &49243850 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+  m_PrefabInstance: {fileID: 2034420776}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &50660944
 PrefabInstance:
@@ -907,12 +954,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (10)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_RootOrder
@@ -961,7 +1012,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 458862225}
   m_SourcePrefab: {fileID: 100100000, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
 --- !u!4 &77684329 stripped
 Transform:
@@ -986,12 +1040,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (2)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_RootOrder
@@ -1040,7 +1098,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 530711229}
   m_SourcePrefab: {fileID: 100100000, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
 --- !u!4 &81101916 stripped
 Transform:
@@ -1283,6 +1344,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9ebd4ba20a00e034caede48101ed8b99, type: 3}
+--- !u!1 &111414468 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+  m_PrefabInstance: {fileID: 1459008641}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &112222950
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1339,10 +1405,21 @@ PrefabInstance:
       propertyPath: m_Name
       value: NHP_Rock_Wall_A2_02
       objectReference: {fileID: 0}
+    - target: {fileID: 4128053280234271228, guid: 45a67007d9d6bd84a8acb1d68381d843, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4128053280234271228, guid: 45a67007d9d6bd84a8acb1d68381d843, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4128053280234271228, guid: 45a67007d9d6bd84a8acb1d68381d843, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 331856134}
   m_SourcePrefab: {fileID: 100100000, guid: 45a67007d9d6bd84a8acb1d68381d843, type: 3}
 --- !u!4 &112222951 stripped
 Transform:
@@ -1380,12 +1457,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_Round_A1_01 (8)
       objectReference: {fileID: 0}
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 7879107133653114084, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_RootOrder
@@ -1434,7 +1515,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2026297573}
   m_SourcePrefab: {fileID: 100100000, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
 --- !u!1 &133704846
 GameObject:
@@ -1542,6 +1626,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &135674751 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5120199697915644705, guid: 34ee05c16e142c845bd71ecdc9d51bc2, type: 3}
+  m_PrefabInstance: {fileID: 6107443}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &135674755
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 135674751}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 1.6700001, y: 1.074, z: 0.90200007}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.22700001, y: 1.074, z: -0.303}
+  m_TimeToStationary: 0.2
+--- !u!1 &140723227 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4966641672185121260, guid: dbca9b90c70334848af8ca51d9155ed7, type: 3}
+  m_PrefabInstance: {fileID: 995255057}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &150769330 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+  m_PrefabInstance: {fileID: 1249079606}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &166090090 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1733073147326416672, guid: 4a56fd9d774d8104bb3c82c3be7c4407, type: 3}
@@ -1649,6 +1764,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 84c8822dc628a4b48acb870efaf1d517, type: 3}
+--- !u!1 &183947856 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+  m_PrefabInstance: {fileID: 898822935}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &199289469
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1719,12 +1839,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (29)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_RootOrder
@@ -1777,7 +1901,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 497199388}
   m_SourcePrefab: {fileID: 100100000, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
 --- !u!4 &201430599 stripped
 Transform:
@@ -1958,8 +2085,12 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_02
       objectReference: {fileID: 0}
     - target: {fileID: 4850238123456093953, guid: f09699851b2be884e9d442cff2397e7e, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4850238123456093953, guid: f09699851b2be884e9d442cff2397e7e, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8436605740344323346, guid: f09699851b2be884e9d442cff2397e7e, type: 3}
       propertyPath: m_RootOrder
@@ -2008,7 +2139,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4850238123456093953, guid: f09699851b2be884e9d442cff2397e7e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1289053030}
   m_SourcePrefab: {fileID: 100100000, guid: f09699851b2be884e9d442cff2397e7e, type: 3}
 --- !u!4 &224132491 stripped
 Transform:
@@ -2210,6 +2344,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &250270816 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+  m_PrefabInstance: {fileID: 1391795223}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &254757237
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2378,6 +2517,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1733073147326416672, guid: 4a56fd9d774d8104bb3c82c3be7c4407, type: 3}
   m_PrefabInstance: {fileID: 1240330361}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &272541968 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+  m_PrefabInstance: {fileID: 1287874417}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &281019069
 GameObject:
   m_ObjectHideFlags: 0
@@ -2473,6 +2617,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 27086823}
+  - {fileID: 1496492584}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -2644,12 +2789,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_Round_A1_01 (3)
       objectReference: {fileID: 0}
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 7879107133653114084, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_RootOrder
@@ -2698,7 +2847,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 823664957}
   m_SourcePrefab: {fileID: 100100000, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
 --- !u!4 &291118840 stripped
 Transform:
@@ -2718,12 +2870,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (22)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_RootOrder
@@ -2772,13 +2928,32 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 302735398}
   m_SourcePrefab: {fileID: 100100000, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
 --- !u!4 &302735394 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
   m_PrefabInstance: {fileID: 302735393}
   m_PrefabAsset: {fileID: 0}
+--- !u!208 &302735398
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 14653943}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 8.948, y: 6.0290003, z: 2.755}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 1.44, y: 5.5290003, z: 0.10700001}
+  m_TimeToStationary: 0.2
 --- !u!1001 &306310827
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2835,10 +3010,21 @@ PrefabInstance:
       propertyPath: m_Name
       value: NHP_Rock_Wall_B1_02
       objectReference: {fileID: 0}
+    - target: {fileID: 4117765411488742996, guid: 9d9c4aae0942f7d459ae3e8c8f10a8b4, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4117765411488742996, guid: 9d9c4aae0942f7d459ae3e8c8f10a8b4, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4117765411488742996, guid: 9d9c4aae0942f7d459ae3e8c8f10a8b4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 767358723}
   m_SourcePrefab: {fileID: 100100000, guid: 9d9c4aae0942f7d459ae3e8c8f10a8b4, type: 3}
 --- !u!4 &306310828 stripped
 Transform:
@@ -2925,12 +3111,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (15)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_RootOrder
@@ -2983,7 +3173,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1836687374}
   m_SourcePrefab: {fileID: 100100000, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
 --- !u!4 &326996677 stripped
 Transform:
@@ -3075,6 +3268,42 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4a56fd9d774d8104bb3c82c3be7c4407, type: 3}
+--- !u!1 &331856130 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4128053280234271228, guid: 45a67007d9d6bd84a8acb1d68381d843, type: 3}
+  m_PrefabInstance: {fileID: 112222950}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &331856134
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 331856130}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 1.6070001, y: 2.381, z: 0.94400007}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: -0.051000003, y: 1.9930001, z: -0.037}
+  m_TimeToStationary: 0.2
+--- !u!1 &332639650 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+  m_PrefabInstance: {fileID: 1622561011}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &335207887 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+  m_PrefabInstance: {fileID: 1354682058}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &336349476 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+  m_PrefabInstance: {fileID: 1373338395}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &344766017
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3426,10 +3655,36 @@ Transform:
   - {fileID: 69634246}
   m_Father: {fileID: 1287112214}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &363351213 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+  m_PrefabInstance: {fileID: 49164823}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &363351217
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 363351213}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 8.948, y: 6.0290003, z: 2.755}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 1.44, y: 5.5290003, z: 0.10700001}
+  m_TimeToStationary: 0.2
 --- !u!4 &373224039 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1733073147326416672, guid: 4a56fd9d774d8104bb3c82c3be7c4407, type: 3}
   m_PrefabInstance: {fileID: 376229147}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &374824265 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6263256458185126959, guid: 45061131013617c4e96717d2ade70023, type: 3}
+  m_PrefabInstance: {fileID: 1897814955}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &376229147
 PrefabInstance:
@@ -3538,6 +3793,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: NHP_Rock_Wall_B1_03
       objectReference: {fileID: 0}
+    - target: {fileID: 1523044118307729480, guid: 98be4204b28687f49ac1f47c57d6334f, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1523044118307729480, guid: 98be4204b28687f49ac1f47c57d6334f, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 2556260452747969115, guid: 98be4204b28687f49ac1f47c57d6334f, type: 3}
       propertyPath: m_RootOrder
       value: 8
@@ -3585,7 +3848,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1523044118307729480, guid: 98be4204b28687f49ac1f47c57d6334f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1736047752}
   m_SourcePrefab: {fileID: 100100000, guid: 98be4204b28687f49ac1f47c57d6334f, type: 3}
 --- !u!4 &388146249 stripped
 Transform:
@@ -3653,13 +3919,20 @@ PrefabInstance:
       value: NHP_Rock_Wall_Curved_A1_04
       objectReference: {fileID: 0}
     - target: {fileID: 3487684605325695354, guid: b28af9333bb73f748b0921ebc155841b, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3487684605325695354, guid: b28af9333bb73f748b0921ebc155841b, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3487684605325695354, guid: b28af9333bb73f748b0921ebc155841b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1906411481}
   m_SourcePrefab: {fileID: 100100000, guid: b28af9333bb73f748b0921ebc155841b, type: 3}
 --- !u!4 &396900242 stripped
 Transform:
@@ -3751,6 +4024,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4a56fd9d774d8104bb3c82c3be7c4407, type: 3}
+--- !u!1 &419781195 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+  m_PrefabInstance: {fileID: 706795916}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &422889780
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3942,12 +4220,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (20)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_RootOrder
@@ -3996,17 +4278,46 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 709866382}
   m_SourcePrefab: {fileID: 100100000, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
 --- !u!4 &436428823 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
   m_PrefabInstance: {fileID: 436428822}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &458862221 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+  m_PrefabInstance: {fileID: 77684328}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &458862225
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 458862221}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 8.948, y: 6.0290003, z: 2.755}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 1.44, y: 5.5290003, z: 0.10700001}
+  m_TimeToStationary: 0.2
 --- !u!4 &469609863 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2146901210806828374, guid: 9ebd4ba20a00e034caede48101ed8b99, type: 3}
   m_PrefabInstance: {fileID: 103671651}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &471654094 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+  m_PrefabInstance: {fileID: 623932777}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &477543142 stripped
 Transform:
@@ -4100,12 +4411,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (18)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_RootOrder
@@ -4154,18 +4469,143 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2126474334}
   m_SourcePrefab: {fileID: 100100000, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
 --- !u!4 &495888309 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
   m_PrefabInstance: {fileID: 495888308}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &497199384 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+  m_PrefabInstance: {fileID: 201430598}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &497199388
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 497199384}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 8.948, y: 6.0290003, z: 2.755}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 1.44, y: 5.5290003, z: 0.10700001}
+  m_TimeToStationary: 0.2
+--- !u!1 &499830121 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+  m_PrefabInstance: {fileID: 48048042}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &499830125
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 499830121}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 8.948, y: 6.0290003, z: 2.755}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 1.44, y: 5.5290003, z: 0.10700001}
+  m_TimeToStationary: 0.2
+--- !u!1 &511823035 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+  m_PrefabInstance: {fileID: 1828382532}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &518553338
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 518553340}
+  - component: {fileID: 518553339}
+  m_Layer: 0
+  m_Name: Monster Spawn Point Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &518553339
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 518553338}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5fa660b7ececd84fa8cbee5169d9518, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  monsterPrefabs:
+  - {fileID: 1000285997563753879, guid: ce5840438caf78845ab02dc6c3b35b4f, type: 3}
+  - {fileID: 8812019014220639224, guid: 698bd1c0ee9e0f64baa160b9ce893120, type: 3}
+  player: {fileID: 1244562632}
+  minSpawnRadius: 25
+  maxSpawnRadius: 35
+  spawnInterval: 3
+  baseSpawnAmount: 1
+  amountIncrease: 5
+  difficultyStageTime: 60
+--- !u!4 &518553340
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 518553338}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 62.502197, y: -104.86216, z: -120.75094}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &529647317 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6263388406423401679, guid: a01bbb88fd9cbed4895e3c19e0abc24f, type: 3}
   m_PrefabInstance: {fileID: 6263388405912793626}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &530711225 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+  m_PrefabInstance: {fileID: 81101915}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &530711229
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 530711225}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 8.948, y: 6.0290003, z: 2.755}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 1.44, y: 5.5290003, z: 0.10700001}
+  m_TimeToStationary: 0.2
 --- !u!1001 &537399085
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4753,12 +5193,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (27)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_RootOrder
@@ -4807,7 +5251,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1660894290}
   m_SourcePrefab: {fileID: 100100000, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
 --- !u!4 &596064794 stripped
 Transform:
@@ -4823,12 +5270,12 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 600357145}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Walls
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &600357145
 Transform:
@@ -4910,6 +5357,11 @@ Transform:
 Transform:
   m_CorrespondingSourceObject: {fileID: 1733073147326416672, guid: 4a56fd9d774d8104bb3c82c3be7c4407, type: 3}
   m_PrefabInstance: {fileID: 1956490904}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &603594948 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+  m_PrefabInstance: {fileID: 654168536}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &611550104
 PrefabInstance:
@@ -5002,12 +5454,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (6)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_RootOrder
@@ -5056,13 +5512,32 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 623932782}
   m_SourcePrefab: {fileID: 100100000, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
 --- !u!4 &623932778 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
   m_PrefabInstance: {fileID: 623932777}
   m_PrefabAsset: {fileID: 0}
+--- !u!208 &623932782
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 471654094}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 8.948, y: 6.0290003, z: 2.755}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 1.44, y: 5.5290003, z: 0.10700001}
+  m_TimeToStationary: 0.2
 --- !u!1001 &638800806
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5166,12 +5641,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (13)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_RootOrder
@@ -5220,7 +5699,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 729201140}
   m_SourcePrefab: {fileID: 100100000, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
 --- !u!4 &651873887 stripped
 Transform:
@@ -5301,12 +5783,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (4)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_RootOrder
@@ -5355,12 +5841,36 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 654168541}
   m_SourcePrefab: {fileID: 100100000, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
 --- !u!4 &654168537 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
   m_PrefabInstance: {fileID: 654168536}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &654168541
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 603594948}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 8.948, y: 6.0290003, z: 2.755}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 1.44, y: 5.5290003, z: 0.10700001}
+  m_TimeToStationary: 0.2
+--- !u!1 &657475568 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+  m_PrefabInstance: {fileID: 43371722}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &664545177
 GameObject:
@@ -5417,12 +5927,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_Round_A1_01 (10)
       objectReference: {fileID: 0}
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 7879107133653114084, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_RootOrder
@@ -5471,7 +5985,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1600546344}
   m_SourcePrefab: {fileID: 100100000, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
 --- !u!1001 &666575833
 PrefabInstance:
@@ -5588,12 +6105,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (14)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_RootOrder
@@ -5642,7 +6163,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2106412302}
   m_SourcePrefab: {fileID: 100100000, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
 --- !u!4 &671516457 stripped
 Transform:
@@ -5951,12 +6475,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_Round_A1_01 (4)
       objectReference: {fileID: 0}
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 7879107133653114084, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_RootOrder
@@ -6005,7 +6533,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2136469478}
   m_SourcePrefab: {fileID: 100100000, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
 --- !u!4 &703671614 stripped
 Transform:
@@ -6033,12 +6564,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_Round_A1_01
       objectReference: {fileID: 0}
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 7879107133653114084, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_RootOrder
@@ -6087,13 +6622,32 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 706795921}
   m_SourcePrefab: {fileID: 100100000, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
 --- !u!4 &706795917 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7879107133653114084, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
   m_PrefabInstance: {fileID: 706795916}
   m_PrefabAsset: {fileID: 0}
+--- !u!208 &706795921
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 419781195}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 14.362, y: 6.236, z: 4.978}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: -0.09900001, y: 5.23, z: 1.115}
+  m_TimeToStationary: 0.2
 --- !u!1001 &706844319
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6155,19 +6709,73 @@ PrefabInstance:
       value: NHP_Rock_Wall_Curved_A1_03
       objectReference: {fileID: 0}
     - target: {fileID: 8625915776967398203, guid: 120630d667d6ddf429677b7e87b5476f, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8625915776967398203, guid: 120630d667d6ddf429677b7e87b5476f, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8625915776967398203, guid: 120630d667d6ddf429677b7e87b5476f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1662517227}
   m_SourcePrefab: {fileID: 100100000, guid: 120630d667d6ddf429677b7e87b5476f, type: 3}
 --- !u!4 &706844320 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4750788990859387176, guid: 120630d667d6ddf429677b7e87b5476f, type: 3}
   m_PrefabInstance: {fileID: 706844319}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &709866378 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+  m_PrefabInstance: {fileID: 436428822}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &709866382
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 709866378}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 8.948, y: 6.0290003, z: 2.755}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 1.44, y: 5.5290003, z: 0.10700001}
+  m_TimeToStationary: 0.2
+--- !u!1 &716131060 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+  m_PrefabInstance: {fileID: 1241955539}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &729201136 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+  m_PrefabInstance: {fileID: 651873886}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &729201140
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 729201136}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 8.948, y: 6.0290003, z: 2.755}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 1.44, y: 5.5290003, z: 0.10700001}
+  m_TimeToStationary: 0.2
 --- !u!1 &729556943
 GameObject:
   m_ObjectHideFlags: 0
@@ -6215,6 +6823,32 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1733073147326416672, guid: 4a56fd9d774d8104bb3c82c3be7c4407, type: 3}
   m_PrefabInstance: {fileID: 990038055}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &766217944 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+  m_PrefabInstance: {fileID: 1834337528}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &767358719 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4117765411488742996, guid: 9d9c4aae0942f7d459ae3e8c8f10a8b4, type: 3}
+  m_PrefabInstance: {fileID: 306310827}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &767358723
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 767358719}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 1.7290001, y: 0.989, z: 0.86300004}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.094000004, y: 0.989, z: 0.008}
+  m_TimeToStationary: 0.2
 --- !u!4 &772189337 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1733073147326416672, guid: 4a56fd9d774d8104bb3c82c3be7c4407, type: 3}
@@ -6322,6 +6956,27 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2087476336342723793, guid: 6393826c075a36a40b79fe50188d1de4, type: 3}
   m_PrefabInstance: {fileID: 899702024}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &823664953 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+  m_PrefabInstance: {fileID: 291118839}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &823664957
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 823664953}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 14.362, y: 6.236, z: 4.978}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: -0.09900001, y: 5.23, z: 1.115}
+  m_TimeToStationary: 0.2
 --- !u!4 &824169800 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6122626376573054443, guid: 4576a9a1a62085c41b247d6ef0aef47e, type: 3}
@@ -6340,8 +6995,12 @@ PrefabInstance:
       value: NHP_Rock_Wall_Curved_A1_05
       objectReference: {fileID: 0}
     - target: {fileID: 439968731387445538, guid: 1e33dfaec30994d42830c813acc4a2e6, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 439968731387445538, guid: 1e33dfaec30994d42830c813acc4a2e6, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 2172919983522379262, guid: 1e33dfaec30994d42830c813acc4a2e6, type: 3}
       propertyPath: m_ScaleInLightmap
@@ -6394,7 +7053,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 439968731387445538, guid: 1e33dfaec30994d42830c813acc4a2e6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2075328710}
   m_SourcePrefab: {fileID: 100100000, guid: 1e33dfaec30994d42830c813acc4a2e6, type: 3}
 --- !u!4 &835527193 stripped
 Transform:
@@ -6611,12 +7273,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_RootOrder
@@ -6665,7 +7331,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1334444887}
   m_SourcePrefab: {fileID: 100100000, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
 --- !u!4 &874058662 stripped
 Transform:
@@ -6831,12 +7500,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (12)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_RootOrder
@@ -6885,13 +7558,32 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 898822940}
   m_SourcePrefab: {fileID: 100100000, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
 --- !u!4 &898822936 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
   m_PrefabInstance: {fileID: 898822935}
   m_PrefabAsset: {fileID: 0}
+--- !u!208 &898822940
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 183947856}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 8.948, y: 6.0290003, z: 2.755}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 1.44, y: 5.5290003, z: 0.10700001}
+  m_TimeToStationary: 0.2
 --- !u!1001 &899702024
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7349,12 +8041,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (1)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_RootOrder
@@ -7403,7 +8099,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1660210263}
   m_SourcePrefab: {fileID: 100100000, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
 --- !u!4 &964594918 stripped
 Transform:
@@ -7566,12 +8265,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_Curved_A1_01 (1)
       objectReference: {fileID: 0}
     - target: {fileID: 7251135208866979188, guid: fb58f2d58215c994d8b083d4cd5b41e0, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7251135208866979188, guid: fb58f2d58215c994d8b083d4cd5b41e0, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 7251135208866979188, guid: fb58f2d58215c994d8b083d4cd5b41e0, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8979582826878478760, guid: fb58f2d58215c994d8b083d4cd5b41e0, type: 3}
       propertyPath: m_ScaleInLightmap
@@ -7580,7 +8283,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7251135208866979188, guid: fb58f2d58215c994d8b083d4cd5b41e0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1211685098}
   m_SourcePrefab: {fileID: 100100000, guid: fb58f2d58215c994d8b083d4cd5b41e0, type: 3}
 --- !u!4 &989512762 stripped
 Transform:
@@ -7685,8 +8391,12 @@ PrefabInstance:
       value: NHP_Rock_Wall_Round_A1_03
       objectReference: {fileID: 0}
     - target: {fileID: 4966641672185121260, guid: dbca9b90c70334848af8ca51d9155ed7, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4966641672185121260, guid: dbca9b90c70334848af8ca51d9155ed7, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 6688364716255690032, guid: dbca9b90c70334848af8ca51d9155ed7, type: 3}
       propertyPath: m_ScaleInLightmap
@@ -7739,13 +8449,32 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4966641672185121260, guid: dbca9b90c70334848af8ca51d9155ed7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 995255062}
   m_SourcePrefab: {fileID: 100100000, guid: dbca9b90c70334848af8ca51d9155ed7, type: 3}
 --- !u!4 &995255058 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8265890449498700799, guid: dbca9b90c70334848af8ca51d9155ed7, type: 3}
   m_PrefabInstance: {fileID: 995255057}
   m_PrefabAsset: {fileID: 0}
+--- !u!208 &995255062
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 140723227}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 14.444, y: 6.386, z: 5.1480002}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.14, y: 5.379, z: 1.1}
+  m_TimeToStationary: 0.2
 --- !u!1001 &996321787
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7831,6 +8560,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4a56fd9d774d8104bb3c82c3be7c4407, type: 3}
+--- !u!1 &997392180 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1631127310809590946, guid: 94a70d7e425cbe64699f462cc6e69d61, type: 3}
+  m_PrefabInstance: {fileID: 2090064812}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1016089236
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7852,12 +8586,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_Round_A1_01 (7)
       objectReference: {fileID: 0}
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 7879107133653114084, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_RootOrder
@@ -7906,7 +8644,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1868892014}
   m_SourcePrefab: {fileID: 100100000, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
 --- !u!1001 &1016451875
 PrefabInstance:
@@ -8032,12 +8773,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (21)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_RootOrder
@@ -8086,7 +8831,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1348468197}
   m_SourcePrefab: {fileID: 100100000, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
 --- !u!4 &1019134422 stripped
 Transform:
@@ -8158,6 +8906,16 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 2971782597582803200, guid: 8af46b9b0dfde254f852ebef09e9c26d, type: 3}
   m_PrefabInstance: {fileID: 7802293149728121000}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1035499352 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+  m_PrefabInstance: {fileID: 1808184055}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1037936566 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+  m_PrefabInstance: {fileID: 1445289340}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1041132236
 PrefabInstance:
@@ -8451,10 +9209,21 @@ PrefabInstance:
       propertyPath: m_Name
       value: NHP_Rock_Wall_A2_01
       objectReference: {fileID: 0}
+    - target: {fileID: 7573776794412696575, guid: b9fcdd182c65e274c958a8cb1ca5721f, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7573776794412696575, guid: b9fcdd182c65e274c958a8cb1ca5721f, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7573776794412696575, guid: b9fcdd182c65e274c958a8cb1ca5721f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1493614223}
   m_SourcePrefab: {fileID: 100100000, guid: b9fcdd182c65e274c958a8cb1ca5721f, type: 3}
 --- !u!4 &1061100052 stripped
 Transform:
@@ -8951,6 +9720,27 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1733073147326416672, guid: 4a56fd9d774d8104bb3c82c3be7c4407, type: 3}
   m_PrefabInstance: {fileID: 1856813448}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1211685094 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7251135208866979188, guid: fb58f2d58215c994d8b083d4cd5b41e0, type: 3}
+  m_PrefabInstance: {fileID: 989512761}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &1211685098
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1211685094}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 7.9150004, y: 6.234, z: 2.5180001}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.64400005, y: 5.2320004, z: -0.21900001}
+  m_TimeToStationary: 0.2
 --- !u!4 &1222086575 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1733073147326416672, guid: 4a56fd9d774d8104bb3c82c3be7c4407, type: 3}
@@ -9054,12 +9844,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (11)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_RootOrder
@@ -9108,13 +9902,32 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1241955544}
   m_SourcePrefab: {fileID: 100100000, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
 --- !u!4 &1241955540 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
   m_PrefabInstance: {fileID: 1241955539}
   m_PrefabAsset: {fileID: 0}
+--- !u!208 &1241955544
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 716131060}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 8.948, y: 6.0290003, z: 2.755}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 1.44, y: 5.5290003, z: 0.10700001}
+  m_TimeToStationary: 0.2
 --- !u!1 &1243389827 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7492304019457575978, guid: 78b8300af9cde7947823d548480bf1bc, type: 3}
@@ -9159,7 +9972,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 100
   currentHealth: 100
-  healthSlider: {fileID: 0}
+  healthImage: {fileID: 1496492585}
 --- !u!1001 &1249079606
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9181,12 +9994,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_Round_A1_01 (2)
       objectReference: {fileID: 0}
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 7879107133653114084, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_RootOrder
@@ -9235,13 +10052,32 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1249079611}
   m_SourcePrefab: {fileID: 100100000, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
 --- !u!4 &1249079607 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7879107133653114084, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
   m_PrefabInstance: {fileID: 1249079606}
   m_PrefabAsset: {fileID: 0}
+--- !u!208 &1249079611
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 150769330}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 14.362, y: 6.236, z: 4.978}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: -0.09900001, y: 5.23, z: 1.115}
+  m_TimeToStationary: 0.2
 --- !u!1001 &1249390684
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9263,12 +10099,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_Round_A1_01 (12)
       objectReference: {fileID: 0}
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 7879107133653114084, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_RootOrder
@@ -9317,7 +10157,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1373498067}
   m_SourcePrefab: {fileID: 100100000, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
 --- !u!1001 &1253520052
 PrefabInstance:
@@ -9412,6 +10255,11 @@ Transform:
   - {fileID: 729556944}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1260210049 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+  m_PrefabInstance: {fileID: 1892446944}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1264103833
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9473,13 +10321,20 @@ PrefabInstance:
       value: NHP_Rock_Wall_Round_A1_02
       objectReference: {fileID: 0}
     - target: {fileID: 3595209885385792977, guid: 41d9b12e5a51a5e48990b81c5637f735, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3595209885385792977, guid: 41d9b12e5a51a5e48990b81c5637f735, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3595209885385792977, guid: 41d9b12e5a51a5e48990b81c5637f735, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1415019067}
   m_SourcePrefab: {fileID: 100100000, guid: 41d9b12e5a51a5e48990b81c5637f735, type: 3}
 --- !u!4 &1264103834 stripped
 Transform:
@@ -9660,12 +10515,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_Round_A1_01 (1)
       objectReference: {fileID: 0}
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 7879107133653114084, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_RootOrder
@@ -9714,13 +10573,53 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1287874422}
   m_SourcePrefab: {fileID: 100100000, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
 --- !u!4 &1287874418 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7879107133653114084, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
   m_PrefabInstance: {fileID: 1287874417}
   m_PrefabAsset: {fileID: 0}
+--- !u!208 &1287874422
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 272541968}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 14.362, y: 6.236, z: 4.978}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: -0.09900001, y: 5.23, z: 1.115}
+  m_TimeToStationary: 0.2
+--- !u!1 &1289053026 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4850238123456093953, guid: f09699851b2be884e9d442cff2397e7e, type: 3}
+  m_PrefabInstance: {fileID: 224132490}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &1289053030
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1289053026}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 6.209, y: 5.8680005, z: 4.202}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.83100003, y: 5.368, z: -0.51500005}
+  m_TimeToStationary: 0.2
 --- !u!4 &1302028554 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8275191054574425475, guid: 18d117af8212d6b4e88f104c695787ec, type: 3}
@@ -9739,12 +10638,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (30)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_RootOrder
@@ -9793,7 +10696,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1841515636}
   m_SourcePrefab: {fileID: 100100000, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
 --- !u!4 &1307411627 stripped
 Transform:
@@ -9898,8 +10804,12 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_03
       objectReference: {fileID: 0}
     - target: {fileID: 4969474744916008324, guid: 4e29b823fbe06754b934c9a86c91ac08, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4969474744916008324, guid: 4e29b823fbe06754b934c9a86c91ac08, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8263057668833849239, guid: 4e29b823fbe06754b934c9a86c91ac08, type: 3}
       propertyPath: m_RootOrder
@@ -9948,13 +10858,37 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4969474744916008324, guid: 4e29b823fbe06754b934c9a86c91ac08, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1626516251}
   m_SourcePrefab: {fileID: 100100000, guid: 4e29b823fbe06754b934c9a86c91ac08, type: 3}
 --- !u!4 &1323408537 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8263057668833849239, guid: 4e29b823fbe06754b934c9a86c91ac08, type: 3}
   m_PrefabInstance: {fileID: 1323408536}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1334444883 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+  m_PrefabInstance: {fileID: 874058661}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &1334444887
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1334444883}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 8.948, y: 6.0290003, z: 2.755}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 1.44, y: 5.5290003, z: 0.10700001}
+  m_TimeToStationary: 0.2
 --- !u!1001 &1345808295
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10029,6 +10963,27 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2421322463697307196, guid: ee323e090a005aa47818d01920c52021, type: 3}
   m_PrefabInstance: {fileID: 1345808295}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1348468193 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+  m_PrefabInstance: {fileID: 1019134421}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &1348468197
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1348468193}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 8.948, y: 6.0290003, z: 2.755}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 1.44, y: 5.5290003, z: 0.10700001}
+  m_TimeToStationary: 0.2
 --- !u!1001 &1354682058
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10042,12 +10997,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (24)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_RootOrder
@@ -10096,17 +11055,62 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1354682063}
   m_SourcePrefab: {fileID: 100100000, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
 --- !u!4 &1354682059 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
   m_PrefabInstance: {fileID: 1354682058}
   m_PrefabAsset: {fileID: 0}
+--- !u!208 &1354682063
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 335207887}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 8.948, y: 6.0290003, z: 2.755}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 1.44, y: 5.5290003, z: 0.10700001}
+  m_TimeToStationary: 0.2
 --- !u!4 &1364517629 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7879107133653114084, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
   m_PrefabInstance: {fileID: 43371722}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &1364517633
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 657475568}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 14.362, y: 6.236, z: 4.978}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: -0.09900001, y: 5.23, z: 1.115}
+  m_TimeToStationary: 0.2
+--- !u!1 &1367568781 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+  m_PrefabInstance: {fileID: 1016089236}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1369454233 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+  m_PrefabInstance: {fileID: 1475636665}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1373338395
 PrefabInstance:
@@ -10129,12 +11133,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_Round_A1_01 (9)
       objectReference: {fileID: 0}
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 7879107133653114084, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_RootOrder
@@ -10183,8 +11191,32 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1433070732}
   m_SourcePrefab: {fileID: 100100000, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+--- !u!1 &1373498063 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+  m_PrefabInstance: {fileID: 1249390684}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &1373498067
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1373498063}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 14.362, y: 6.236, z: 4.978}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: -0.09900001, y: 5.23, z: 1.115}
+  m_TimeToStationary: 0.2
 --- !u!1001 &1391795223
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10198,12 +11230,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (3)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_RootOrder
@@ -10252,13 +11288,32 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1391795228}
   m_SourcePrefab: {fileID: 100100000, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
 --- !u!4 &1391795224 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
   m_PrefabInstance: {fileID: 1391795223}
   m_PrefabAsset: {fileID: 0}
+--- !u!208 &1391795228
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 250270816}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 8.948, y: 6.0290003, z: 2.755}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 1.44, y: 5.5290003, z: 0.10700001}
+  m_TimeToStationary: 0.2
 --- !u!1001 &1406600259
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10461,12 +11516,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (19)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_RootOrder
@@ -10515,13 +11574,53 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1414385529}
   m_SourcePrefab: {fileID: 100100000, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
 --- !u!4 &1414385525 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
   m_PrefabInstance: {fileID: 1414385524}
   m_PrefabAsset: {fileID: 0}
+--- !u!208 &1414385529
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 39017926}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 8.948, y: 6.0290003, z: 2.755}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 1.44, y: 5.5290003, z: 0.10700001}
+  m_TimeToStationary: 0.2
+--- !u!1 &1415019063 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3595209885385792977, guid: 41d9b12e5a51a5e48990b81c5637f735, type: 3}
+  m_PrefabInstance: {fileID: 1264103833}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &1415019067
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1415019063}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 14.794001, y: 6.2830005, z: 5.419}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.163, y: 5.275, z: 0.82600003}
+  m_TimeToStationary: 0.2
 --- !u!1001 &1424099914
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10592,6 +11691,22 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7879107133653114084, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
   m_PrefabInstance: {fileID: 1373338395}
   m_PrefabAsset: {fileID: 0}
+--- !u!208 &1433070732
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 336349476}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 14.362, y: 6.236, z: 4.978}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: -0.09900001, y: 5.23, z: 1.115}
+  m_TimeToStationary: 0.2
 --- !u!1001 &1445289340
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10605,12 +11720,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (8)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_RootOrder
@@ -10659,13 +11778,32 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1445289345}
   m_SourcePrefab: {fileID: 100100000, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
 --- !u!4 &1445289341 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
   m_PrefabInstance: {fileID: 1445289340}
   m_PrefabAsset: {fileID: 0}
+--- !u!208 &1445289345
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1037936566}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 8.948, y: 6.0290003, z: 2.755}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 1.44, y: 5.5290003, z: 0.10700001}
+  m_TimeToStationary: 0.2
 --- !u!4 &1451069574 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 22686272081971378, guid: 84c8822dc628a4b48acb870efaf1d517, type: 3}
@@ -10684,12 +11822,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (16)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_RootOrder
@@ -10738,13 +11880,32 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1459008646}
   m_SourcePrefab: {fileID: 100100000, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
 --- !u!4 &1459008642 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
   m_PrefabInstance: {fileID: 1459008641}
   m_PrefabAsset: {fileID: 0}
+--- !u!208 &1459008646
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 111414468}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 8.948, y: 6.0290003, z: 2.755}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 1.44, y: 5.5290003, z: 0.10700001}
+  m_TimeToStationary: 0.2
 --- !u!1001 &1468992251
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10820,12 +11981,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (17)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_RootOrder
@@ -10874,13 +12039,32 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1475636670}
   m_SourcePrefab: {fileID: 100100000, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
 --- !u!4 &1475636666 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
   m_PrefabInstance: {fileID: 1475636665}
   m_PrefabAsset: {fileID: 0}
+--- !u!208 &1475636670
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1369454233}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 8.948, y: 6.0290003, z: 2.755}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 1.44, y: 5.5290003, z: 0.10700001}
+  m_TimeToStationary: 0.2
 --- !u!1001 &1476176444
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10966,6 +12150,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4a56fd9d774d8104bb3c82c3be7c4407, type: 3}
+--- !u!1 &1481514826 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+  m_PrefabInstance: {fileID: 1759829134}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1482790778
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11089,6 +12278,154 @@ Transform:
   - {fileID: 529647317}
   m_Father: {fileID: 1287112214}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1493614219 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7573776794412696575, guid: b9fcdd182c65e274c958a8cb1ca5721f, type: 3}
+  m_PrefabInstance: {fileID: 1061100051}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &1493614223
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1493614219}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 1.6220001, y: 2.22, z: 0.94900006}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.021000002, y: 1.863, z: -0.60200006}
+  m_TimeToStationary: 0.2
+--- !u!1 &1496492583
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1496492584}
+  - component: {fileID: 1496492586}
+  - component: {fileID: 1496492585}
+  - component: {fileID: 1496492587}
+  m_Layer: 5
+  m_Name: HealthBar
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1496492584
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1496492583}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 11, y: 5, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 281019073}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: 1, y: 130}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1496492585
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1496492583}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: d81406d514b663d4d95b8f5c2dccec94, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1496492586
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1496492583}
+  m_CullTransparentMesh: 1
+--- !u!114 &1496492587
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1496492583}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 1496492585}
+  m_FillRect: {fileID: 0}
+  m_HandleRect: {fileID: 0}
+  m_Direction: 0
+  m_MinValue: 0
+  m_MaxValue: 1
+  m_WholeNumbers: 0
+  m_Value: 0
+  m_OnValueChanged:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &1525478424
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11650,12 +12987,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_Curved_A1_01
       objectReference: {fileID: 0}
     - target: {fileID: 7251135208866979188, guid: fb58f2d58215c994d8b083d4cd5b41e0, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7251135208866979188, guid: fb58f2d58215c994d8b083d4cd5b41e0, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 7251135208866979188, guid: fb58f2d58215c994d8b083d4cd5b41e0, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8979582826878478760, guid: fb58f2d58215c994d8b083d4cd5b41e0, type: 3}
       propertyPath: m_ScaleInLightmap
@@ -11664,13 +13005,37 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7251135208866979188, guid: fb58f2d58215c994d8b083d4cd5b41e0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1971448405}
   m_SourcePrefab: {fileID: 100100000, guid: fb58f2d58215c994d8b083d4cd5b41e0, type: 3}
 --- !u!4 &1598970454 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5979211117527756647, guid: fb58f2d58215c994d8b083d4cd5b41e0, type: 3}
   m_PrefabInstance: {fileID: 1598970453}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1600546340 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+  m_PrefabInstance: {fileID: 665238731}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &1600546344
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1600546340}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 14.362, y: 6.236, z: 4.978}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: -0.09900001, y: 5.23, z: 1.115}
+  m_TimeToStationary: 0.2
 --- !u!4 &1602586788 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1733073147326416672, guid: 4a56fd9d774d8104bb3c82c3be7c4407, type: 3}
@@ -11783,12 +13148,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (28)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_RootOrder
@@ -11837,13 +13206,53 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1622561016}
   m_SourcePrefab: {fileID: 100100000, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
 --- !u!4 &1622561012 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
   m_PrefabInstance: {fileID: 1622561011}
   m_PrefabAsset: {fileID: 0}
+--- !u!208 &1622561016
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 332639650}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 8.948, y: 6.0290003, z: 2.755}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 1.44, y: 5.5290003, z: 0.10700001}
+  m_TimeToStationary: 0.2
+--- !u!1 &1626516247 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4969474744916008324, guid: 4e29b823fbe06754b934c9a86c91ac08, type: 3}
+  m_PrefabInstance: {fileID: 1323408536}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &1626516251
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1626516247}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 6.004, y: 5.9440002, z: 3.6950002}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.76000005, y: 5.4440002, z: -0.117000006}
+  m_TimeToStationary: 0.2
 --- !u!1 &1633938110
 GameObject:
   m_ObjectHideFlags: 0
@@ -11909,6 +13318,85 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7879107133653114084, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
   m_PrefabInstance: {fileID: 1808184055}
   m_PrefabAsset: {fileID: 0}
+--- !u!208 &1644011807
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1035499352}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 14.362, y: 6.236, z: 4.978}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: -0.09900001, y: 5.23, z: 1.115}
+  m_TimeToStationary: 0.2
+--- !u!1 &1660210259 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+  m_PrefabInstance: {fileID: 964594917}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &1660210263
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1660210259}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 8.948, y: 6.0290003, z: 2.755}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 1.44, y: 5.5290003, z: 0.10700001}
+  m_TimeToStationary: 0.2
+--- !u!1 &1660894286 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+  m_PrefabInstance: {fileID: 596064793}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &1660894290
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1660894286}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 8.948, y: 6.0290003, z: 2.755}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 1.44, y: 5.5290003, z: 0.10700001}
+  m_TimeToStationary: 0.2
+--- !u!1 &1662517223 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8625915776967398203, guid: 120630d667d6ddf429677b7e87b5476f, type: 3}
+  m_PrefabInstance: {fileID: 706844319}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &1662517227
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1662517223}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 8.478001, y: 6.386, z: 3.124}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: -0.002, y: 5.379, z: -0.284}
+  m_TimeToStationary: 0.2
 --- !u!4 &1669154078 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7879107133653114084, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
@@ -12306,6 +13794,27 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1733073147326416672, guid: 4a56fd9d774d8104bb3c82c3be7c4407, type: 3}
   m_PrefabInstance: {fileID: 996321787}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1736047748 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1523044118307729480, guid: 98be4204b28687f49ac1f47c57d6334f, type: 3}
+  m_PrefabInstance: {fileID: 388146248}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &1736047752
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1736047748}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 1.8230001, y: 0.99700004, z: 0.822}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.066, y: 0.99700004, z: -0.165}
+  m_TimeToStationary: 0.2
 --- !u!1 &1737884493
 GameObject:
   m_ObjectHideFlags: 0
@@ -12477,12 +13986,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (23)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_RootOrder
@@ -12535,13 +14048,32 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1759829139}
   m_SourcePrefab: {fileID: 100100000, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
 --- !u!4 &1759829135 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
   m_PrefabInstance: {fileID: 1759829134}
   m_PrefabAsset: {fileID: 0}
+--- !u!208 &1759829139
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1481514826}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 8.948, y: 6.0290003, z: 2.755}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 1.44, y: 5.5290003, z: 0.10700001}
+  m_TimeToStationary: 0.2
 --- !u!4 &1778572883 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1733073147326416672, guid: 4a56fd9d774d8104bb3c82c3be7c4407, type: 3}
@@ -12573,12 +14105,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_Round_A1_01 (11)
       objectReference: {fileID: 0}
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 7879107133653114084, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_RootOrder
@@ -12627,7 +14163,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1644011807}
   m_SourcePrefab: {fileID: 100100000, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
 --- !u!1001 &1828382532
 PrefabInstance:
@@ -12642,12 +14181,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (5)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_RootOrder
@@ -12696,13 +14239,32 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1828382537}
   m_SourcePrefab: {fileID: 100100000, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
 --- !u!4 &1828382533 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
   m_PrefabInstance: {fileID: 1828382532}
   m_PrefabAsset: {fileID: 0}
+--- !u!208 &1828382537
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 511823035}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 8.948, y: 6.0290003, z: 2.755}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 1.44, y: 5.5290003, z: 0.10700001}
+  m_TimeToStationary: 0.2
 --- !u!1001 &1834337528
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12716,12 +14278,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (31)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_RootOrder
@@ -12770,13 +14336,53 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1834337533}
   m_SourcePrefab: {fileID: 100100000, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
 --- !u!4 &1834337529 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
   m_PrefabInstance: {fileID: 1834337528}
   m_PrefabAsset: {fileID: 0}
+--- !u!208 &1834337533
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 766217944}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 8.948, y: 6.0290003, z: 2.755}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 1.44, y: 5.5290003, z: 0.10700001}
+  m_TimeToStationary: 0.2
+--- !u!1 &1836687370 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+  m_PrefabInstance: {fileID: 326996676}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &1836687374
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1836687370}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 8.948, y: 6.0290003, z: 2.755}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 1.44, y: 5.5290003, z: 0.10700001}
+  m_TimeToStationary: 0.2
 --- !u!1001 &1839607493
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12851,6 +14457,27 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1733073147326416672, guid: 4a56fd9d774d8104bb3c82c3be7c4407, type: 3}
   m_PrefabInstance: {fileID: 1753745057}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1841515632 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+  m_PrefabInstance: {fileID: 1307411626}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &1841515636
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1841515632}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 8.948, y: 6.0290003, z: 2.755}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 1.44, y: 5.5290003, z: 0.10700001}
+  m_TimeToStationary: 0.2
 --- !u!1001 &1856813448
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12946,6 +14573,22 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7879107133653114084, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
   m_PrefabInstance: {fileID: 1016089236}
   m_PrefabAsset: {fileID: 0}
+--- !u!208 &1868892014
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1367568781}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 14.362, y: 6.236, z: 4.978}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: -0.09900001, y: 5.23, z: 1.115}
+  m_TimeToStationary: 0.2
 --- !u!1001 &1892446944
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12959,12 +14602,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (9)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_RootOrder
@@ -13013,13 +14660,32 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1892446949}
   m_SourcePrefab: {fileID: 100100000, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
 --- !u!4 &1892446945 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
   m_PrefabInstance: {fileID: 1892446944}
   m_PrefabAsset: {fileID: 0}
+--- !u!208 &1892446949
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1260210049}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 8.948, y: 6.0290003, z: 2.755}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 1.44, y: 5.5290003, z: 0.10700001}
+  m_TimeToStationary: 0.2
 --- !u!4 &1896880643 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1733073147326416672, guid: 4a56fd9d774d8104bb3c82c3be7c4407, type: 3}
@@ -13042,8 +14708,12 @@ PrefabInstance:
       value: NHP_Rock_Wall_Curved_A1_02
       objectReference: {fileID: 0}
     - target: {fileID: 6263256458185126959, guid: 45061131013617c4e96717d2ade70023, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6263256458185126959, guid: 45061131013617c4e96717d2ade70023, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 6967305329539106364, guid: 45061131013617c4e96717d2ade70023, type: 3}
       propertyPath: m_RootOrder
@@ -13092,87 +14762,53 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6263256458185126959, guid: 45061131013617c4e96717d2ade70023, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1897814960}
   m_SourcePrefab: {fileID: 100100000, guid: 45061131013617c4e96717d2ade70023, type: 3}
 --- !u!4 &1897814956 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6967305329539106364, guid: 45061131013617c4e96717d2ade70023, type: 3}
   m_PrefabInstance: {fileID: 1897814955}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &1906578107
-PrefabInstance:
+--- !u!208 &1897814960
+NavMeshObstacle:
   m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: -1943733673545099464, guid: cd6d99126916cf44485ef86d189ea8f7, type: 3}
-      propertyPath: m_IsTrigger
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2028118208830933436, guid: cd6d99126916cf44485ef86d189ea8f7, type: 3}
-      propertyPath: target
-      value: 
-      objectReference: {fileID: 1244562632}
-    - target: {fileID: 2028118208830933436, guid: cd6d99126916cf44485ef86d189ea8f7, type: 3}
-      propertyPath: chaseRange
-      value: 50
-      objectReference: {fileID: 0}
-    - target: {fileID: 2798299156552433827, guid: cd6d99126916cf44485ef86d189ea8f7, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 14.09012
-      objectReference: {fileID: 0}
-    - target: {fileID: 2798299156552433827, guid: cd6d99126916cf44485ef86d189ea8f7, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 4.2
-      objectReference: {fileID: 0}
-    - target: {fileID: 2798299156552433827, guid: cd6d99126916cf44485ef86d189ea8f7, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -125.968
-      objectReference: {fileID: 0}
-    - target: {fileID: 2798299156552433827, guid: cd6d99126916cf44485ef86d189ea8f7, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2798299156552433827, guid: cd6d99126916cf44485ef86d189ea8f7, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2798299156552433827, guid: cd6d99126916cf44485ef86d189ea8f7, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2798299156552433827, guid: cd6d99126916cf44485ef86d189ea8f7, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2798299156552433827, guid: cd6d99126916cf44485ef86d189ea8f7, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2798299156552433827, guid: cd6d99126916cf44485ef86d189ea8f7, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2798299156552433827, guid: cd6d99126916cf44485ef86d189ea8f7, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4871225500201877687, guid: cd6d99126916cf44485ef86d189ea8f7, type: 3}
-      propertyPath: m_Name
-      value: Monster 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5949849980432310741, guid: cd6d99126916cf44485ef86d189ea8f7, type: 3}
-      propertyPath: m_BaseOffset
-      value: 0.4
-      objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 0}
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: cd6d99126916cf44485ef86d189ea8f7, type: 3}
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 374824265}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 6.9690003, y: 6.124, z: 2.4950001}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: -0.565, y: 5.122, z: -0.193}
+  m_TimeToStationary: 0.2
+--- !u!1 &1906411477 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3487684605325695354, guid: b28af9333bb73f748b0921ebc155841b, type: 3}
+  m_PrefabInstance: {fileID: 396900241}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &1906411481
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1906411477}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 8.585, y: 6.234, z: 2.6910002}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.51000005, y: 5.2310004, z: -0.20300001}
+  m_TimeToStationary: 0.2
 --- !u!1001 &1907208677
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13327,12 +14963,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (7)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8527013493300210298, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_RootOrder
@@ -13381,7 +15021,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2067102909}
   m_SourcePrefab: {fileID: 100100000, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
 --- !u!4 &1947942942 stripped
 Transform:
@@ -13636,6 +15279,43 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7879107133653114084, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
   m_PrefabInstance: {fileID: 2034420776}
   m_PrefabAsset: {fileID: 0}
+--- !u!208 &1969210327
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 49243850}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 14.362, y: 6.236, z: 4.978}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: -0.09900001, y: 5.23, z: 1.115}
+  m_TimeToStationary: 0.2
+--- !u!1 &1971448401 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7251135208866979188, guid: fb58f2d58215c994d8b083d4cd5b41e0, type: 3}
+  m_PrefabInstance: {fileID: 1598970453}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &1971448405
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1971448401}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 7.9150004, y: 6.234, z: 2.5180001}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.64400005, y: 5.2320004, z: -0.21900001}
+  m_TimeToStationary: 0.2
 --- !u!1001 &1983090707
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14081,6 +15761,27 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2026297569 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+  m_PrefabInstance: {fileID: 133404911}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &2026297573
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2026297569}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 14.362, y: 6.236, z: 4.978}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: -0.09900001, y: 5.23, z: 1.115}
+  m_TimeToStationary: 0.2
 --- !u!1001 &2026613388
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14277,12 +15978,16 @@ PrefabInstance:
       value: NHP_Rock_Wall_Round_A1_01 (5)
       objectReference: {fileID: 0}
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_TagString
       value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 0
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 7879107133653114084, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_RootOrder
@@ -14331,8 +16036,32 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1969210327}
   m_SourcePrefab: {fileID: 100100000, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+--- !u!1 &2067102905 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+  m_PrefabInstance: {fileID: 1947942941}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &2067102909
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2067102905}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 8.948, y: 6.0290003, z: 2.755}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 1.44, y: 5.5290003, z: 0.10700001}
+  m_TimeToStationary: 0.2
 --- !u!1001 &2069327445
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14427,6 +16156,27 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6122626376573054443, guid: 4576a9a1a62085c41b247d6ef0aef47e, type: 3}
   m_PrefabInstance: {fileID: 1987701335}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2075328706 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 439968731387445538, guid: 1e33dfaec30994d42830c813acc4a2e6, type: 3}
+  m_PrefabInstance: {fileID: 835527192}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &2075328710
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2075328706}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 8.693001, y: 6.1200004, z: 3.104}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: -0.587, y: 5.1130004, z: -0.209}
+  m_TimeToStationary: 0.2
 --- !u!1 &2076856374
 GameObject:
   m_ObjectHideFlags: 0
@@ -14645,6 +16395,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: NHP_Rock_Wall_A2_03
       objectReference: {fileID: 0}
+    - target: {fileID: 1631127310809590946, guid: 94a70d7e425cbe64699f462cc6e69d61, type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1631127310809590946, guid: 94a70d7e425cbe64699f462cc6e69d61, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 2376128728580791985, guid: 94a70d7e425cbe64699f462cc6e69d61, type: 3}
       propertyPath: m_RootOrder
       value: 5
@@ -14692,13 +16450,32 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1631127310809590946, guid: 94a70d7e425cbe64699f462cc6e69d61, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2090064817}
   m_SourcePrefab: {fileID: 100100000, guid: 94a70d7e425cbe64699f462cc6e69d61, type: 3}
 --- !u!4 &2090064813 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2376128728580791985, guid: 94a70d7e425cbe64699f462cc6e69d61, type: 3}
   m_PrefabInstance: {fileID: 2090064812}
   m_PrefabAsset: {fileID: 0}
+--- !u!208 &2090064817
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 997392180}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 2.7310002, y: 2.325, z: 0.97800004}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: -0.192, y: 1.932, z: -0.076000005}
+  m_TimeToStationary: 0.2
 --- !u!4 &2092315828 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1733073147326416672, guid: 4a56fd9d774d8104bb3c82c3be7c4407, type: 3}
@@ -14770,6 +16547,27 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6122626376573054443, guid: 4576a9a1a62085c41b247d6ef0aef47e, type: 3}
   m_PrefabInstance: {fileID: 1704562120}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2106412298 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+  m_PrefabInstance: {fileID: 671516456}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &2106412302
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2106412298}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 8.948, y: 6.0290003, z: 2.755}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 1.44, y: 5.5290003, z: 0.10700001}
+  m_TimeToStationary: 0.2
 --- !u!4 &2109991581 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1733073147326416672, guid: 4a56fd9d774d8104bb3c82c3be7c4407, type: 3}
@@ -14780,11 +16578,53 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 22686272081971378, guid: 84c8822dc628a4b48acb870efaf1d517, type: 3}
   m_PrefabInstance: {fileID: 254757237}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2126474330 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+  m_PrefabInstance: {fileID: 495888308}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &2126474334
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2126474330}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 8.948, y: 6.0290003, z: 2.755}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 1.44, y: 5.5290003, z: 0.10700001}
+  m_TimeToStationary: 0.2
 --- !u!4 &2135295208 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 22686272081971378, guid: 84c8822dc628a4b48acb870efaf1d517, type: 3}
   m_PrefabInstance: {fileID: 780743126}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2136469474 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+  m_PrefabInstance: {fileID: 703671613}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &2136469478
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2136469474}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 14.362, y: 6.236, z: 4.978}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: -0.09900001, y: 5.23, z: 1.115}
+  m_TimeToStationary: 0.2
 --- !u!4 &2147134784 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 22686272081971378, guid: 84c8822dc628a4b48acb870efaf1d517, type: 3}
@@ -18587,4 +20427,4 @@ SceneRoots:
   - {fileID: 345922640}
   - {fileID: 1839607493}
   - {fileID: 244946904}
-  - {fileID: 1906578107}
+  - {fileID: 518553340}

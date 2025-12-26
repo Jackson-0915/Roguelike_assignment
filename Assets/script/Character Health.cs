@@ -1,5 +1,5 @@
 ﻿using UnityEngine;
-using UnityEngine.UI;
+using UnityEngine.UI; // 必须保留，因为我们要用到 Image 组件
 
 public class PlayerHealth : MonoBehaviour
 {
@@ -8,7 +8,8 @@ public class PlayerHealth : MonoBehaviour
     public float currentHealth;
 
     [Header("UI 设置")]
-    public Slider healthSlider; // 在 Inspector 中拖入你的 UI Slider
+    // 这里从 Slider 改成了 Image
+    public Image healthImage;
 
     void Awake()
     {
@@ -20,11 +21,10 @@ public class PlayerHealth : MonoBehaviour
         UpdateUI();
     }
 
-    // 受到伤害的函数
     public void TakeDamage(float amount)
     {
         currentHealth -= amount;
-        currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth); // 确保血量在 0 到最大值之间
+        currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
         UpdateUI();
 
         if (currentHealth <= 0)
@@ -33,18 +33,18 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
-    // 更新血条 UI
+    // 更新血条 UI 的关键逻辑
     void UpdateUI()
     {
-        if (healthSlider != null)
+        if (healthImage != null)
         {
-            healthSlider.value = currentHealth / maxHealth;
+            // 对于 Image，我们修改它的 fillAmount (取值范围是 0 到 1)
+            healthImage.fillAmount = currentHealth / maxHealth;
         }
     }
 
     void Die()
     {
         Debug.Log("玩家已死亡！");
-        // 这里可以加入死亡动画或重新加载场景的代码
     }
 }
