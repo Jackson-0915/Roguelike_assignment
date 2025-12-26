@@ -19,11 +19,19 @@ public class Bullet : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        // 撞到敌人或墙壁时销毁（这里可以扩展伤害逻辑）
-        if (other.CompareTag("Enemy") || other.CompareTag("Wall"))
+        if (other.CompareTag("Enemy"))
         {
-            // 在这里处理伤害逻辑
-            Destroy(gameObject);
+            // 尝试获取怪物血量脚本
+            MonsterHealth monster = other.GetComponent<MonsterHealth>();
+            if (monster != null)
+            {
+                monster.TakeDamage(10f); // 每一发子弹造成 10 点伤害
+            }
+            Destroy(gameObject); // 子弹撞到怪物后销毁
+        }
+        else if (other.CompareTag("Wall"))
+        {
+            Destroy(gameObject); // 撞到墙壁销毁
         }
     }
 }

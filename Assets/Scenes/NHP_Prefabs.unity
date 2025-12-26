@@ -105,15 +105,15 @@ NavMeshSettings:
   m_BuildSettings:
     serializedVersion: 3
     agentTypeID: 0
-    agentRadius: 0.5
-    agentHeight: 2
+    agentRadius: 0.2
+    agentHeight: 1
     agentSlope: 45
-    agentClimb: 0.4
+    agentClimb: 0.3
     ledgeDropHeight: 0
     maxJumpAcrossDistance: 0
     minRegionArea: 1
     manualCellSize: 0
-    cellSize: 0.16666667
+    cellSize: 0.06666667
     manualTileSize: 0
     tileSize: 256
     buildHeightMesh: 0
@@ -121,7 +121,7 @@ NavMeshSettings:
     preserveTilesOutsideBounds: 0
     debug:
       m_Flags: 0
-  m_NavMeshData: {fileID: 23800000, guid: d8bf9e47e8955a34abc5ead9af431a50, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: c102b75b5dd293248b0f9ba420880859, type: 2}
 --- !u!1001 &6107443
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -391,6 +391,10 @@ PrefabInstance:
       value: NHP_Rock_Wall_Round_A1_01 (6)
       objectReference: {fileID: 0}
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+      propertyPath: m_TagString
+      value: Wall
+      objectReference: {fileID: 0}
+    - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 0
       objectReference: {fileID: 0}
@@ -454,6 +458,10 @@ PrefabInstance:
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_Name
       value: NHP_Rock_Wall_A1_01 (25)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_TagString
+      value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -524,6 +532,10 @@ PrefabInstance:
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_Name
       value: NHP_Rock_Wall_A1_01 (26)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_TagString
+      value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -895,6 +907,10 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (10)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_TagString
+      value: Wall
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 0
       objectReference: {fileID: 0}
@@ -968,6 +984,10 @@ PrefabInstance:
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_Name
       value: NHP_Rock_Wall_A1_01 (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_TagString
+      value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -1360,6 +1380,10 @@ PrefabInstance:
       value: NHP_Rock_Wall_Round_A1_01 (8)
       objectReference: {fileID: 0}
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+      propertyPath: m_TagString
+      value: Wall
+      objectReference: {fileID: 0}
+    - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 0
       objectReference: {fileID: 0}
@@ -1693,6 +1717,10 @@ PrefabInstance:
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_Name
       value: NHP_Rock_Wall_A1_01 (29)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_TagString
+      value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -2076,6 +2104,112 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4a56fd9d774d8104bb3c82c3be7c4407, type: 3}
+--- !u!1 &244946900
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 244946904}
+  - component: {fileID: 244946903}
+  - component: {fileID: 244946902}
+  - component: {fileID: 244946901}
+  m_Layer: 0
+  m_Name: Plane
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 2147483647
+  m_IsActive: 1
+--- !u!64 &244946901
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 244946900}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!23 &244946902
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 244946900}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 10303, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &244946903
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 244946900}
+  m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &244946904
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 244946900}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 59.8, y: 3.8, z: -162.4}
+  m_LocalScale: {x: 22, y: 22, z: 22}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &254757237
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2425,7 +2559,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3114022348116002315, guid: 78b8300af9cde7947823d548480bf1bc, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.7217507
+      value: 5.05
       objectReference: {fileID: 0}
     - target: {fileID: 3114022348116002315, guid: 78b8300af9cde7947823d548480bf1bc, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2465,7 +2599,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7832272553236256400, guid: 78b8300af9cde7947823d548480bf1bc, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.68
+      value: 0.613
       objectReference: {fileID: 0}
     - target: {fileID: 7832272553236256400, guid: 78b8300af9cde7947823d548480bf1bc, type: 3}
       propertyPath: m_LocalPosition.y
@@ -2482,6 +2616,9 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1281231733}
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2378406651929418423, guid: 78b8300af9cde7947823d548480bf1bc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1244562635}
     - targetCorrespondingSourceObject: {fileID: 7492304019457575978, guid: 78b8300af9cde7947823d548480bf1bc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1243389831}
@@ -2505,6 +2642,10 @@ PrefabInstance:
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_Name
       value: NHP_Rock_Wall_Round_A1_01 (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+      propertyPath: m_TagString
+      value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -2575,6 +2716,10 @@ PrefabInstance:
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_Name
       value: NHP_Rock_Wall_A1_01 (22)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_TagString
+      value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -2778,6 +2923,10 @@ PrefabInstance:
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_Name
       value: NHP_Rock_Wall_A1_01 (15)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_TagString
+      value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -3793,6 +3942,10 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (20)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_TagString
+      value: Wall
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 0
       objectReference: {fileID: 0}
@@ -3945,6 +4098,10 @@ PrefabInstance:
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_Name
       value: NHP_Rock_Wall_A1_01 (18)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_TagString
+      value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -4596,6 +4753,10 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (27)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_TagString
+      value: Wall
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 0
       objectReference: {fileID: 0}
@@ -4841,6 +5002,10 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (6)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_TagString
+      value: Wall
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 0
       objectReference: {fileID: 0}
@@ -5001,6 +5166,10 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (13)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_TagString
+      value: Wall
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 0
       objectReference: {fileID: 0}
@@ -5132,6 +5301,10 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (4)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_TagString
+      value: Wall
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 0
       objectReference: {fileID: 0}
@@ -5242,6 +5415,10 @@ PrefabInstance:
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_Name
       value: NHP_Rock_Wall_Round_A1_01 (10)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+      propertyPath: m_TagString
+      value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -5409,6 +5586,10 @@ PrefabInstance:
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_Name
       value: NHP_Rock_Wall_A1_01 (14)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_TagString
+      value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -5770,6 +5951,10 @@ PrefabInstance:
       value: NHP_Rock_Wall_Round_A1_01 (4)
       objectReference: {fileID: 0}
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+      propertyPath: m_TagString
+      value: Wall
+      objectReference: {fileID: 0}
+    - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 0
       objectReference: {fileID: 0}
@@ -5846,6 +6031,10 @@ PrefabInstance:
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_Name
       value: NHP_Rock_Wall_Round_A1_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+      propertyPath: m_TagString
+      value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -6422,6 +6611,10 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_TagString
+      value: Wall
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 0
       objectReference: {fileID: 0}
@@ -6638,6 +6831,10 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (12)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_TagString
+      value: Wall
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 0
       objectReference: {fileID: 0}
@@ -6764,6 +6961,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6393826c075a36a40b79fe50188d1de4, type: 3}
+--- !u!1 &901368055 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2378406651929418423, guid: 78b8300af9cde7947823d548480bf1bc, type: 3}
+  m_PrefabInstance: {fileID: 283909978}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &935864428
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7147,6 +7349,10 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (1)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_TagString
+      value: Wall
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 0
       objectReference: {fileID: 0}
@@ -7358,6 +7564,10 @@ PrefabInstance:
     - target: {fileID: 7251135208866979188, guid: fb58f2d58215c994d8b083d4cd5b41e0, type: 3}
       propertyPath: m_Name
       value: NHP_Rock_Wall_Curved_A1_01 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7251135208866979188, guid: fb58f2d58215c994d8b083d4cd5b41e0, type: 3}
+      propertyPath: m_TagString
+      value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 7251135208866979188, guid: fb58f2d58215c994d8b083d4cd5b41e0, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -7642,6 +7852,10 @@ PrefabInstance:
       value: NHP_Rock_Wall_Round_A1_01 (7)
       objectReference: {fileID: 0}
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+      propertyPath: m_TagString
+      value: Wall
+      objectReference: {fileID: 0}
+    - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 0
       objectReference: {fileID: 0}
@@ -7705,6 +7919,10 @@ PrefabInstance:
     - target: {fileID: 4953702873864063882, guid: 3d55d900accd3b04eaa9c3b3afc155f7, type: 3}
       propertyPath: m_Name
       value: NHP_Rock_Pillar_Round_A2_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 4953702873864063882, guid: 3d55d900accd3b04eaa9c3b3afc155f7, type: 3}
+      propertyPath: m_TagString
+      value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 8278829273597950361, guid: 3d55d900accd3b04eaa9c3b3afc155f7, type: 3}
       propertyPath: m_RootOrder
@@ -7812,6 +8030,10 @@ PrefabInstance:
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_Name
       value: NHP_Rock_Wall_A1_01 (21)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_TagString
+      value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -8832,6 +9054,10 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (11)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_TagString
+      value: Wall
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 0
       objectReference: {fileID: 0}
@@ -8919,6 +9145,21 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3114022348116002315, guid: 78b8300af9cde7947823d548480bf1bc, type: 3}
   m_PrefabInstance: {fileID: 283909978}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1244562635
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 901368055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4be16e34ba2d38c438dd18997716face, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxHealth: 100
+  currentHealth: 100
+  healthSlider: {fileID: 0}
 --- !u!1001 &1249079606
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8938,6 +9179,10 @@ PrefabInstance:
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_Name
       value: NHP_Rock_Wall_Round_A1_01 (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+      propertyPath: m_TagString
+      value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -9016,6 +9261,10 @@ PrefabInstance:
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_Name
       value: NHP_Rock_Wall_Round_A1_01 (12)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+      propertyPath: m_TagString
+      value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -9411,6 +9660,10 @@ PrefabInstance:
       value: NHP_Rock_Wall_Round_A1_01 (1)
       objectReference: {fileID: 0}
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+      propertyPath: m_TagString
+      value: Wall
+      objectReference: {fileID: 0}
+    - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 0
       objectReference: {fileID: 0}
@@ -9484,6 +9737,10 @@ PrefabInstance:
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_Name
       value: NHP_Rock_Wall_A1_01 (30)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_TagString
+      value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -9785,6 +10042,10 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (24)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_TagString
+      value: Wall
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 0
       objectReference: {fileID: 0}
@@ -9868,6 +10129,10 @@ PrefabInstance:
       value: NHP_Rock_Wall_Round_A1_01 (9)
       objectReference: {fileID: 0}
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+      propertyPath: m_TagString
+      value: Wall
+      objectReference: {fileID: 0}
+    - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 0
       objectReference: {fileID: 0}
@@ -9931,6 +10196,10 @@ PrefabInstance:
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_Name
       value: NHP_Rock_Wall_A1_01 (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_TagString
+      value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -10192,6 +10461,10 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (19)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_TagString
+      value: Wall
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 0
       objectReference: {fileID: 0}
@@ -10332,6 +10605,10 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (8)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_TagString
+      value: Wall
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 0
       objectReference: {fileID: 0}
@@ -10405,6 +10682,10 @@ PrefabInstance:
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_Name
       value: NHP_Rock_Wall_A1_01 (16)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_TagString
+      value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -10537,6 +10818,10 @@ PrefabInstance:
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_Name
       value: NHP_Rock_Wall_A1_01 (17)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_TagString
+      value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -11306,7 +11591,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   target: {fileID: 1244562632}
-  offset: {x: 0, y: 10, z: -8}
+  offset: {x: 0, y: 18, z: -12}
   smoothSpeed: 5
 --- !u!1001 &1598970453
 PrefabInstance:
@@ -11363,6 +11648,10 @@ PrefabInstance:
     - target: {fileID: 7251135208866979188, guid: fb58f2d58215c994d8b083d4cd5b41e0, type: 3}
       propertyPath: m_Name
       value: NHP_Rock_Wall_Curved_A1_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 7251135208866979188, guid: fb58f2d58215c994d8b083d4cd5b41e0, type: 3}
+      propertyPath: m_TagString
+      value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 7251135208866979188, guid: fb58f2d58215c994d8b083d4cd5b41e0, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -11492,6 +11781,10 @@ PrefabInstance:
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_Name
       value: NHP_Rock_Wall_A1_01 (28)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_TagString
+      value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -12184,6 +12477,10 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (23)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_TagString
+      value: Wall
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 0
       objectReference: {fileID: 0}
@@ -12276,6 +12573,10 @@ PrefabInstance:
       value: NHP_Rock_Wall_Round_A1_01 (11)
       objectReference: {fileID: 0}
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+      propertyPath: m_TagString
+      value: Wall
+      objectReference: {fileID: 0}
+    - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 0
       objectReference: {fileID: 0}
@@ -12339,6 +12640,10 @@ PrefabInstance:
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_Name
       value: NHP_Rock_Wall_A1_01 (5)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_TagString
+      value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -12409,6 +12714,10 @@ PrefabInstance:
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_Name
       value: NHP_Rock_Wall_A1_01 (31)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_TagString
+      value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -12650,6 +12959,10 @@ PrefabInstance:
       value: NHP_Rock_Wall_A1_01 (9)
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_TagString
+      value: Wall
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 0
       objectReference: {fileID: 0}
@@ -12786,6 +13099,80 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6967305329539106364, guid: 45061131013617c4e96717d2ade70023, type: 3}
   m_PrefabInstance: {fileID: 1897814955}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1906578107
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -1943733673545099464, guid: cd6d99126916cf44485ef86d189ea8f7, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2028118208830933436, guid: cd6d99126916cf44485ef86d189ea8f7, type: 3}
+      propertyPath: target
+      value: 
+      objectReference: {fileID: 1244562632}
+    - target: {fileID: 2028118208830933436, guid: cd6d99126916cf44485ef86d189ea8f7, type: 3}
+      propertyPath: chaseRange
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 2798299156552433827, guid: cd6d99126916cf44485ef86d189ea8f7, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 14.09012
+      objectReference: {fileID: 0}
+    - target: {fileID: 2798299156552433827, guid: cd6d99126916cf44485ef86d189ea8f7, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 4.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2798299156552433827, guid: cd6d99126916cf44485ef86d189ea8f7, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -125.968
+      objectReference: {fileID: 0}
+    - target: {fileID: 2798299156552433827, guid: cd6d99126916cf44485ef86d189ea8f7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2798299156552433827, guid: cd6d99126916cf44485ef86d189ea8f7, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2798299156552433827, guid: cd6d99126916cf44485ef86d189ea8f7, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2798299156552433827, guid: cd6d99126916cf44485ef86d189ea8f7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2798299156552433827, guid: cd6d99126916cf44485ef86d189ea8f7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2798299156552433827, guid: cd6d99126916cf44485ef86d189ea8f7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2798299156552433827, guid: cd6d99126916cf44485ef86d189ea8f7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4871225500201877687, guid: cd6d99126916cf44485ef86d189ea8f7, type: 3}
+      propertyPath: m_Name
+      value: Monster 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5949849980432310741, guid: cd6d99126916cf44485ef86d189ea8f7, type: 3}
+      propertyPath: m_BaseOffset
+      value: 0.4
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 0}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: cd6d99126916cf44485ef86d189ea8f7, type: 3}
 --- !u!1001 &1907208677
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12938,6 +13325,10 @@ PrefabInstance:
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_Name
       value: NHP_Rock_Wall_A1_01 (7)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
+      propertyPath: m_TagString
+      value: Wall
       objectReference: {fileID: 0}
     - target: {fileID: 4615433433102538857, guid: 2ae3b24e5a87f7f48ad17d3fa8fdeaa8, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -13230,6 +13621,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 49bb6499f133e874fa5332bc2e0310f5, type: 3}
       propertyPath: m_Name
       value: HardRock_12
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 49bb6499f133e874fa5332bc2e0310f5, type: 3}
+      propertyPath: m_TagString
+      value: Wall
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -13882,6 +14277,10 @@ PrefabInstance:
       value: NHP_Rock_Wall_Round_A1_01 (5)
       objectReference: {fileID: 0}
     - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
+      propertyPath: m_TagString
+      value: Wall
+      objectReference: {fileID: 0}
+    - target: {fileID: 6558208531973353207, guid: 1d76cbbe45e9c1b4a871dcef227e3b2e, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 0
       objectReference: {fileID: 0}
@@ -14038,35 +14437,15 @@ GameObject:
   m_Component:
   - component: {fileID: 2076856377}
   - component: {fileID: 2076856376}
-  - component: {fileID: 2076856375}
   - component: {fileID: 2076856378}
+  - component: {fileID: 2076856379}
   m_Layer: 0
   m_Name: Terrain
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 2147483647
+  m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!154 &2076856375
-TerrainCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2076856374}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_TerrainData: {fileID: 15600000, guid: 28021cedb872a084497dbaa955aced8c, type: 2}
-  m_EnableTreeColliders: 1
 --- !u!218 &2076856376
 Terrain:
   m_ObjectHideFlags: 0
@@ -14144,6 +14523,26 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!154 &2076856379
+TerrainCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2076856374}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_TerrainData: {fileID: 0}
+  m_EnableTreeColliders: 1
 --- !u!1001 &2082680101
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16033,63 +16432,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3623426925010824505, guid: 98e0920bbdaeaf046b4c1e73e671eebf, type: 3}
   m_PrefabInstance: {fileID: 3854317280280353384}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &3989915714377064986
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 6332701514085442327, guid: c6327082614dfcc429f4402a0b83070b, type: 3}
-      propertyPath: m_Name
-      value: Cube
-      objectReference: {fileID: 0}
-    - target: {fileID: 6344947692506353702, guid: c6327082614dfcc429f4402a0b83070b, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 12.412152
-      objectReference: {fileID: 0}
-    - target: {fileID: 6344947692506353702, guid: c6327082614dfcc429f4402a0b83070b, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 8.88
-      objectReference: {fileID: 0}
-    - target: {fileID: 6344947692506353702, guid: c6327082614dfcc429f4402a0b83070b, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -158.8989
-      objectReference: {fileID: 0}
-    - target: {fileID: 6344947692506353702, guid: c6327082614dfcc429f4402a0b83070b, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6344947692506353702, guid: c6327082614dfcc429f4402a0b83070b, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6344947692506353702, guid: c6327082614dfcc429f4402a0b83070b, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6344947692506353702, guid: c6327082614dfcc429f4402a0b83070b, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6344947692506353702, guid: c6327082614dfcc429f4402a0b83070b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6344947692506353702, guid: c6327082614dfcc429f4402a0b83070b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6344947692506353702, guid: c6327082614dfcc429f4402a0b83070b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: c6327082614dfcc429f4402a0b83070b, type: 3}
 --- !u!1001 &4026649380947182320
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18241,7 +18583,8 @@ SceneRoots:
   - {fileID: 283909978}
   - {fileID: 953966363}
   - {fileID: 281019073}
-  - {fileID: 3989915714377064986}
   - {fileID: 935864428}
   - {fileID: 345922640}
   - {fileID: 1839607493}
+  - {fileID: 244946904}
+  - {fileID: 1906578107}
