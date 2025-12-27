@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Threading;
+using UnityEngine;
 using UnityEngine.UI; // 必须保留，因为我们要用到 Image 组件
 
 public class PlayerHealth : MonoBehaviour
@@ -42,9 +43,15 @@ public class PlayerHealth : MonoBehaviour
             healthImage.fillAmount = currentHealth / maxHealth;
         }
     }
-
+    public timer GameClocktimer;
     void Die()
     {
         Debug.Log("玩家已死亡！");
+        // 停止計時並取得成績
+        float finalScore = GameClocktimer.StopTimer();
+
+        // 儲存最高紀錄
+        if (finalScore > PlayerPrefs.GetFloat("BestTime", 0))
+            PlayerPrefs.SetFloat("BestTime", finalScore);
     }
 }
