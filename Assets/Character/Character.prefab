@@ -116,7 +116,7 @@ GameObject:
   - component: {fileID: 3114022348116002315}
   - component: {fileID: 385699068110654780}
   - component: {fileID: 6493072804420482886}
-  - component: {fileID: -3407432374886463674}
+  - component: {fileID: 7398891786722135213}
   m_Layer: 0
   m_Name: Character
   m_TagString: Player
@@ -181,9 +181,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 148a826abd84c2a40a13bfbdae7b8bd5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 5
+  walkSpeed: 3
+  runSpeed: 5
+  turnSpeed: 15
   gravity: 20
---- !u!114 &-3407432374886463674
+  soldierAnimator: {fileID: 0}
+--- !u!114 &7398891786722135213
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

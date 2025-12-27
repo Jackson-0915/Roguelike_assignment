@@ -54,7 +54,7 @@ public class MonsterSpawner : MonoBehaviour
 
     void SpawnMonster()
     {
-        // 2. 从数组中随机挑选一种怪物
+        // 2. 從陣列中隨機挑選一種怪物
         int randomIndex = Random.Range(0, monsterPrefabs.Length);
         GameObject selectedMonster = monsterPrefabs[randomIndex];
 
@@ -65,8 +65,19 @@ public class MonsterSpawner : MonoBehaviour
         NavMeshHit hit;
         if (NavMesh.SamplePosition(spawnPos, out hit, 10f, NavMesh.AllAreas))
         {
-            // 3. 生成选中的怪物
-            Instantiate(selectedMonster, hit.position, Quaternion.identity);
+            // 3. 生成選中的怪物 (並暫存到變數 newMonster)
+            GameObject newMonster = Instantiate(selectedMonster, hit.position, Quaternion.identity);
+
+            // --- 新增這段：自動幫敵人設定目標 ---
+            // 嘗試取得敵人身上的 AI 腳本 (假設你的腳本叫 EnemyAI)
+            EnemyMovement aiScript = newMonster.GetComponent<EnemyMovement>();
+
+            if (aiScript != null)
+            {
+                // 把 Spawner 記錄的 player 傳給敵人
+                aiScript.player = this.player;
+            }
+            // ----------------------------------
         }
     }
 }
