@@ -6004,6 +6004,10 @@ PrefabInstance:
       value: Soldier
       objectReference: {fileID: 0}
     - target: {fileID: 7398891786722135213, guid: 78b8300af9cde7947823d548480bf1bc, type: 3}
+      propertyPath: animator
+      value: 
+      objectReference: {fileID: 61760853}
+    - target: {fileID: 7398891786722135213, guid: 78b8300af9cde7947823d548480bf1bc, type: 3}
       propertyPath: healthImage
       value: 
       objectReference: {fileID: 1496492585}
@@ -6011,6 +6015,10 @@ PrefabInstance:
       propertyPath: GameClocktimer
       value: 
       objectReference: {fileID: 739431427}
+    - target: {fileID: 7398891786722135213, guid: 78b8300af9cde7947823d548480bf1bc, type: 3}
+      propertyPath: playerControlScript
+      value: 
+      objectReference: {fileID: 291549999}
     - target: {fileID: 7832272553236256400, guid: 78b8300af9cde7947823d548480bf1bc, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.613
@@ -10841,6 +10849,8 @@ MonoBehaviour:
   maxHealth: 100
   currentHealth: 100
   healthImage: {fileID: 1496492585}
+  animator: {fileID: 0}
+  playerControlScript: {fileID: 0}
   GameClocktimer: {fileID: 0}
 --- !u!1001 &1249079606
 PrefabInstance:
