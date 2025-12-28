@@ -79,14 +79,16 @@ public class EnemyMovement : MonoBehaviour
 
     void HandleAttackState()
     {
-        agent.isStopped = true; // 停止移動
+        // 强制停止 Agent 的位移计算
+        agent.velocity = Vector3.zero;
+        agent.isStopped = true;
+
         animator.SetBool("IsRunning", false);
 
-        // 攻擊時也要面向玩家，但可以稍微快一點鎖定
         Vector3 directionToPlayer = player.position - transform.position;
+        directionToPlayer.y = 0; // 确保不会因为玩家跳起来导致怪物仰头
         RotateSmoothly(directionToPlayer);
 
-        // 攻擊計時器
         if (Time.time >= lastAttackTime + attackCooldown)
         {
             PerformAttack();
