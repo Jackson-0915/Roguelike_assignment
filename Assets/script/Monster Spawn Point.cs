@@ -70,7 +70,7 @@ public class MonsterSpawner : MonoBehaviour
 
             // --- 新增這段：自動幫敵人設定目標 ---
             // 嘗試取得敵人身上的 AI 腳本 (假設你的腳本叫 EnemyAI)
-            EnemyMovement aiScript = newMonster.GetComponent<EnemyMovement>();
+            MonsterMovement aiScript = newMonster.GetComponent<MonsterMovement>();
 
             if (aiScript != null)
             {

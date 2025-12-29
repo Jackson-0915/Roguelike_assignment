@@ -765,7 +765,7 @@ Animator:
   m_Controller: {fileID: 9100000, guid: 1816cad015564ee44ac9358c242bf8c6, type: 2}
   m_CullingMode: 1
   m_UpdateMode: 0
-  m_ApplyRootMotion: 0
+  m_ApplyRootMotion: 1
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_WarningMessage: 
@@ -786,7 +786,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   coinPrefab: {fileID: 542288505607079569, guid: 8f875f5057a5a024296168ab3dda3810, type: 3}
-  dropOffset: {x: 0, y: 0.1, z: 0}
+  dropOffset: {x: 0, y: 1.3, z: 0}
   maxHealth: 50
 --- !u!114 &3422684517970501435
 MonoBehaviour:

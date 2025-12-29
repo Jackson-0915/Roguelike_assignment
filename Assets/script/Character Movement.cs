@@ -68,90 +68,62 @@ using UnityEngine;
 public class PlayerMovement : MonoBehaviour
 {
     [Header("數值設定")]
-    public float walkSpeed = 3f;  // 走路速度
-    public float runSpeed = 5f;   // 跑步速度 (按住 Shift)
-    public float turnSpeed = 15f; // 轉身速度
+    public float walkSpeed = 5f;
+    public float runSpeed = 8f;
     public float gravity = 20f;
 
     [Header("元件設定")]
     public Animator soldierAnimator;
 
     private CharacterController controller;
-    private Vector3 moveInput;
+    private Vector3 moveInput;       // 世界空間的移動輸入 (WASD)
     private Vector3 velocity;
     private float currentSpeed;
 
     void Awake()
     {
         controller = GetComponent<CharacterController>();
-
-        // 顯示游標，這樣才瞄準得到
-        Cursor.lockState = CursorLockMode.None;
+        Cursor.lockState = CursorLockMode.Confined;
         Cursor.visible = true;
     }
 
     void Update()
     {
-        // 1. 移動輸入
+        // 1. 旋轉 (永遠看滑鼠)
+        RotateToMouse();
+
+        // 2. 移動輸入
+        HandleMovementInput();
+
+        // 3. 處理動畫 (★這裡改最多★)
+        HandleAnimation();
+    }
+
+    void HandleMovementInput()
+    {
         float h = Input.GetAxisRaw("Horizontal");
         float v = Input.GetAxisRaw("Vertical");
-        moveInput = new Vector3(h, 0f, v).normalized;
 
-        // 2. 判斷狀態
+        moveInput = new Vector3(h, 0f, v).normalized; // 這是世界座標的移動
         bool isSprinting = Input.GetKey(KeyCode.LeftShift);
-        bool isAiming = Input.GetMouseButton(1); // 按住右鍵瞄準
-
-        // 3. 決定速度 (瞄準時強制慢走)
-        currentSpeed = (isSprinting && !isAiming) ? runSpeed : walkSpeed;
-
-        // --- ★ 旋轉邏輯 ★ ---
-        HandleRotation(isAiming);
-        // -------------------
-
-        // --- ★ 動畫控制 ★ ---
-
-        // A. 移動動畫
-        if (moveInput.sqrMagnitude > 0.01f)
-        {
-            soldierAnimator.SetBool("IsRunning", true);
-            // 如果沒在瞄準且有按Shift，才是快跑動畫；否則都是慢動作(走路)
-            soldierAnimator.speed = (isSprinting && !isAiming) ? 1f : 0.5f;
-        }
-        else
-        {
-            soldierAnimator.SetBool("IsRunning", false);
-            soldierAnimator.speed = 1f;
-        }
-
-        // B. 射擊動畫
-        if (Input.GetMouseButtonDown(0))
-        {
-            soldierAnimator.SetTrigger("Shoot");
-            // 如果沒在瞄準時開槍，為了準確度，瞬間轉向滑鼠
-            if (!isAiming) RotateToMouse();
-        }
+        currentSpeed = isSprinting ? runSpeed : walkSpeed;
     }
 
-    // 處理旋轉的核心邏輯
-    void HandleRotation(bool isAiming)
+    void HandleAnimation()
     {
-        // 情況 A: 正在瞄準 -> 強制看滑鼠 (戰鬥姿態)
-        if (isAiming)
-        {
-            RotateToMouse();
-        }
-        // 情況 B: 普通移動 -> 看著移動方向 (自然轉彎)
-        else
-        {
-            if (moveInput.sqrMagnitude > 0.01f)
-            {
-                Quaternion targetRotation = Quaternion.LookRotation(moveInput);
-                transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, turnSpeed * Time.deltaTime);
-            }
-        }
+        // --- ★ 關鍵數學轉換 ★ ---
+        // 我們要算出：移動方向 (moveInput) 相對於 角色面朝方向 (transform) 到底是哪邊？
+        // 例如：我向左走(World Left)，但我臉朝右(Face Right)，這對我來說就是「後退」。
+        Vector3 localMove = transform.InverseTransformDirection(moveInput);
+
+        // localMove.z 代表 前後 (正=前, 負=後)
+        // localMove.x 代表 左右 (正=右, 負=左)
+
+        // 把數值傳給 Animator (你要去 Animator 設定這兩個浮點數參數)
+        soldierAnimator.SetFloat("InputX", localMove.x, 0.1f, Time.deltaTime);
+        soldierAnimator.SetFloat("InputZ", localMove.z, 0.1f, Time.deltaTime);
     }
 
-    // 轉向滑鼠的工具函式
     void RotateToMouse()
     {
         Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
