@@ -14,7 +14,7 @@ public class timer : MonoBehaviour
     [Header("ßB½YÍæ¼ÒÄ_±¾")]
     public PlayerMovement playerControl;
 
-    private float currentSurvivalTime = 0f;
+    public float currentSurvivalTime = 0f;
     private bool isRunning = false;
 
     void Start()

@@ -4,5 +4,11 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/MainMenu.unity
+    guid: 90d593d4e6417894db0974df63518209
+  - enabled: 1
+    path: Assets/Scenes/NHP_Prefabs.unity
+    guid: f24e1149e4d64cd42af98bcd54dd2e8f
   m_configObjects: {}
