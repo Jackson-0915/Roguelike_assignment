@@ -155,7 +155,7 @@ Transform:
   m_GameObject: {fileID: 1673967396694021593}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.924, z: 0}
+  m_LocalPosition: {x: 0, y: -0.042, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -837,11 +837,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f7e49407717eae45bbd58459fa9d255, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  player: {fileID: 3114022348116002315, guid: a969a62db91e3cc42876501e723ec604, type: 3}
+  enemyType: 0
+  player: {fileID: 1619805533332957948, guid: 53afd9410aad3c343b3ea72c18b70f9d, type: 3}
+  gunTip: {fileID: 0}
   moveSpeed: 4
   chaseRange: 50
   attackRange: 1.5
   attackCooldown: 1.5
+  damage: 10
+  bulletPrefab: {fileID: 0}
+  muzzleFlash: {fileID: 0}
+  impactEffect: {fileID: 0}
   turnSmoothTime: 0.1
 --- !u!136 &7847074133761427658
 CapsuleCollider:

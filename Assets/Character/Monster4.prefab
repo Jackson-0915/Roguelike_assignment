@@ -297,7 +297,6 @@ GameObject:
   - component: {fileID: 2028869251251276515}
   - component: {fileID: 2595849802090217807}
   - component: {fileID: 8591397833453665718}
-  - component: {fileID: 6601389908247842305}
   m_Layer: 0
   m_Name: Ak47
   m_TagString: Untagged
@@ -371,21 +370,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &6601389908247842305
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2028869251251312323}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e86642043c001ad439566540336c9d33, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  bulletPrefab: {fileID: 6332701514085442327, guid: c6327082614dfcc429f4402a0b83070b, type: 3}
-  firePoint: {fileID: 0}
-  fireRate: 0.2
 --- !u!1 &2196198626104262156
 GameObject:
   m_ObjectHideFlags: 0
@@ -1426,7 +1410,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyType: 1
-  player: {fileID: 3114022348116002315, guid: a969a62db91e3cc42876501e723ec604, type: 3}
+  player: {fileID: 1619805533332957948, guid: 53afd9410aad3c343b3ea72c18b70f9d, type: 3}
   gunTip: {fileID: 7627609343511150256}
   moveSpeed: 3.5
   chaseRange: 30
@@ -1494,7 +1478,7 @@ Transform:
   m_GameObject: {fileID: 7842666126433123330}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0, y: 0.06, z: 0.744}
+  m_LocalPosition: {x: 0, y: 0.06, z: 0.677}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

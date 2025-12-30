@@ -1,19 +1,19 @@
-using UnityEngine;
-using TMPro; // ß@ÊÇÊ¹ÓÃ TextMeshPro ±Øíš¼ÓµÄÒıÓÃ
+ï»¿using UnityEngine;
+using TMPro; // ÃŸ@ÃŠÃ‡ÃŠÂ¹Ã“Ãƒ TextMeshPro Â±Ã˜Ã­Å¡Â¼Ã“ÂµÃ„Ã’Ã½Ã“Ãƒ
 
 public class UICoinsAmount : MonoBehaviour
 {
-    // †ÎÀıÄ£Ê½ (Singleton)£º×Œ„eµÄÄ_±¾¿ÉÒÔÖ±½ÓÓÃ UICoinsAmount.Instance ÕÒµ½ÎÒ
+    // â€ ÃÃ€Ã½Ã„Â£ÃŠÂ½ (Singleton)Â£ÂºÃ—Å’â€eÂµÃ„Ã„_Â±Â¾Â¿Ã‰Ã’Ã”Ã–Â±Â½Ã“Ã“Ãƒ UICoinsAmount.Instance Ã•Ã’ÂµÂ½ÃÃ’
     public static UICoinsAmount Instance;
 
-    [Header("UI ÔO¶¨")]
-    public TextMeshProUGUI scoreText; // ÍÏÈëÄãµÄ CoinText
+    [Header("UI Ã”OÂ¶Â¨")]
+    public TextMeshProUGUI scoreText; // ÃÃÃˆÃ«Ã„Ã£ÂµÃ„ CoinText
 
     private int currentCoins = 0;
 
     void Awake()
     {
-        // ´_±£È«ÊÀ½çÖ»ÓĞÒ»‚€ UICoinsAmount
+        // Â´_Â±Â£ÃˆÂ«ÃŠÃ€Â½Ã§Ã–Â»Ã“ÃÃ’Â»â€šâ‚¬ UICoinsAmount
         if (Instance == null)
         {
             Instance = this;
@@ -26,10 +26,10 @@ public class UICoinsAmount : MonoBehaviour
 
     void Start()
     {
-        UpdateUI(); // ß[‘òé_Ê¼•rÏÈï@Ê¾ 0
+        UpdateUI(); // ÃŸ[â€˜Ã²Ã©_ÃŠÂ¼â€¢rÃÃˆÃ¯@ÃŠÂ¾ 0
     }
 
-    // ß@‚€º¯Ê½½o½ğÅÄ_±¾ºô½Ğ
+    // ÃŸ@â€šâ‚¬ÂºÂ¯ÃŠÂ½Â½oÂ½Ã°Å½Ã…Ã„_Â±Â¾ÂºÃ´Â½Ã
     public void AddCoin(int amount)
     {
         currentCoins += amount;
@@ -38,10 +38,22 @@ public class UICoinsAmount : MonoBehaviour
 
     void UpdateUI()
     {
-        // ¸üĞÂÎÄ»ÉÏµÄÎÄ×Ö
+        // Â¸Ã¼ÃÃ‚ÃÅ¾Ã„Â»Ã‰ÃÂµÃ„ÃÃ„Ã—Ã–
         if (scoreText != null)
         {
             scoreText.text = "Coins: " + currentCoins.ToString();
         }
+    }
+
+    // åœ¨ UICoinsAmount ç±»ä¸­æ·»åŠ æ­¤æ–¹æ³•
+    public bool SpendCoins(int amount)
+    {
+        if (currentCoins >= amount)
+        {
+            currentCoins -= amount;
+            UpdateUI();
+            return true; // è´­ä¹°æˆåŠŸ
+        }
+        return false; // é’±ä¸å¤Ÿ
     }
 }

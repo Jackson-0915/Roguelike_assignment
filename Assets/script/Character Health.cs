@@ -67,14 +67,14 @@ public class PlayerHealth : MonoBehaviour
         Debug.Log("1. 進入死亡程序...");
 
         // --- A. 播放死亡動畫 ---
-        if (animator != null)
+        //if (animator != null)
         {
             Debug.Log("2. 發送 Dead 訊號...");
-            animator.SetTrigger("Dead"); // 這裡只要寫一次就好，確認名字是 "Dead"
+            //animator.SetTrigger("Dead"); // 這裡只要寫一次就好，確認名字是 "Dead"
         }
-        else
+        //else
         {
-            Debug.LogError("3. 抓不到 Animator！欄位是空的！");
+            //Debug.LogError("3. 抓不到 Animator！欄位是空的！");
         }
 
         // --- B. 癱瘓玩家操作 ---
@@ -97,5 +97,10 @@ public class PlayerHealth : MonoBehaviour
         // 注意：不要在這裡 Destroy(gameObject)，不然 GameManager 會找不到玩家腳本而報錯
         // 建議只是關閉模型或腳本就好
     }
-
+    public void UpgradeMaxHealth(float bonus)
+    {
+        maxHealth += bonus;      // 增加上限
+        currentHealth += bonus;  // 增加当前血量（防止升级后血条变空）
+        UpdateUI();             // 刷新 UI
+    }
 }
