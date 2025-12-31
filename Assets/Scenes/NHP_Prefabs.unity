@@ -21803,6 +21803,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2754777175452037903, guid: 53afd9410aad3c343b3ea72c18b70f9d, type: 3}
+      propertyPath: m_Radius
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2754777175452037903, guid: 53afd9410aad3c343b3ea72c18b70f9d, type: 3}
       propertyPath: m_StepOffset
       value: 1
       objectReference: {fileID: 0}
