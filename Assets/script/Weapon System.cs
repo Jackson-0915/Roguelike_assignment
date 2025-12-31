@@ -2,65 +2,96 @@
 
 public class WeaponSystem : MonoBehaviour
 {
-    [Header("发射设置")]
-    public GameObject bulletPrefab;   // 把你的子弹 Prefab 拖到这里
-    public Transform firePoint;      // 在枪口位置创建一个空物体，拖到这里
-    public float fireRate = 0.2f;// 射速（秒/发）
-    // 添加这一行逻辑
-    [Header("伤害数值")]
-    public float damage = 10f;
-    [Header("武器模型库")]
-    // 将你所有的武器模型（作为子物体）拖入这个数组
-    public GameObject[] weaponModels;
+    [System.Serializable]
+    public struct WeaponData
+    {
+        public string weaponName;
+        public GameObject model;    // 必须是从 Hierarchy 拖入的场景物体
+        public float baseDamage;
+        public float baseFireRate;
+        [Header("霰弹枪设置")]
+        public int pelletCount;     // 子弹数量 (普通枪填 1)
+        public float spreadAngle;   // 散发角度
+    }
 
+    [Header("武器库设置")]
+    public WeaponData[] weaponLibrary;
+
+    [Header("当前实时数值 (自动同步)")]
+    public float damage;
+    public float fireRate;
+    public int currentPelletCount;
+    public float currentSpreadAngle;
+
+    public GameObject bulletPrefab;
+    public Transform firePoint;
     private float nextFireTime = 0f;
+
+    void Start()
+    {
+        // 游戏开始时初始化第一把武器
+        if (weaponLibrary != null && weaponLibrary.Length > 0)
+        {
+            SwitchWeaponModel(0);
+        }
+        else
+        {
+            Debug.LogError("武器库是空的！请在 Inspector 中添加武器数据。");
+        }
+    }
 
     void Update()
     {
-        // 检测鼠标左键点击或长按
-        if (Input.GetMouseButton(0) && Time.time >= nextFireTime)
+        // 只有 fireRate 大于 0 且冷却结束时才射击 (解决射速极快问题)
+        if (Input.GetMouseButton(0) && Time.time >= nextFireTime && fireRate > 0)
         {
             Shoot();
             nextFireTime = Time.time + fireRate;
         }
     }
 
-   
-
-    // 切换武器模型的方法
     public void SwitchWeaponModel(int level)
     {
-        // 1. 检查索引是否越界
-        if (level >= weaponModels.Length) return;
+        if (weaponLibrary == null || level >= weaponLibrary.Length) return;
 
-        // 2. 隐藏所有武器
-        foreach (GameObject model in weaponModels)
+        // 1. 切换模型显示状态
+        for (int i = 0; i < weaponLibrary.Length; i++)
         {
-            model.SetActive(false);
+            if (weaponLibrary[i].model != null)
+                weaponLibrary[i].model.SetActive(i == level);
         }
 
-        // 3. 显示当前等级对应的武器
-        weaponModels[level].SetActive(true);
+        // 2. 将数值重置为新武器的基础属性 (实现重置逻辑)
+        damage = weaponLibrary[level].baseDamage;
+        fireRate = weaponLibrary[level].baseFireRate;
+        currentPelletCount = weaponLibrary[level].pelletCount;
+        currentSpreadAngle = weaponLibrary[level].spreadAngle;
 
-        // 4. (可选) 重新指定火口位置
-        // 如果每个模型火口位置不同，可以在子物体上挂个脚本找 FirePoint
-        Transform newFirePoint = weaponModels[level].transform.Find("FirePoint");
+        // 3. 更新枪口位置
+        Transform newFirePoint = weaponLibrary[level].model.transform.Find("FirePoint");
         if (newFirePoint != null) firePoint = newFirePoint;
+
+        Debug.Log("已切换至武器：" + weaponLibrary[level].weaponName);
     }
 
     void Shoot()
     {
-        // 1. 在枪口位置实例化子弹
-        // 2. Quaternion.identity 表示使用默认旋转，或者使用 firePoint 的旋转
-        GameObject bullet = Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
+        if (bulletPrefab == null || firePoint == null) return;
 
-        // 确保子弹的角度和枪口一致
-        // 因为 Player 已经看向鼠标了，所以枪口也会看向鼠标
-    }
-    public void EvolveWeapon(GameObject newBullet, float newFireRate)
-    {
-        bulletPrefab = newBullet;
-        fireRate = newFireRate;
-        Debug.Log("武器已进化！");
+        for (int i = 0; i < Mathf.Max(1, currentPelletCount); i++)
+        {
+            // 计算散发偏移
+            float randomOffset = Random.Range(-currentSpreadAngle / 2f, currentSpreadAngle / 2f);
+            Quaternion bulletRotation = firePoint.rotation * Quaternion.Euler(0, randomOffset, 0);
+
+            GameObject bulletObj = Instantiate(bulletPrefab, firePoint.position, bulletRotation);
+
+            // 将伤害传给子弹
+            Bullet bulletScript = bulletObj.GetComponent<Bullet>();
+            if (bulletScript != null)
+            {
+                bulletScript.damage = this.damage;
+            }
+        }
     }
 }

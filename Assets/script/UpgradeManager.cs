@@ -11,31 +11,44 @@ public class UpgradeManager : MonoBehaviour
     public WeaponSystem weaponSystem;
     public PlayerHealth playerHealth;
 
-    // 记录各项当前等级 (0-9)
-    private int speedLv, healthLv, attackLv, fireRateLv, weaponLv = 0;
-    private const int MAX_LEVEL = 10;
+    [Header("属性计价 (Atk/Rate/Speed/Health)")]
+    public int basePrice = 10;      // 基础起始价格
+    public int priceStep = 15;      // 属性每级增量
+    public float weaponPriceMultiplier = 2.0f; // 换枪后，属性升级价格的翻倍系数
 
-    [Header("价格配置 (Inspector 中设置 Size 为 10)")]
-    public int[] speedCosts = new int[MAX_LEVEL];
-    public int[] healthCosts = new int[MAX_LEVEL];
-    public int[] attackCosts = new int[MAX_LEVEL];
-    public int[] fireRateCosts = new int[MAX_LEVEL];
-    public int[] weaponCosts = new int[MAX_LEVEL];
+    [Header("武器进化计价")]
+    public int weaponEvoBasePrice = 100;    // 第一次进化的基础价格
+    public float weaponEvoExponent = 2.5f;  // 价格指数增长系数 (数值越高后期越贵)
+
+    private int speedLv, healthLv, attackLv, fireRateLv, weaponLv = 0;
+
+    private const int STAT_MAX = 5;      // 攻击和射速满5级可进化
+    private const int OTHER_MAX = 20;    // 速度和血量上限
+    private const int UNLOCK_REQ = 5;    // 进化门槛
 
     [Header("按钮文字引用 (TMP)")]
-    public TextMeshProUGUI speedTxt;
-    public TextMeshProUGUI healthTxt;
-    public TextMeshProUGUI attackTxt;
-    public TextMeshProUGUI fireRateTxt;
-    public TextMeshProUGUI weaponTxt;
-
-    [Header("武器进化设置")]
-    public GameObject[] bulletPrefabs; // 拖入 10 种不同的子弹预制件
+    public TextMeshProUGUI speedTxt, healthTxt, attackTxt, fireRateTxt, weaponTxt;
 
     private bool isPaused = false;
 
+    // --- 属性计价公式 ---
+    int GetStatCost(int lv, int wLv)
+    {
+        int basicCost = basePrice + (lv * priceStep);
+        return Mathf.RoundToInt(basicCost * (1 + wLv * weaponPriceMultiplier));
+    }
+
+    // --- 武器进化计价公式 (新增/修改) ---
+    // 公式：基础进化价 * (系数 ^ 当前武器等级)
+    // 例如：100 * (2.5^0) = 100, 100 * (2.5^1) = 250, 100 * (2.5^2) = 625...
+    int GetWeaponEvoCost(int wLv)
+    {
+        return Mathf.RoundToInt(weaponEvoBasePrice * Mathf.Pow(weaponEvoExponent, wLv));
+    }
+
     void Start()
     {
+        if (weaponSystem == null) Debug.LogError("UpgradeManager: 缺少 WeaponSystem 引用！");
         upgradePanel.SetActive(false);
         UpdateAllUI();
     }
@@ -55,34 +68,14 @@ public class UpgradeManager : MonoBehaviour
         if (isPaused) UpdateAllUI();
     }
 
-    // --- 升级按钮点击事件 ---
-
-    public void UpgradeSpeed()
-    {
-        if (speedLv < MAX_LEVEL && UICoinsAmount.Instance.SpendCoins(speedCosts[speedLv]))
-        {
-            playerMovement.walkSpeed += 1.0f; // 这里的修改会直接反映在上面的 PlayerMovement 里
-            playerMovement.runSpeed += 1.2f;
-            speedLv++;
-            UpdateAllUI();
-        }
-    }
-
-    public void UpgradeHealth()
-    {
-        if (healthLv < MAX_LEVEL && UICoinsAmount.Instance.SpendCoins(healthCosts[healthLv]))
-        {
-            playerHealth.UpgradeMaxHealth(20f); // 调用刚才新写的健康升级方法
-            healthLv++;
-            UpdateAllUI();
-        }
-    }
+    // --- 升级逻辑 ---
 
     public void UpgradeAttack()
     {
-        if (attackLv < MAX_LEVEL && UICoinsAmount.Instance.SpendCoins(attackCosts[attackLv]))
+        if (weaponSystem == null || UICoinsAmount.Instance == null) return;
+        if (attackLv < STAT_MAX && UICoinsAmount.Instance.SpendCoins(GetStatCost(attackLv, weaponLv)))
         {
-            weaponSystem.damage += 5f; // 确保 WeaponSystem 里有 public float damage
+            weaponSystem.damage += 10f;
             attackLv++;
             UpdateAllUI();
         }
@@ -90,48 +83,95 @@ public class UpgradeManager : MonoBehaviour
 
     public void UpgradeFireRate()
     {
-        if (fireRateLv < MAX_LEVEL && UICoinsAmount.Instance.SpendCoins(fireRateCosts[fireRateLv]))
+        if (weaponSystem == null || UICoinsAmount.Instance == null) return;
+        if (fireRateLv < STAT_MAX && weaponSystem.fireRate > 0.05f)
         {
-            weaponSystem.fireRate *= 0.9f;
-            fireRateLv++;
-            UpdateAllUI();
+            if (UICoinsAmount.Instance.SpendCoins(GetStatCost(fireRateLv, weaponLv)))
+            {
+                weaponSystem.fireRate -= 0.02f;
+                fireRateLv++;
+                UpdateAllUI();
+            }
         }
     }
 
     public void UpgradeWeapon()
     {
-        // 检查金币和等级上限
-        if (weaponLv < MAX_LEVEL && UICoinsAmount.Instance.SpendCoins(weaponCosts[weaponLv]))
+        if (weaponSystem == null || UICoinsAmount.Instance == null) return;
+
+        // 1. 满足 Lv.5 门槛
+        if (attackLv < UNLOCK_REQ || fireRateLv < UNLOCK_REQ) return;
+
+        // 2. 获取当前进化需要的费用
+        int evoCost = GetWeaponEvoCost(weaponLv);
+
+        // 3. 检查武器库是否有下一级模型
+        if (weaponLv < weaponSystem.weaponLibrary.Length - 1 &&
+            UICoinsAmount.Instance.SpendCoins(evoCost))
         {
-
-            // 1. 切换逻辑上的子弹（如果你有不同子弹的话）
-            if (weaponLv < bulletPrefabs.Length)
-                weaponSystem.bulletPrefab = bulletPrefabs[weaponLv];
-
-            // 2. 切换视觉上的模型
+            weaponLv++;
             weaponSystem.SwitchWeaponModel(weaponLv);
 
-            // 3. 等级增加
-            weaponLv++;
+            // 4. 重置属性等级
+            attackLv = 0;
+            fireRateLv = 0;
+
             UpdateAllUI();
         }
     }
 
-    // --- UI 刷新逻辑 ---
+    // --- UI 刷新 ---
 
     void UpdateAllUI()
     {
-        SetText(speedTxt, "移动速度", speedLv, speedCosts);
-        SetText(healthTxt, "生命上限", healthLv, healthCosts);
-        SetText(attackTxt, "攻击伤害", attackLv, attackCosts);
-        SetText(fireRateTxt, "攻击频率", fireRateLv, fireRateCosts);
-        SetText(weaponTxt, "武器进化", weaponLv, weaponCosts);
+        SetText(speedTxt, "Move Speed", speedLv, OTHER_MAX, 0);
+        SetText(healthTxt, "Health", healthLv, OTHER_MAX, 0);
+        SetText(attackTxt, "Atk Damage", attackLv, STAT_MAX, weaponLv);
+        SetText(fireRateTxt, "Fire Rate", fireRateLv, STAT_MAX, weaponLv);
+
+        if (weaponTxt != null && weaponSystem != null)
+        {
+            if (attackLv < UNLOCK_REQ || fireRateLv < UNLOCK_REQ)
+                weaponTxt.text = $"Weapon Evolution\n<color=red>Need Atk/Rate Lv.5</color>";
+            else if (weaponLv >= weaponSystem.weaponLibrary.Length - 1)
+                weaponTxt.text = $"Weapon Evolution\n<color=red>MAX TIER</color>";
+            else
+                weaponTxt.text = $"Weapon Evolution\n<color=yellow>${GetWeaponEvoCost(weaponLv)}</color>";
+        }
     }
 
-    void SetText(TextMeshProUGUI txt, string label, int lv, int[] costs)
+    void SetText(TextMeshProUGUI txt, string label, int lv, int max, int wLv)
     {
         if (txt == null) return;
-        if (lv >= MAX_LEVEL) txt.text = $"{label}\n<color=red>MAX</color>";
-        else txt.text = $"{label} Lv.{lv + 1}\n<color=yellow>${costs[lv]}</color>";
+        if (lv >= max) txt.text = $"{label}\n<color=red>MAX</color>";
+        else
+        {
+            int currentCost = GetStatCost(lv, wLv);
+            txt.text = $"{label} Lv.{lv + 1}\n<color=yellow>${currentCost}</color>";
+        }
+    }
+
+    
+
+    public void UpgradeSpeed()
+    {
+        if (playerMovement == null || UICoinsAmount.Instance == null) return;
+        if (speedLv < OTHER_MAX && UICoinsAmount.Instance.SpendCoins(GetStatCost(speedLv, 0))) // 速度不随武器变贵
+        {
+            playerMovement.walkSpeed += 0.5f;
+            speedLv++;
+            UpdateAllUI();
+        }
+    }
+
+    public void UpgradeHealth()
+    {
+        if (playerHealth == null || UICoinsAmount.Instance == null) return;
+        if (healthLv < OTHER_MAX && UICoinsAmount.Instance.SpendCoins(GetStatCost(healthLv, 0)))
+        {
+            playerHealth.UpgradeMaxHealth(30f);
+            healthLv++;
+            UpdateAllUI();
+        }
     }
 }
