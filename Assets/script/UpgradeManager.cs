@@ -28,7 +28,8 @@ public class UpgradeManager : MonoBehaviour
 
     [Header("按钮文字引用 (TMP)")]
     public TextMeshProUGUI speedTxt, healthTxt, attackTxt, fireRateTxt, weaponTxt;
-
+    [Header("UI 准星引用")]
+    public GameObject crosshairUI; // 在 Inspector 中把你的 Crosshair UI 物体拖进来
     private bool isPaused = false;
 
     // --- 属性计价公式 ---
@@ -63,24 +64,17 @@ public class UpgradeManager : MonoBehaviour
         isPaused = !isPaused;
         upgradePanel.SetActive(isPaused);
 
-        // 1. 暫停時間 (停止物理、動畫、怪物移動)
+        // 核心修改：打开菜单时隐藏准星，关闭菜单时显示准星
+        if (crosshairUI != null)
+        {
+            crosshairUI.SetActive(!isPaused);
+        }
+
         Time.timeScale = isPaused ? 0f : 1f;
 
-        // 2. 處理滑鼠游標
-        Cursor.visible = isPaused;
-        // 暫停時解除鎖定，遊戲時鎖定游標 (通常用 Locked 比 Confined 更好)
-        Cursor.lockState = isPaused ? CursorLockMode.None : CursorLockMode.Locked;
-
-        // 3. ★關鍵修改：直接禁用玩家的操作腳本
-        // 這樣暫停時就不能轉視角、不能走路、不能開槍
-        if (playerMovement != null)
-            playerMovement.enabled = !isPaused; // 暫停時 false(關)，遊戲時 true(開)
-
-        if (weaponSystem != null)
-            weaponSystem.enabled = !isPaused;   // 暫停時 false(關)，遊戲時 true(開)
-
-        // 4. 如果你有額外的「滑鼠視角腳本」(例如 MouseLook)，也要在這裡關掉
-        // Camera.main.GetComponent<MouseLook>().enabled = !isPaused;
+        // 控制系统鼠标
+        Cursor.visible = isPaused; // 暂停时显示鼠标
+        Cursor.lockState = isPaused ? CursorLockMode.None : CursorLockMode.Confined; // 暂停时解锁鼠标
 
         if (isPaused) UpdateAllUI();
     }
@@ -168,7 +162,7 @@ public class UpgradeManager : MonoBehaviour
         }
     }
 
-    
+
 
     public void UpgradeSpeed()
     {
@@ -192,27 +186,27 @@ public class UpgradeManager : MonoBehaviour
         }
     }
     // 1. 抓取目前的等級數據打包
-    public int[] GetUpgradeLevels()
-    {
+   // public int[] GetUpgradeLevels()
+    //{
         // 回傳順序：速度, 血量, 攻擊, 射速, 武器階級
-        return new int[] { speedLv, healthLv, attackLv, fireRateLv, weaponLv };
-    }
+    //    return new int[] { speedLv, healthLv, attackLv, fireRateLv, weaponLv };
+    //}
 
     // 2. 讀檔時載入等級數據
-    public void LoadUpgradeLevels(int[] lvs)
-    {
-        if (lvs == null || lvs.Length < 5) return;
+   // public void LoadUpgradeLevels(int[] lvs)
+    //{
+    //    if (lvs == null || lvs.Length < 5) return;
 
-        speedLv = lvs[0];
-        healthLv = lvs[1];
-        attackLv = lvs[2];
-        fireRateLv = lvs[3];
-        weaponLv = lvs[4];
+    //    speedLv = lvs[0];
+    //    healthLv = lvs[1];
+     //   attackLv = lvs[2];
+    //    fireRateLv = lvs[3];
+    //    weaponLv = lvs[4];
+    //
+    //    // 同步更新武器模型
+    //    if (weaponSystem != null) weaponSystem.SwitchWeaponModel(weaponLv);
 
-        // 同步更新武器模型
-        if (weaponSystem != null) weaponSystem.SwitchWeaponModel(weaponLv);
-
-        UpdateAllUI();
-    }
+    //    UpdateAllUI();
+    //}
 }
 

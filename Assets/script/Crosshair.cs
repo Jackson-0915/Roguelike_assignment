@@ -11,19 +11,21 @@ public class UICrosshair : MonoBehaviour
 
     void Start()
     {
-        // 再次确保鼠标状态
-        Cursor.lockState = CursorLockMode.Confined;
+        // 初始状态：建议先设置为 None，等一帧后再限制，防止 Build 初始化错误
         Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.None;
     }
 
-    // 使用 LateUpdate 防止位置抖动或滞后
     void LateUpdate()
     {
-        // 强制将 UI 位置对准系统鼠标位置
+        // 如果正在升级菜单中，不执行准星同步
+        if (Cursor.visible) return;
+
+        // 每一帧同步准星 UI 到鼠标位置
         rectTransform.position = Input.mousePosition;
 
-        // 如果点击屏幕，再次确保鼠标不会跑出去
-        if (Input.GetMouseButtonDown(0))
+        // 确保鼠标被限制在窗口内，但不要使用 Locked（Locked 会把坐标定死在中心）
+        if (Cursor.lockState != CursorLockMode.Confined)
         {
             Cursor.lockState = CursorLockMode.Confined;
         }

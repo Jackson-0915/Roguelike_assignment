@@ -79,7 +79,9 @@ public class PlayerMovement : MonoBehaviour
     private Vector3 moveInput;       // 世界空間的移動輸入 (WASD)
     private Vector3 velocity;
     private float currentSpeed;
-
+    public Camera mainCamera; 
+    [Header("转向设置")]
+    public LayerMask groundLayer; // 在 Inspector 里新建一个 Layer 叫 "Ground"，并分配给地板
     void Awake()
     {
         controller = GetComponent<CharacterController>();
@@ -96,9 +98,29 @@ public class PlayerMovement : MonoBehaviour
         HandleMovementInput();
 
         // 3. 處理動畫 (★這裡改最多★)
-       // HandleAnimation();
+        // HandleAnimation();
+        RotatePlayerToMouse();
     }
 
+    void RotatePlayerToMouse()
+    {
+        // 1. 发射射线
+        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+        RaycastHit hit;
+
+        // 2. 这里的 groundLayer 确保射线只撞击地面，不会撞到玩家自己或 UI
+        if (Physics.Raycast(ray, out hit, 100f, groundLayer))
+        {
+            Vector3 targetPoint = hit.point;
+            Vector3 lookDir = targetPoint - transform.position;
+            lookDir.y = 0; // 锁定水平旋转
+
+            if (lookDir != Vector3.zero)
+            {
+                transform.rotation = Quaternion.LookRotation(lookDir);
+            }
+        }
+    }
     void HandleMovementInput()
     {
         float h = Input.GetAxisRaw("Horizontal");

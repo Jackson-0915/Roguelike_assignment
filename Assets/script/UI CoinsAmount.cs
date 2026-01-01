@@ -28,17 +28,17 @@ public class UICoinsAmount : MonoBehaviour
     }
 
     // --- ★ 新增：讓 SaveManager 讀取目前的金額 ---
-    public int GetCurrentCoins()
-    {
-        return currentCoins;
-    }
+    //public int GetCurrentCoins()
+    //{
+    //    return currentCoins;
+    //}
 
     // --- ★ 新增：讀檔時，強制設定金幣總數 ---
-    public void SetCoins(int amount)
-    {
-        currentCoins = amount;
-        UpdateUI();
-    }
+    //public void SetCoins(int amount)
+    //{
+      //  currentCoins = amount;
+        //UpdateUI();
+    //}
 
     public void AddCoin(int amount)
     {

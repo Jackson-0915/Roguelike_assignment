@@ -32,29 +32,29 @@ public class SaveManager : MonoBehaviour
         }
 
         // 2. 儲存金幣 (使用我們更新過的 UICoinsAmount)
-        if (UICoinsAmount.Instance != null)
-        {
-            data.coins = UICoinsAmount.Instance.GetCurrentCoins();
-        }
+        //if (UICoinsAmount.Instance != null)
+       // {
+        //    data.coins = UICoinsAmount.Instance.GetCurrentCoins();
+        //}
 
         // 3. 儲存升級與武器階級
-        UpgradeManager um = FindObjectOfType<UpgradeManager>();
-        if (um != null)
-        {
-            data.upgradeLevels = um.GetUpgradeLevels();
-        }
+        //UpgradeManager um = FindObjectOfType<UpgradeManager>();
+        //if (um != null)
+        //{
+       //     data.upgradeLevels = um.GetUpgradeLevels();
+       // }
 
         // 4. 儲存所有怪物資訊
-        MonsterHealth[] allMonsters = FindObjectsOfType<MonsterHealth>();
-        foreach (MonsterHealth m in allMonsters)
-        {
-            MonsterData mData = new MonsterData();
+       // MonsterHealth[] allMonsters = FindObjectsOfType<MonsterHealth>();
+       // foreach (MonsterHealth m in allMonsters)
+        //{
+           // MonsterData mData = new MonsterData();
             // 移除名字後面的 (Clone) 字樣，以便讀檔時比對 Prefab 名字
-            mData.type = m.gameObject.name.Replace("(Clone)", "").Trim();
-            mData.position = m.transform.position;
-            mData.health = m.currentHealth;
-            data.monsters.Add(mData);
-        }
+            //mData.type = m.gameObject.name.Replace("(Clone)", "").Trim();
+           // mData.position = m.transform.position;
+           // mData.health = m.currentHealth;
+           // data.monsters.Add(mData);
+       // }
 
         // 寫入檔案
         string json = JsonUtility.ToJson(data, true);
@@ -84,18 +84,18 @@ public class SaveManager : MonoBehaviour
             ph.SendMessage("UpdateUI", SendMessageOptions.DontRequireReceiver);
         }
 
-        if (UICoinsAmount.Instance != null)
-        {
-            UICoinsAmount.Instance.SetCoins(data.coins);
-        }
+        //if (UICoinsAmount.Instance != null)
+       // {
+       //     UICoinsAmount.Instance.SetCoins(data.coins);
+        //}
 
         // 2. 還原升級等級與武器模型
-        UpgradeManager um = FindObjectOfType<UpgradeManager>();
-        if (um != null && data.upgradeLevels != null)
-        {
-            um.LoadUpgradeLevels(data.upgradeLevels);
-        }
-
+        //UpgradeManager um = FindObjectOfType<UpgradeManager>();
+       // if (um != null && data.upgradeLevels != null)
+        //{
+        //    um.LoadUpgradeLevels(data.upgradeLevels);
+        //}
+    
         // 3. 還原怪物 (先清空再生成)
         MonsterHealth[] existingMonsters = FindObjectsOfType<MonsterHealth>();
         foreach (var m in existingMonsters) Destroy(m.gameObject);
