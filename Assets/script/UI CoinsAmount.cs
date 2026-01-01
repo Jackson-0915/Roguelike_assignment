@@ -1,19 +1,17 @@
-﻿using UnityEngine;
-using TMPro; // ß@ÊÇÊ¹ÓÃ TextMeshPro ±Øíš¼ÓµÄÒýÓÃ
+﻿using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
 
 public class UICoinsAmount : MonoBehaviour
 {
-    // †ÎÀýÄ£Ê½ (Singleton)£º×Œ„eµÄÄ_±¾¿ÉÒÔÖ±½ÓÓÃ UICoinsAmount.Instance ÕÒµ½ÎÒ
     public static UICoinsAmount Instance;
 
-    [Header("UI ÔO¶¨")]
-    public TextMeshProUGUI scoreText; // ÍÏÈëÄãµÄ CoinText
-
+    [Header("UI 設定")]
+    public TextMeshProUGUI[] coinTexts;
     private int currentCoins = 0;
 
     void Awake()
     {
-        // ´_±£È«ÊÀ½çÖ»ÓÐÒ»‚€ UICoinsAmount
         if (Instance == null)
         {
             Instance = this;
@@ -26,34 +24,47 @@ public class UICoinsAmount : MonoBehaviour
 
     void Start()
     {
-        UpdateUI(); // ß[‘òé_Ê¼•rÏÈï@Ê¾ 0
+        UpdateUI();
     }
 
-    // ß@‚€º¯Ê½½o½ðŽÅÄ_±¾ºô½Ð
+    // --- ★ 新增：讓 SaveManager 讀取目前的金額 ---
+    public int GetCurrentCoins()
+    {
+        return currentCoins;
+    }
+
+    // --- ★ 新增：讀檔時，強制設定金幣總數 ---
+    public void SetCoins(int amount)
+    {
+        currentCoins = amount;
+        UpdateUI();
+    }
+
     public void AddCoin(int amount)
     {
         currentCoins += amount;
         UpdateUI();
     }
 
-    void UpdateUI()
-    {
-        // ¸üÐÂÎžÄ»ÉÏµÄÎÄ×Ö
-        if (scoreText != null)
-        {
-            scoreText.text = "Coins: " + currentCoins.ToString();
-        }
-    }
-
-    // 在 UICoinsAmount 类中添加此方法
     public bool SpendCoins(int amount)
     {
         if (currentCoins >= amount)
         {
             currentCoins -= amount;
             UpdateUI();
-            return true; // 购买成功
+            return true;
         }
-        return false; // 钱不够
+        return false;
+    }
+
+    void UpdateUI()
+    {
+        foreach (TextMeshProUGUI txt in coinTexts)
+        {
+            if (txt != null)
+            {
+                txt.text = "Coins: " + currentCoins.ToString();
+            }
+        }
     }
 }

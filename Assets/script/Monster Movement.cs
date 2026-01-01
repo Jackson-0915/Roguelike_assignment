@@ -53,8 +53,8 @@ public class MonsterMovement : MonoBehaviour
         // ★ 關鍵差異 1：根據種類設定「停止距離」
         if (enemyType == EnemyType.Melee)
         {
-            // 近戰：要貼到臉上 (例如 1.5 ~ 2.0)
-            agent.stoppingDistance = attackRange - 0.5f;
+            // 改成這樣：只要進入攻擊範圍就停，不要試圖再往前擠
+            agent.stoppingDistance = 1.5f;
         }
         else
         {
@@ -68,6 +68,7 @@ public class MonsterMovement : MonoBehaviour
         if (player == null) return;
 
         float distance = Vector3.Distance(transform.position, player.position);
+        //Debug.Log("目前距離: " + distance + " / 攻擊範圍: " + attackRange);
 
         // --- 狀態機邏輯 (共用) ---
 
@@ -142,13 +143,15 @@ public class MonsterMovement : MonoBehaviour
     // A. 近戰攻擊 (揮拳/砍)
     void PerformMeleeAttack()
     {
-        animator.SetTrigger("Attack"); // 近戰動畫 Trigger
+        animator.SetTrigger("Attack");
 
-        // 簡單的距離傷害判定
+        // --- 這裡有個小問題 ---
+        // 你播放動畫的「瞬間」就造成傷害了
+        // 玩家會覺得：「怪物的拳頭還沒揮出來，我就扣血了？」
         float dist = Vector3.Distance(transform.position, player.position);
-        if (dist <= attackRange) // 再次確認距離
+        if (dist <= attackRange)
         {
-            DealDamageToPlayer();
+            DealDamageToPlayer(); // 這行執行得太快了
         }
     }
 

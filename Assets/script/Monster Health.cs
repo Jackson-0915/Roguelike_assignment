@@ -1,23 +1,43 @@
 ﻿using UnityEngine;
+using UnityEngine.UI; // ★ 1. 記得加這行
 
 public class MonsterHealth : MonoBehaviour
 {
+    [Header("UI 設定")]
+    public Image healthBarFill; // ★ 請把怪物頭頂 Canvas 裡的紅色 Fill Image 拖進來
+
     [Header("掉落物設定")]
-    public GameObject coinPrefab; // 這裡放你的金幣 Prefab
-    public Vector3 dropOffset = new Vector3(0, 0.5f, 0); // 掉落高度修正(避免金幣卡在地板)
+    public GameObject coinPrefab;
+    public Vector3 dropOffset = new Vector3(0, 0.5f, 0);
 
-    public float maxHealth = 50f;
-    private float currentHealth;
+    [Header("血量成長設定")]
+    public float baseHealth = 50f;
+    public float healthPerMinute = 30f;
 
-    void Awake()
+    // 內部變數
+    private float maxHealth;
+    public float currentHealth;
+
+    void OnEnable()
     {
+        // 怪物生成時計算血量並更新 UI
+        CalculateHealth();
+        UpdateHealthUI();
+    }
+
+    void CalculateHealth()
+    {
+        float timeInMinutes = Time.timeSinceLevelLoad / 60f;
+        maxHealth = baseHealth + (timeInMinutes * healthPerMinute);
         currentHealth = maxHealth;
     }
 
     public void TakeDamage(float amount)
     {
         currentHealth -= amount;
-        Debug.Log(gameObject.name + " 剩余血量: " + currentHealth);
+
+        // ★ 受傷時更新 UI
+        UpdateHealthUI();
 
         if (currentHealth <= 0)
         {
@@ -25,21 +45,20 @@ public class MonsterHealth : MonoBehaviour
         }
     }
 
+    // ★ 更新血條顯示
+    void UpdateHealthUI()
+    {
+        if (healthBarFill != null)
+        {
+            healthBarFill.fillAmount = currentHealth / maxHealth;
+        }
+    }
+
     void Die()
     {
-        Debug.Log("怪物已死亡！");
-        // 1. 生成金幣
         if (coinPrefab != null)
-        {
-            // 在怪物的位置 + 高度修正 生成金幣
             Instantiate(coinPrefab, transform.position + dropOffset, Quaternion.identity);
-        }
-        else
-        {
-            Debug.LogWarning("你忘了把金幣 Prefab 拉進腳本裡了！");
-        }
 
-        // 2. 銷毀怪物自己
         Destroy(gameObject);
     }
 }

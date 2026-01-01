@@ -996,7 +996,6 @@ GameObject:
   m_Component:
   - component: {fileID: 2774014963789601632}
   - component: {fileID: 5871475402190292884}
-  - component: {fileID: 5396238888305086346}
   - component: {fileID: 2322586779465948266}
   - component: {fileID: 2229441414992032748}
   - component: {fileID: 6847356795959967868}
@@ -1046,21 +1045,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &5396238888305086346
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6836781083114847515}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ba603872220bcd143a7a8099e61650ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  damage: 10
-  attackRate: 1.5
-  attackRange: 2.5
 --- !u!114 &2322586779465948266
 MonoBehaviour:
   m_ObjectHideFlags: 0

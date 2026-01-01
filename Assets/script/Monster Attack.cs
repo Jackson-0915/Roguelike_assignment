@@ -4,7 +4,7 @@ public class MonsterAttack : MonoBehaviour
 {
     public float damage = 10f;
     public float attackRate = 1.5f; // 每 1.5 秒攻击一次
-    public float attackRange = 2.5f;
+    public float attackRange = 2f;
 
     private float nextAttackTime = 0f;
     private PlayerHealth playerHealth;

@@ -1273,7 +1273,6 @@ GameObject:
   - component: {fileID: 1825802939294141125}
   - component: {fileID: 2358831312845536780}
   - component: {fileID: 8841274927630598853}
-  - component: {fileID: 6631296937718334844}
   - component: {fileID: 3075956854865554060}
   - component: {fileID: 4186311760775715783}
   - component: {fileID: 7179271179359619313}
@@ -1345,21 +1344,6 @@ CapsuleCollider:
   m_Height: 1.972815
   m_Direction: 1
   m_Center: {x: 0, y: 0.78, z: 0}
---- !u!114 &6631296937718334844
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7703407638569345239}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ba603872220bcd143a7a8099e61650ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  damage: 10
-  attackRate: 1.5
-  attackRange: 2.5
 --- !u!114 &3075956854865554060
 MonoBehaviour:
   m_ObjectHideFlags: 0

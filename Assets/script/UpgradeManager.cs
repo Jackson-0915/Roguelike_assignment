@@ -62,9 +62,26 @@ public class UpgradeManager : MonoBehaviour
     {
         isPaused = !isPaused;
         upgradePanel.SetActive(isPaused);
+
+        // 1. 暫停時間 (停止物理、動畫、怪物移動)
         Time.timeScale = isPaused ? 0f : 1f;
+
+        // 2. 處理滑鼠游標
         Cursor.visible = isPaused;
-        Cursor.lockState = isPaused ? CursorLockMode.None : CursorLockMode.Confined;
+        // 暫停時解除鎖定，遊戲時鎖定游標 (通常用 Locked 比 Confined 更好)
+        Cursor.lockState = isPaused ? CursorLockMode.None : CursorLockMode.Locked;
+
+        // 3. ★關鍵修改：直接禁用玩家的操作腳本
+        // 這樣暫停時就不能轉視角、不能走路、不能開槍
+        if (playerMovement != null)
+            playerMovement.enabled = !isPaused; // 暫停時 false(關)，遊戲時 true(開)
+
+        if (weaponSystem != null)
+            weaponSystem.enabled = !isPaused;   // 暫停時 false(關)，遊戲時 true(開)
+
+        // 4. 如果你有額外的「滑鼠視角腳本」(例如 MouseLook)，也要在這裡關掉
+        // Camera.main.GetComponent<MouseLook>().enabled = !isPaused;
+
         if (isPaused) UpdateAllUI();
     }
 
@@ -174,4 +191,28 @@ public class UpgradeManager : MonoBehaviour
             UpdateAllUI();
         }
     }
+    // 1. 抓取目前的等級數據打包
+    public int[] GetUpgradeLevels()
+    {
+        // 回傳順序：速度, 血量, 攻擊, 射速, 武器階級
+        return new int[] { speedLv, healthLv, attackLv, fireRateLv, weaponLv };
+    }
+
+    // 2. 讀檔時載入等級數據
+    public void LoadUpgradeLevels(int[] lvs)
+    {
+        if (lvs == null || lvs.Length < 5) return;
+
+        speedLv = lvs[0];
+        healthLv = lvs[1];
+        attackLv = lvs[2];
+        fireRateLv = lvs[3];
+        weaponLv = lvs[4];
+
+        // 同步更新武器模型
+        if (weaponSystem != null) weaponSystem.SwitchWeaponModel(weaponLv);
+
+        UpdateAllUI();
+    }
 }
+

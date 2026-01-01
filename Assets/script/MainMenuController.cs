@@ -1,56 +1,66 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using TMPro; // 引用 TextMeshPro
+using TMPro;
 
 public class MainMenuController : MonoBehaviour
 {
     [Header("UI 設定")]
-    public TextMeshProUGUI flashingText; // 拖入 "Press Space..." 文字
-    public float flashSpeed = 3f;        // 閃爍速度
+    public TextMeshProUGUI flashingText;
+    public float flashSpeed = 3f;
 
     [Header("場景設定")]
-    public string gameSceneName = "NHP_Prefabs"; // ★記得改成你遊戲關卡的場景名字！
+    // 這裡一定要確認跟你的 Build Settings 裡的名字一樣
+    public string gameSceneName = "NHP_Prefabs";
 
     private bool isGameStarted = false;
 
     void Update()
     {
-        // 1. 處理文字閃爍 (利用 Sin 波讓 Alpha 值在 0~1 之間擺盪)
+        // 1. 文字閃爍特效 (保持不變)
         if (flashingText != null)
         {
-            // Mathf.PingPong 也可以，但 Sin 比較平滑
             float alpha = (Mathf.Sin(Time.time * flashSpeed) + 1) / 2;
             flashingText.color = new Color(flashingText.color.r, flashingText.color.g, flashingText.color.b, alpha);
         }
 
-        // 2. 按空白鍵 -> 開始新遊戲
+        // 2. 按空白鍵 -> 開始「新遊戲」
         if (Input.GetKeyDown(KeyCode.Space) && !isGameStarted)
         {
             StartNewGame();
         }
     }
 
-    // 開始新遊戲 (空白鍵觸發)
+    // --- 按下 Space 觸發：開始新遊戲 ---
     public void StartNewGame()
     {
+        if (isGameStarted) return;
         isGameStarted = true;
-        // 這裡可以加按鍵音效
+
+        Debug.Log("開始新遊戲：清除讀檔標記");
+
+        // ★ 關鍵修正 1：設定標記為 0 (代表：不要讀檔，從頭開始)
+        PlayerPrefs.SetInt("IsLoadingGame", 0);
+
         SceneManager.LoadScene(gameSceneName);
     }
 
-    // 讀取存檔 (按鈕觸發)
+    // --- 按下 Load 按鈕觸發：讀取舊進度 ---
     public void LoadSavedGame()
     {
-        // 檢查有沒有存過 "SavedLevel" 這個紀錄
-        if (PlayerPrefs.HasKey("SavedLevel"))
-        {
-            string savedScene = PlayerPrefs.GetString("SavedLevel");
-            SceneManager.LoadScene(savedScene);
-        }
-        else
-        {
-            Debug.Log("找不到存檔，直接開始新遊戲！");
-            StartNewGame();
-        }
+        if (isGameStarted) return;
+        isGameStarted = true;
+
+        Debug.Log("讀取進度：設定讀檔標記");
+
+        // ★ 關鍵修正 2：設定標記為 1 (代表：進去後請自動 LoadGame)
+        PlayerPrefs.SetInt("IsLoadingGame", 1);
+
+        // 載入同一個遊戲場景，讓那個場景裡的 SaveManager 去處理剩下的事
+        SceneManager.LoadScene(gameSceneName);
+    }
+
+    public void QuitGame()
+    {
+        Application.Quit();
     }
 }
