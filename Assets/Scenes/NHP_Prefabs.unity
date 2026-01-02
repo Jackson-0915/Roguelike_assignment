@@ -8008,7 +8008,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &731176715
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13103,8 +13103,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 300
-  m_fontSizeBase: 300
+  m_fontSize: 150
+  m_fontSizeBase: 150
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -16079,7 +16079,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1540950965
 RectTransform:
   m_ObjectHideFlags: 0
@@ -21734,6 +21734,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 179926225174378502, guid: 53afd9410aad3c343b3ea72c18b70f9d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 242537860085370013, guid: 53afd9410aad3c343b3ea72c18b70f9d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1619805533332957948, guid: 53afd9410aad3c343b3ea72c18b70f9d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 20
@@ -21790,13 +21798,21 @@ PrefabInstance:
       propertyPath: m_Name
       value: Character
       objectReference: {fileID: 0}
+    - target: {fileID: 3626537961981613946, guid: 53afd9410aad3c343b3ea72c18b70f9d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3852269382093940804, guid: 53afd9410aad3c343b3ea72c18b70f9d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4955099435592010866, guid: 53afd9410aad3c343b3ea72c18b70f9d, type: 3}
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4975136707897402141, guid: 53afd9410aad3c343b3ea72c18b70f9d, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5003188568065928568, guid: 53afd9410aad3c343b3ea72c18b70f9d, type: 3}
       propertyPath: mainCamera
@@ -21805,6 +21821,30 @@ PrefabInstance:
     - target: {fileID: 5003188568065928568, guid: 53afd9410aad3c343b3ea72c18b70f9d, type: 3}
       propertyPath: groundLayer.m_Bits
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5132358401166677567, guid: 53afd9410aad3c343b3ea72c18b70f9d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5205085401511703716, guid: 53afd9410aad3c343b3ea72c18b70f9d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5834524848190452918, guid: 53afd9410aad3c343b3ea72c18b70f9d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6112616704314695602, guid: 53afd9410aad3c343b3ea72c18b70f9d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6322100653946264530, guid: 53afd9410aad3c343b3ea72c18b70f9d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7762004068379006209, guid: 53afd9410aad3c343b3ea72c18b70f9d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
