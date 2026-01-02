@@ -36,11 +36,11 @@ public class MainMenuController : MonoBehaviour
         if (isGameStarted) return;
         isGameStarted = true;
 
+        // ★ 加入這行：確保時間流動，否則進遊戲可能會卡住
+        Time.timeScale = 1f;
+
         Debug.Log("開始新遊戲：清除讀檔標記");
-
-        // ★ 關鍵修正 1：設定標記為 0 (代表：不要讀檔，從頭開始)
         PlayerPrefs.SetInt("IsLoadingGame", 0);
-
         SceneManager.LoadScene(gameSceneName);
     }
 
