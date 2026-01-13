@@ -1,21 +1,21 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
-using TMPro; // ★ 1. 為了顯示數字，一定要有這行引用
+using TMPro; // Required for text display components
 
 public class PlayerHealth : MonoBehaviour
 {
-    [Header("數值設置")]
+    [Header("Health Settings")]
     public float maxHealth = 100f;
     public float currentHealth;
 
-    [Header("UI 設置")]
-    public Image healthImage;          // 紅色的血條圖 (Filled 模式)
-    public TextMeshProUGUI healthText; // ★ 2. 新增：顯示數字的文字框 (80/100)
+    [Header("UI Settings")]
+    public Image healthImage;          // Red health bar (Image with Filled mode)
+    public TextMeshProUGUI healthText; // Numeric display (e.g., 80/100)
 
-    [Header("組件設置")]
-    public Animator animator;                 // 用來播死亡動畫
-    public MonoBehaviour playerControlScript; // 玩家控制腳本
-    public timer GameClocktimer;              // 計時器腳本
+    [Header("Component References")]
+    public Animator animator;                 // Used for death animation
+    public MonoBehaviour playerControlScript; // Reference to player control script
+    public timer GameClocktimer;              // Reference to the Timer script
 
     private bool isDead = false;
 
@@ -26,7 +26,7 @@ public class PlayerHealth : MonoBehaviour
 
     void Start()
     {
-        UpdateUI(); // 初始化 UI
+        UpdateUI(); // Initialize UI state
 
         if (animator == null)
             animator = GetComponentInChildren<Animator>();
@@ -39,7 +39,7 @@ public class PlayerHealth : MonoBehaviour
         currentHealth -= amount;
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
 
-        UpdateUI(); // ★ 受傷時更新
+        UpdateUI(); // Update UI when damage is taken
 
         if (currentHealth <= 0)
         {
@@ -53,22 +53,22 @@ public class PlayerHealth : MonoBehaviour
         currentHealth += bonus;
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
 
-        UpdateUI(); // ★ 升級時更新
+        UpdateUI(); // Update UI when max health is increased
     }
 
-    // --- 核心 UI 更新邏輯 ---
+    // --- Core UI Update Logic ---
     void UpdateUI()
     {
-        // 1. 更新血條長度 (圖形)
+        // 1. Update the graphical health bar fill amount
         if (healthImage != null)
         {
             healthImage.fillAmount = currentHealth / maxHealth;
         }
 
-        // 2. 更新血量數字 (文字) ★ 這裡才是你要的新功能
+        // 2. Update the numeric health text
         if (healthText != null)
         {
-            // 強制轉成整數 (int)，避免出現小數點 (例如 80.5)
+            // Cast to int to remove decimals (e.g., displaying "80" instead of "80.5")
             healthText.text = $"{(int)currentHealth} / {(int)maxHealth}";
         }
     }
@@ -78,12 +78,15 @@ public class PlayerHealth : MonoBehaviour
         if (isDead) return;
         isDead = true;
 
-        Debug.Log("玩家死亡！");
+        Debug.Log("Player has died!");
 
+        // Trigger the death animation
         if (animator != null) animator.SetTrigger("Dead");
 
+        // Disable player controls upon death
         if (playerControlScript != null) playerControlScript.enabled = false;
 
+        // Stop the survival timer and save the best time
         if (GameClocktimer != null)
         {
             float finalScore = GameClocktimer.StopTimer();
@@ -91,6 +94,7 @@ public class PlayerHealth : MonoBehaviour
                 PlayerPrefs.SetFloat("BestTime", finalScore);
         }
 
+        // Trigger Game Over logic via the GameManager
         GameManager gm = FindObjectOfType<GameManager>();
         if (gm != null) gm.TriggerGameOver();
     }
