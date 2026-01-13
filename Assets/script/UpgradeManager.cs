@@ -156,7 +156,7 @@ public class UpgradeManager : MonoBehaviour
     public void UpgradeSpeed()
     {
         if (playerMovement == null || UICoinsAmount.Instance == null) return;
-        if (speedLv < OTHER_MAX && UICoinsAmount.Instance.SpendCoins(GetStatCost(speedLv, 0))) // 速度不随武器变贵
+        if (speedLv < OTHER_MAX && UICoinsAmount.Instance.SpendCoins(GetStatCost(speedLv, 0))) 
         {
             playerMovement.walkSpeed += 0.5f;
             speedLv++;

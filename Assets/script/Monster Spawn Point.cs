@@ -20,7 +20,6 @@ public class MonsterSpawner : MonoBehaviour
 
     void Start()
     {
-        // 游戏开始第 5 秒出第一只怪
         nextSpawnTime = 5f;
     }
 
@@ -30,17 +29,13 @@ public class MonsterSpawner : MonoBehaviour
 
         gameTimer += Time.deltaTime;
 
-        // --- 核心逻辑 1：调整生成间隔 ---
-        // 每 2 分钟 (120s) 降 1 秒，最低 3 秒
+        
         int intervalStage = Mathf.FloorToInt(gameTimer / 120f);
         spawnInterval = Mathf.Max(3f, 10f - intervalStage);
 
-        // --- 核心逻辑 2：调整每波数量 ---
-        // 每 5 分钟 (300s) 增加一个怪物量
-        // 使用 Mathf.Min(6, ...) 确保最大数量不超过 6
+        
         amountPerWave = Mathf.Min(6, 1 + Mathf.FloorToInt(gameTimer / 300f));
 
-        // --- 执行生成计时 ---
         if (gameTimer >= nextSpawnTime)
         {
             SpawnWave();
