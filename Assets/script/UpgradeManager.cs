@@ -12,36 +12,33 @@ public class UpgradeManager : MonoBehaviour
     public PlayerHealth playerHealth;
 
     [Header("属性计价 (Atk/Rate/Speed/Health)")]
-    public int basePrice = 10;      // 基础起始价格
-    public int priceStep = 15;      // 属性每级增量
-    public float weaponPriceMultiplier = 2.0f; // 换枪后，属性升级价格的翻倍系数
+    public int basePrice = 10;     
+    public int priceStep = 15;      
+    public float weaponPriceMultiplier = 2.0f;
 
     [Header("武器进化计价")]
-    public int weaponEvoBasePrice = 100;    // 第一次进化的基础价格
-    public float weaponEvoExponent = 2.5f;  // 价格指数增长系数 (数值越高后期越贵)
+    public int weaponEvoBasePrice = 100;    
+    public float weaponEvoExponent = 2.5f;  
 
     private int speedLv, healthLv, attackLv, fireRateLv, weaponLv = 0;
 
-    private const int STAT_MAX = 5;      // 攻击和射速满5级可进化
-    private const int OTHER_MAX = 20;    // 速度和血量上限
-    private const int UNLOCK_REQ = 5;    // 进化门槛
+    private const int STAT_MAX = 5;      
+    private const int OTHER_MAX = 20;   
+    private const int UNLOCK_REQ = 5;    
 
     [Header("按钮文字引用 (TMP)")]
     public TextMeshProUGUI speedTxt, healthTxt, attackTxt, fireRateTxt, weaponTxt;
     [Header("UI 准星引用")]
-    public GameObject crosshairUI; // 在 Inspector 中把你的 Crosshair UI 物体拖进来
+    public GameObject crosshairUI; 
     private bool isPaused = false;
 
-    // --- 属性计价公式 ---
     int GetStatCost(int lv, int wLv)
     {
         int basicCost = basePrice + (lv * priceStep);
         return Mathf.RoundToInt(basicCost * (1 + wLv * weaponPriceMultiplier));
     }
 
-    // --- 武器进化计价公式 (新增/修改) ---
-    // 公式：基础进化价 * (系数 ^ 当前武器等级)
-    // 例如：100 * (2.5^0) = 100, 100 * (2.5^1) = 250, 100 * (2.5^2) = 625...
+   
     int GetWeaponEvoCost(int wLv)
     {
         return Mathf.RoundToInt(weaponEvoBasePrice * Mathf.Pow(weaponEvoExponent, wLv));
@@ -49,7 +46,7 @@ public class UpgradeManager : MonoBehaviour
 
     void Start()
     {
-        if (weaponSystem == null) Debug.LogError("UpgradeManager: 缺少 WeaponSystem 引用！");
+        if (weaponSystem == null) Debug.LogError("");
         upgradePanel.SetActive(false);
         UpdateAllUI();
     }
@@ -64,7 +61,6 @@ public class UpgradeManager : MonoBehaviour
         isPaused = !isPaused;
         upgradePanel.SetActive(isPaused);
 
-        // 核心修改：打开菜单时隐藏准星，关闭菜单时显示准星
         if (crosshairUI != null)
         {
             crosshairUI.SetActive(!isPaused);
@@ -72,14 +68,12 @@ public class UpgradeManager : MonoBehaviour
 
         Time.timeScale = isPaused ? 0f : 1f;
 
-        // 控制系统鼠标
-        Cursor.visible = isPaused; // 暂停时显示鼠标
-        Cursor.lockState = isPaused ? CursorLockMode.None : CursorLockMode.Confined; // 暂停时解锁鼠标
+        Cursor.visible = isPaused; 
+        Cursor.lockState = isPaused ? CursorLockMode.None : CursorLockMode.Confined; 
 
         if (isPaused) UpdateAllUI();
     }
 
-    // --- 升级逻辑 ---
 
     public void UpgradeAttack()
     {
@@ -110,20 +104,16 @@ public class UpgradeManager : MonoBehaviour
     {
         if (weaponSystem == null || UICoinsAmount.Instance == null) return;
 
-        // 1. 满足 Lv.5 门槛
         if (attackLv < UNLOCK_REQ || fireRateLv < UNLOCK_REQ) return;
 
-        // 2. 获取当前进化需要的费用
         int evoCost = GetWeaponEvoCost(weaponLv);
 
-        // 3. 检查武器库是否有下一级模型
         if (weaponLv < weaponSystem.weaponLibrary.Length - 1 &&
             UICoinsAmount.Instance.SpendCoins(evoCost))
         {
             weaponLv++;
             weaponSystem.SwitchWeaponModel(weaponLv);
 
-            // 4. 重置属性等级
             attackLv = 0;
             fireRateLv = 0;
 
@@ -131,7 +121,6 @@ public class UpgradeManager : MonoBehaviour
         }
     }
 
-    // --- UI 刷新 ---
 
     void UpdateAllUI()
     {
@@ -185,28 +174,5 @@ public class UpgradeManager : MonoBehaviour
             UpdateAllUI();
         }
     }
-    // 1. 抓取目前的等級數據打包
-   // public int[] GetUpgradeLevels()
-    //{
-        // 回傳順序：速度, 血量, 攻擊, 射速, 武器階級
-    //    return new int[] { speedLv, healthLv, attackLv, fireRateLv, weaponLv };
-    //}
-
-    // 2. 讀檔時載入等級數據
-   // public void LoadUpgradeLevels(int[] lvs)
-    //{
-    //    if (lvs == null || lvs.Length < 5) return;
-
-    //    speedLv = lvs[0];
-    //    healthLv = lvs[1];
-     //   attackLv = lvs[2];
-    //    fireRateLv = lvs[3];
-    //    weaponLv = lvs[4];
-    //
-    //    // 同步更新武器模型
-    //    if (weaponSystem != null) weaponSystem.SwitchWeaponModel(weaponLv);
-
-    //    UpdateAllUI();
-    //}
 }
 

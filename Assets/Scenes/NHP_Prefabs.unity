@@ -17455,10 +17455,10 @@ MonoBehaviour:
   playerMovement: {fileID: 1332009176}
   weaponSystem: {fileID: 1332009182}
   playerHealth: {fileID: 1332009184}
-  basePrice: 5
-  priceStep: 5
+  basePrice: 0
+  priceStep: 0
   weaponPriceMultiplier: 2
-  weaponEvoBasePrice: 50
+  weaponEvoBasePrice: 0
   weaponEvoExponent: 2.5
   speedTxt: {fileID: 1221442529}
   healthTxt: {fileID: 1179257314}
