@@ -2,42 +2,24 @@ using UnityEngine;
 
 public class MonsterBullet : MonoBehaviour
 {
-    public float speed = 10f;    // 子彈飛行速度
-    public int damage = 10;      // 傷害
-    public float lifeTime = 3f;  // 幾秒後自動銷毀 (避免飛到天荒地老)
+    public float speed = 10f;
+    public int damage = 10;
+    public float lifeTime = 3f;
+    private bool hasHit;
 
-    void Start()
-    {
-        // 時間到自動銷毀
-        Destroy(gameObject, lifeTime);
-    }
+    void Start() => Destroy(gameObject, lifeTime);
 
-    void Update()
-    {
-        // 讓子彈一直往「前方」飛
-        transform.Translate(Vector3.forward * speed * Time.deltaTime);
-    }
+    void Update() => transform.Translate(Vector3.forward * speed * Time.deltaTime);
 
-    // 當子彈撞到東西時
     void OnTriggerEnter(Collider other)
     {
-        // 1. 如果撞到玩家
-        if (other.CompareTag("Player"))
-        {
-            // 呼叫玩家扣血
-            PlayerHealth playerHealth = other.GetComponent<PlayerHealth>();
-            if (playerHealth != null)
-            {
-                playerHealth.TakeDamage(damage);
-            }
+        if (hasHit || other.GetComponentInParent<MonsterMovement>() != null || other.CompareTag("Enemy"))
+            return;
 
-            // 撞到人就銷毀子彈
-            Destroy(gameObject);
-        }
-        // 2. 如果撞到牆壁或其他障礙物 (除了敵人自己)
-        else if (!other.CompareTag("Enemy"))
-        {
-            Destroy(gameObject);
-        }
+        PlayerHealth player = other.GetComponentInParent<PlayerHealth>();
+        if (player == null && other.isTrigger) return;
+        hasHit = true;
+        if (player != null) player.TakeDamage(damage);
+        Destroy(gameObject);
     }
 }

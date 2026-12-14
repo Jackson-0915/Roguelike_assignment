@@ -14,6 +14,12 @@ public class MainMenuController : MonoBehaviour
 
     private bool isGameStarted = false;
 
+    void Start()
+    {
+        if (flashingText != null && SaveManager.HasSave)
+            flashingText.text += "\n<size=60%>Press F9 to Continue</size>";
+    }
+
     void Update()
     {
         // 1. Text flashing effect
@@ -27,6 +33,10 @@ public class MainMenuController : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Space) && !isGameStarted)
         {
             StartNewGame();
+        }
+        else if (Input.GetKeyDown(KeyCode.F9) && SaveManager.HasSave)
+        {
+            LoadSavedGame();
         }
     }
 
@@ -44,13 +54,13 @@ public class MainMenuController : MonoBehaviour
         SceneManager.LoadScene(gameSceneName);
     }
 
-    // --- Triggered by Load Button: Load existing progress ---
+    // Restore the saved run from the main menu.
     public void LoadSavedGame()
     {
         if (isGameStarted) return;
         isGameStarted = true;
 
-        Debug.Log("Loading Progress: Setting load flags");
+        Time.timeScale = 1f;
 
         // Key Fix: Set flag to 1 so the SaveManager in the next scene knows to load data
         PlayerPrefs.SetInt("IsLoadingGame", 1);

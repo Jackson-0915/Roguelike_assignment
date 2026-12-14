@@ -1313,7 +1313,7 @@ Animator:
   m_Controller: {fileID: 9100000, guid: dd834085786f9054c880f3ddeae095ce, type: 2}
   m_CullingMode: 1
   m_UpdateMode: 0
-  m_ApplyRootMotion: 1
+  m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_WarningMessage: 
@@ -1394,7 +1394,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyType: 1
-  player: {fileID: 1619805533332957948, guid: 53afd9410aad3c343b3ea72c18b70f9d, type: 3}
+  player: {fileID: 0}
   gunTip: {fileID: 7627609343511150256}
   moveSpeed: 3.5
   chaseRange: 30

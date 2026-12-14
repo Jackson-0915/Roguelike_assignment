@@ -43,6 +43,24 @@ public class MonsterMovement : MonoBehaviour
     {
         agent = GetComponent<NavMeshAgent>();
         animator = GetComponent<Animator>();
+        if (animator.runtimeAnimatorController == null)
+        {
+            Animator childAnimator = GetComponentInChildren<Animator>();
+            foreach (Animator candidate in GetComponentsInChildren<Animator>())
+            {
+                if (candidate.runtimeAnimatorController == null) continue;
+                childAnimator = candidate;
+                break;
+            }
+            animator = childAnimator;
+        }
+        if (animator != null) animator.applyRootMotion = false;
+        if (player == null || !player.gameObject.scene.IsValid())
+        {
+            PlayerHealth target = FindObjectOfType<PlayerHealth>();
+            if (target != null) player = target.transform;
+        }
+
 
         agent.speed = moveSpeed;
         agent.updateRotation = false; 
@@ -61,7 +79,7 @@ public class MonsterMovement : MonoBehaviour
 
     void Update()
     {
-        if (player == null) return;
+        if (player == null || !agent.isOnNavMesh || GameManager.IsGameplayBlocked) return;
 
         float distance = Vector3.Distance(transform.position, player.position);
 
@@ -81,11 +99,17 @@ public class MonsterMovement : MonoBehaviour
     }
 
 
+    void SetRunning(bool running)
+    {
+        if (animator != null && animator.runtimeAnimatorController != null)
+            animator.SetBool("IsRunning", running);
+    }
+
     void HandleChaseState()
     {
         agent.isStopped = false;
         agent.SetDestination(player.position);
-        animator.SetBool("IsRunning", true);
+        SetRunning(agent.velocity.sqrMagnitude > 0.01f);
 
         if (agent.velocity.magnitude > 0.1f)
         {
@@ -97,7 +121,7 @@ public class MonsterMovement : MonoBehaviour
     void HandleAttackState()
     {
         agent.isStopped = true;
-        animator.SetBool("IsRunning", false);
+        SetRunning(false);
 
         Vector3 dirToPlayer = player.position - transform.position;
         dirToPlayer.y = 0;
@@ -121,13 +145,13 @@ public class MonsterMovement : MonoBehaviour
     void HandleIdleState()
     {
         agent.isStopped = true;
-        animator.SetBool("IsRunning", false);
+        SetRunning(false);
     }
 
    
     void PerformMeleeAttack()
     {
-        animator.SetTrigger("Attack");
+        if (animator != null && animator.runtimeAnimatorController != null) animator.SetTrigger("Attack");
 
        
         float dist = Vector3.Distance(transform.position, player.position);
@@ -139,7 +163,7 @@ public class MonsterMovement : MonoBehaviour
 
     void PerformRangedAttack()
     {
-        animator.SetTrigger("Shoot");
+        if (animator != null && animator.runtimeAnimatorController != null) animator.SetTrigger("Shoot");
 
         if (muzzleFlash != null) muzzleFlash.Play();
 

@@ -765,7 +765,7 @@ Animator:
   m_Controller: {fileID: 9100000, guid: 1816cad015564ee44ac9358c242bf8c6, type: 2}
   m_CullingMode: 1
   m_UpdateMode: 0
-  m_ApplyRootMotion: 1
+  m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_WarningMessage: 
@@ -785,7 +785,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90e540b44f4d52a498489883e68c47a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  healthBarFill: {fileID: 0}
+  healthBarFill: {fileID: 9071004625458230949}
   coinPrefab: {fileID: 542288505607079569, guid: 8f875f5057a5a024296168ab3dda3810, type: 3}
   dropOffset: {x: 0, y: 1.3, z: 0}
   baseHealth: 50
@@ -825,7 +825,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyType: 0
-  player: {fileID: 1619805533332957948, guid: 53afd9410aad3c343b3ea72c18b70f9d, type: 3}
+  player: {fileID: 0}
   gunTip: {fileID: 0}
   moveSpeed: 4
   chaseRange: 50
@@ -1697,3 +1697,14 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 6555094849288028662, guid: 89db6d86a5bdfe44a940ac92eed423c8, type: 3}
   m_PrefabInstance: {fileID: 2512408152246331542}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &9071004625458230949 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5960300637247067121, guid: 89db6d86a5bdfe44a940ac92eed423c8, type: 3}
+  m_PrefabInstance: {fileID: 2512408152246331542}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:

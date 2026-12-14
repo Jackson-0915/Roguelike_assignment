@@ -4,23 +4,25 @@ using UnityEngine;
 [System.Serializable]
 public class MonsterData
 {
-    public string type;        // 記錄 Prefab 的名字
-    public Vector3 position;   // 座標
-    public float health;       // 殘餘血量
+    public string type;
+    public Vector3 position;
+    public float yaw;
+    public float health;
+    public float maxHealth;
 }
 
 [System.Serializable]
 public class GameSaveData
 {
-    // 玩家與金幣
+    public int version;
     public float playerHealth;
     public float playerMaxHealth;
-    public int coins;
     public Vector3 playerPosition;
-
-    // 升級系統等級 (速度, 血量, 攻擊, 射速, 武器階級)
+    public float playerYaw;
+    public float survivalTime;
+    public float nextWaveDelay;
+    public int coins;
     public int[] upgradeLevels;
-
-    // 怪物列表
     public List<MonsterData> monsters = new List<MonsterData>();
+    public List<Vector3> droppedCoins = new List<Vector3>();
 }

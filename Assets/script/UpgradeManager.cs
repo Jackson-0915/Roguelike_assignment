@@ -30,7 +30,17 @@ public class UpgradeManager : MonoBehaviour
     public TextMeshProUGUI speedTxt, healthTxt, attackTxt, fireRateTxt, weaponTxt;
     [Header("UI 准星引用")]
     public GameObject crosshairUI; 
-    private bool isPaused = false;
+    public GameManager gameManager;
+
+    private float baseWalkSpeed;
+    private float baseRunSpeed;
+
+    void Awake()
+    {
+        if (playerMovement == null) return;
+        baseWalkSpeed = playerMovement.walkSpeed;
+        baseRunSpeed = playerMovement.runSpeed;
+    }
 
     int GetStatCost(int lv, int wLv)
     {
@@ -46,8 +56,6 @@ public class UpgradeManager : MonoBehaviour
 
     void Start()
     {
-        if (weaponSystem == null) Debug.LogError("");
-        upgradePanel.SetActive(false);
         UpdateAllUI();
     }
 
@@ -58,22 +66,37 @@ public class UpgradeManager : MonoBehaviour
 
     public void ToggleMenu()
     {
-        isPaused = !isPaused;
-        upgradePanel.SetActive(isPaused);
-
-        if (crosshairUI != null)
-        {
-            crosshairUI.SetActive(!isPaused);
-        }
-
-        Time.timeScale = isPaused ? 0f : 1f;
-
-        Cursor.visible = isPaused; 
-        Cursor.lockState = isPaused ? CursorLockMode.None : CursorLockMode.Confined; 
-
-        if (isPaused) UpdateAllUI();
+        if (gameManager != null) gameManager.ToggleUpgradeMenu();
     }
 
+    public void SetMenuVisible(bool visible, bool showCrosshair)
+    {
+        if (upgradePanel != null) upgradePanel.SetActive(visible);
+        if (crosshairUI != null) crosshairUI.SetActive(showCrosshair);
+        if (visible) UpdateAllUI();
+    }
+
+    public int[] GetUpgradeLevels() => new[] { speedLv, healthLv, attackLv, fireRateLv, weaponLv };
+
+    public void RestoreUpgradeLevels(int[] levels)
+    {
+        speedLv = Mathf.Clamp(levels[0], 0, OTHER_MAX);
+        healthLv = Mathf.Clamp(levels[1], 0, OTHER_MAX);
+        attackLv = Mathf.Clamp(levels[2], 0, STAT_MAX);
+        fireRateLv = Mathf.Clamp(levels[3], 0, STAT_MAX);
+        weaponLv = Mathf.Clamp(levels[4], 0, weaponSystem.weaponLibrary.Length - 1);
+        weaponSystem.SwitchWeaponModel(weaponLv);
+        weaponSystem.damage += attackLv * 10f;
+        weaponSystem.fireRate = Mathf.Max(0.05f, weaponSystem.fireRate - fireRateLv * 0.02f);
+        ApplySpeedUpgrade();
+        UpdateAllUI();
+    }
+
+    void ApplySpeedUpgrade()
+    {
+        playerMovement.walkSpeed = baseWalkSpeed + speedLv * 0.5f;
+        playerMovement.runSpeed = baseRunSpeed + speedLv * 0.5f;
+    }
 
     public void UpgradeAttack()
     {
@@ -93,7 +116,7 @@ public class UpgradeManager : MonoBehaviour
         {
             if (UICoinsAmount.Instance.SpendCoins(GetStatCost(fireRateLv, weaponLv)))
             {
-                weaponSystem.fireRate -= 0.02f;
+                weaponSystem.fireRate = Mathf.Max(0.05f, weaponSystem.fireRate - 0.02f);
                 fireRateLv++;
                 UpdateAllUI();
             }
@@ -158,8 +181,8 @@ public class UpgradeManager : MonoBehaviour
         if (playerMovement == null || UICoinsAmount.Instance == null) return;
         if (speedLv < OTHER_MAX && UICoinsAmount.Instance.SpendCoins(GetStatCost(speedLv, 0))) 
         {
-            playerMovement.walkSpeed += 0.5f;
             speedLv++;
+            ApplySpeedUpgrade();
             UpdateAllUI();
         }
     }

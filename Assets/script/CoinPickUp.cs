@@ -4,13 +4,16 @@ using UnityEngine;
 
 public class CoinPickUp : MonoBehaviour
 {
+    public bool Collected { get; private set; }
+
     // Note: Since 'Is Trigger' is enabled on the collider, 
     // we must use OnTriggerEnter instead of OnCollisionEnter.
     void OnTriggerEnter(Collider other)
     {
         // Check if the object entering the trigger is tagged as "Player"
-        if (other.CompareTag("Player"))
+        if (!Collected && other.GetComponentInParent<PlayerHealth>() != null)
         {
+            Collected = true;
             // --- Logic for Economy System ---
             // Call the AddCoin function from the UICoinsAmount singleton instance.
             // This increments the player's total coin count by 5.

@@ -222,7 +222,7 @@ GameObject:
   - component: {fileID: 27086824}
   - component: {fileID: 27086826}
   m_Layer: 5
-  m_Name: Image
+  m_Name: Aim Dot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -245,7 +245,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 20, y: 20}
+  m_SizeDelta: {x: 24, y: 24}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &27086824
 MonoBehaviour:
@@ -4734,13 +4734,14 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 409603251}
+  - component: {fileID: 1993000401}
   m_Layer: 0
   m_Name: SaveSystem
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &409603251
 Transform:
   m_ObjectHideFlags: 0
@@ -8209,7 +8210,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   timerText: {fileID: 154698587}
   startOnPlay: 1
-  playerControl: {fileID: 1332009176}
   currentSurvivalTime: 0
 --- !u!4 &739431428
 Transform:
@@ -16454,7 +16454,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1598321905}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 591d8b5a033214242b0240b1cdd4fc53, type: 3}
   m_Name: 
@@ -16552,7 +16552,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   target: {fileID: 1332009179}
   offset: {x: 0, y: 18, z: -12}
-  smoothSpeed: 5
+  smoothSpeed: 8
 --- !u!1001 &1598970453
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17535,7 +17535,8 @@ MonoBehaviour:
   bestTimeText: {fileID: 2089954007}
   newRecordText: {fileID: 921717565}
   timerScript: {fileID: 739431427}
-  playerControllerScript: {fileID: 0}
+  playerControllerScript: {fileID: 1332009176}
+  upgradeManager: {fileID: 1683615118}
   menuSceneName: MainMenu
 --- !u!4 &1683615117
 Transform:
@@ -17568,10 +17569,10 @@ MonoBehaviour:
   playerMovement: {fileID: 1332009176}
   weaponSystem: {fileID: 1332009182}
   playerHealth: {fileID: 1332009184}
-  basePrice: 0
-  priceStep: 0
+  basePrice: 10
+  priceStep: 15
   weaponPriceMultiplier: 2
-  weaponEvoBasePrice: 0
+  weaponEvoBasePrice: 100
   weaponEvoExponent: 2.5
   speedTxt: {fileID: 1221442529}
   healthTxt: {fileID: 1179257314}
@@ -17579,6 +17580,7 @@ MonoBehaviour:
   fireRateTxt: {fileID: 1885935894}
   weaponTxt: {fileID: 1217702397}
   crosshairUI: {fileID: 27086822}
+  gameManager: {fileID: 1683615116}
 --- !u!1001 &1695048090
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21927,10 +21929,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: FirePoint
       objectReference: {fileID: 0}
-    - target: {fileID: 3626537961981613946, guid: 53afd9410aad3c343b3ea72c18b70f9d, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 3852269382093940804, guid: 53afd9410aad3c343b3ea72c18b70f9d, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -21946,14 +21944,6 @@ PrefabInstance:
     - target: {fileID: 4975136707897402141, guid: 53afd9410aad3c343b3ea72c18b70f9d, type: 3}
       propertyPath: m_IsActive
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5003188568065928568, guid: 53afd9410aad3c343b3ea72c18b70f9d, type: 3}
-      propertyPath: mainCamera
-      value: 
-      objectReference: {fileID: 1598321908}
-    - target: {fileID: 5003188568065928568, guid: 53afd9410aad3c343b3ea72c18b70f9d, type: 3}
-      propertyPath: groundLayer.m_Bits
-      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 5132358401166677567, guid: 53afd9410aad3c343b3ea72c18b70f9d, type: 3}
       propertyPath: m_IsActive
@@ -21982,10 +21972,6 @@ PrefabInstance:
     - target: {fileID: 7534442897594817996, guid: 53afd9410aad3c343b3ea72c18b70f9d, type: 3}
       propertyPath: m_Name
       value: FirePoint
-      objectReference: {fileID: 0}
-    - target: {fileID: 7762004068379006209, guid: 53afd9410aad3c343b3ea72c18b70f9d, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8021686222746986276, guid: 53afd9410aad3c343b3ea72c18b70f9d, type: 3}
       propertyPath: m_Name
@@ -25811,3 +25797,19 @@ SceneRoots:
   - {fileID: 149153730035533425}
   - {fileID: 196401424}
   - {fileID: 409603251}
+--- !u!114 &1993000401
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 409603249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4458f37ff748b4445ae9f7307e806b83, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  spawner: {fileID: 518553339}
+  upgrades: {fileID: 1683615118}
+  survivalTimer: {fileID: 739431427}
+  droppedCoinPrefab: {fileID: 542288505607079569, guid: 8f875f5057a5a024296168ab3dda3810, type: 3}

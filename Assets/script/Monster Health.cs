@@ -17,9 +17,12 @@ public class MonsterHealth : MonoBehaviour
     // 內部變數
     private float maxHealth;
     public float currentHealth;
+    public float MaxHealth => maxHealth;
+    public bool IsDead { get; private set; }
 
     void OnEnable()
     {
+        IsDead = false;
         // 怪物生成時計算血量並更新 UI
         CalculateHealth();
         UpdateHealthUI();
@@ -27,14 +30,17 @@ public class MonsterHealth : MonoBehaviour
 
     void CalculateHealth()
     {
-        float timeInMinutes = Time.timeSinceLevelLoad / 60f;
+        timer survivalTimer = FindObjectOfType<timer>();
+        float survivalTime = survivalTimer != null ? survivalTimer.currentSurvivalTime : Time.timeSinceLevelLoad;
+        float timeInMinutes = survivalTime / 60f;
         maxHealth = baseHealth + (timeInMinutes * healthPerMinute);
         currentHealth = maxHealth;
     }
 
     public void TakeDamage(float amount)
     {
-        currentHealth -= amount;
+        if (IsDead) return;
+        currentHealth = Mathf.Max(0f, currentHealth - amount);
 
         // ★ 受傷時更新 UI
         UpdateHealthUI();
@@ -54,8 +60,16 @@ public class MonsterHealth : MonoBehaviour
         }
     }
 
+    public void RestoreHealth(float maximum, float health)
+    {
+        maxHealth = maximum;
+        currentHealth = Mathf.Clamp(health, 0f, maximum);
+        UpdateHealthUI();
+    }
+
     void Die()
     {
+        IsDead = true;
         if (coinPrefab != null)
             Instantiate(coinPrefab, transform.position + dropOffset, Quaternion.identity);
 

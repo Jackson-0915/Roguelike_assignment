@@ -1,133 +1,194 @@
-using UnityEngine;
+using System;
 using System.IO;
-using System.Collections.Generic;
-using System.Linq; // 為了使用 Find
+using UnityEngine;
 
 public class SaveManager : MonoBehaviour
 {
-    [Header("怪物資料庫 (方案 B)")]
-    [Tooltip("請把 Assets/Character 底下的所有怪物 Prefab 拖進來")]
-    public GameObject[] monsterPrefabs;
+    private const int SaveVersion = 1;
+    public MonsterSpawner spawner;
+    public UpgradeManager upgrades;
+    public timer survivalTimer;
+    public GameObject droppedCoinPrefab;
 
-    private string filePath;
+    static string SavePath => Path.Combine(Application.persistentDataPath, "FullGameSave.json");
+    public static bool HasSave => File.Exists(SavePath);
 
-    void Awake()
+    void Start()
     {
-        // 設定存檔路徑
-        filePath = Application.persistentDataPath + "/FullGameSave.json";
+        bool loadOnStart = PlayerPrefs.GetInt("IsLoadingGame") == 1;
+        PlayerPrefs.DeleteKey("IsLoadingGame");
+        if (loadOnStart) LoadGame();
     }
 
-    // --- 執行存檔 ---
+    void Update()
+    {
+        if (GameManager.IsGameplayBlocked) return;
+        if (Input.GetKeyDown(KeyCode.F5)) SaveGame();
+        if (Input.GetKeyDown(KeyCode.F9)) LoadGame();
+    }
+
+    bool HasSceneReferences()
+    {
+        return spawner != null && spawner.monsterPrefabs != null &&
+            upgrades != null && upgrades.playerMovement != null && upgrades.playerHealth != null &&
+            upgrades.weaponSystem != null && upgrades.weaponSystem.weaponLibrary != null &&
+            upgrades.weaponSystem.weaponLibrary.Length > 0 && survivalTimer != null &&
+            droppedCoinPrefab != null && UICoinsAmount.Instance != null;
+    }
+
     public void SaveGame()
     {
-        GameSaveData data = new GameSaveData();
+        if (GameManager.IsGameplayBlocked || !HasSceneReferences()) return;
 
-        // 1. 儲存玩家資訊
-        PlayerHealth ph = FindObjectOfType<PlayerHealth>();
-        if (ph != null)
+        PlayerHealth player = upgrades.playerHealth;
+        GameSaveData data = new GameSaveData
         {
-            data.playerHealth = ph.currentHealth;
-            data.playerMaxHealth = ph.maxHealth;
-            data.playerPosition = ph.transform.position;
+            version = SaveVersion,
+            playerHealth = player.currentHealth,
+            playerMaxHealth = player.maxHealth,
+            playerPosition = player.transform.position,
+            playerYaw = player.transform.eulerAngles.y,
+            survivalTime = survivalTimer.currentSurvivalTime,
+            nextWaveDelay = spawner.SecondsUntilNextWave,
+            coins = UICoinsAmount.Instance.GetCurrentCoins(),
+            upgradeLevels = upgrades.GetUpgradeLevels()
+        };
+
+        foreach (MonsterHealth monster in FindObjectsOfType<MonsterHealth>())
+        {
+            if (monster.IsDead) continue;
+            string name = monster.gameObject.name;
+            const string cloneSuffix = "(Clone)";
+            if (name.EndsWith(cloneSuffix, StringComparison.Ordinal))
+                name = name.Substring(0, name.Length - cloneSuffix.Length);
+
+            data.monsters.Add(new MonsterData
+            {
+                type = name,
+                position = monster.transform.position,
+                yaw = monster.transform.eulerAngles.y,
+                health = monster.currentHealth,
+                maxHealth = monster.MaxHealth
+            });
         }
 
-        // 2. 儲存金幣 (使用我們更新過的 UICoinsAmount)
-        //if (UICoinsAmount.Instance != null)
-       // {
-        //    data.coins = UICoinsAmount.Instance.GetCurrentCoins();
-        //}
-
-        // 3. 儲存升級與武器階級
-        //UpgradeManager um = FindObjectOfType<UpgradeManager>();
-        //if (um != null)
-        //{
-       //     data.upgradeLevels = um.GetUpgradeLevels();
-       // }
-
-        // 4. 儲存所有怪物資訊
-       // MonsterHealth[] allMonsters = FindObjectsOfType<MonsterHealth>();
-       // foreach (MonsterHealth m in allMonsters)
-        //{
-           // MonsterData mData = new MonsterData();
-            // 移除名字後面的 (Clone) 字樣，以便讀檔時比對 Prefab 名字
-            //mData.type = m.gameObject.name.Replace("(Clone)", "").Trim();
-           // mData.position = m.transform.position;
-           // mData.health = m.currentHealth;
-           // data.monsters.Add(mData);
-       // }
-
-        // 寫入檔案
-        string json = JsonUtility.ToJson(data, true);
-        File.WriteAllText(filePath, json);
-        Debug.Log("<color=green>存檔成功！</color> 位置：" + filePath);
-    }
-
-    // --- 執行讀檔 ---
-    public void LoadGame()
-    {
-        if (!File.Exists(filePath))
+        foreach (CoinPickUp coin in FindObjectsOfType<CoinPickUp>())
         {
-            Debug.LogWarning("找不到存檔檔案！");
+            if (!coin.Collected) data.droppedCoins.Add(coin.transform.position);
+        }
+
+        if (!IsValid(data))
+        {
+            Debug.LogWarning("The current game state could not be saved.", this);
             return;
         }
 
-        string json = File.ReadAllText(filePath);
-        GameSaveData data = JsonUtility.FromJson<GameSaveData>(json);
-
-        // 1. 還原玩家與金幣
-        PlayerHealth ph = FindObjectOfType<PlayerHealth>();
-        if (ph != null)
+        try
         {
-            ph.maxHealth = data.playerMaxHealth;
-            ph.currentHealth = data.playerHealth;
-            ph.transform.position = data.playerPosition;
-            ph.SendMessage("UpdateUI", SendMessageOptions.DontRequireReceiver);
+            string temporaryPath = SavePath + ".tmp";
+            File.WriteAllText(temporaryPath, JsonUtility.ToJson(data, true));
+            if (HasSave) File.Replace(temporaryPath, SavePath, null);
+            else File.Move(temporaryPath, SavePath);
+            Debug.Log("Game saved.", this);
         }
-
-        //if (UICoinsAmount.Instance != null)
-       // {
-       //     UICoinsAmount.Instance.SetCoins(data.coins);
-        //}
-
-        // 2. 還原升級等級與武器模型
-        //UpgradeManager um = FindObjectOfType<UpgradeManager>();
-       // if (um != null && data.upgradeLevels != null)
-        //{
-        //    um.LoadUpgradeLevels(data.upgradeLevels);
-        //}
-    
-        // 3. 還原怪物 (先清空再生成)
-        MonsterHealth[] existingMonsters = FindObjectsOfType<MonsterHealth>();
-        foreach (var m in existingMonsters) Destroy(m.gameObject);
-
-        foreach (MonsterData mData in data.monsters)
+        catch (Exception exception) when (exception is IOException || exception is UnauthorizedAccessException)
         {
-            // 從我們手動拖入的陣列中尋找名字相同的 Prefab
-            GameObject prefab = System.Array.Find(monsterPrefabs, p => p.name == mData.type);
-
-            if (prefab != null)
-            {
-                GameObject newMonster = Instantiate(prefab, mData.position, Quaternion.identity);
-                MonsterHealth mh = newMonster.GetComponent<MonsterHealth>();
-                if (mh != null)
-                {
-                    mh.currentHealth = mData.health;
-                    // 更新怪物的頭頂血條
-                    mh.SendMessage("UpdateHealthUI", SendMessageOptions.DontRequireReceiver);
-                }
-            }
-            else
-            {
-                Debug.LogError("讀檔錯誤：在 Monster Prefabs 清單中找不到名為 " + mData.type + " 的物件！");
-            }
+            Debug.LogWarning($"Could not save the game: {exception.Message}", this);
         }
-        Debug.Log("<color=cyan>讀檔完成！</color>");
     }
 
-    // 測試用快捷鍵
-    void Update()
+    public void LoadGame()
     {
-        if (Input.GetKeyDown(KeyCode.F5)) SaveGame(); // 按 F5 存檔
-        if (Input.GetKeyDown(KeyCode.F9)) LoadGame(); // 按 F9 讀檔
+        if (GameManager.IsGameplayBlocked || !HasSceneReferences() || !HasSave) return;
+
+        GameSaveData data;
+        try
+        {
+            data = JsonUtility.FromJson<GameSaveData>(File.ReadAllText(SavePath));
+        }
+        catch (Exception exception) when (exception is IOException || exception is UnauthorizedAccessException ||
+                                         exception is ArgumentException)
+        {
+            Debug.LogWarning($"Could not read the save: {exception.Message}", this);
+            return;
+        }
+
+        if (!IsValid(data))
+        {
+            Debug.LogWarning("The save is invalid or uses an unsupported version.", this);
+            return;
+        }
+
+        if (data.version == SaveVersion)
+        {
+            survivalTimer.RestoreTime(data.survivalTime);
+            spawner.RestoreWave(data.survivalTime, data.nextWaveDelay);
+            upgrades.RestoreUpgradeLevels(data.upgradeLevels);
+            UICoinsAmount.Instance.SetCoins(data.coins);
+            ClearObjects(FindObjectsOfType<MonsterHealth>());
+            ClearObjects(FindObjectsOfType<CoinPickUp>());
+            ClearObjects(FindObjectsOfType<Bullet>());
+            ClearObjects(FindObjectsOfType<MonsterBullet>());
+            upgrades.weaponSystem.ResetCooldown();
+
+            foreach (MonsterData monster in data.monsters)
+            {
+                MonsterHealth restored = spawner.Spawn(FindPrefab(monster.type), monster.position,
+                    Quaternion.Euler(0f, monster.yaw, 0f));
+                restored.RestoreHealth(monster.maxHealth, monster.health);
+            }
+
+            foreach (Vector3 position in data.droppedCoins)
+                Instantiate(droppedCoinPrefab, position, Quaternion.identity);
+        }
+
+        float yaw = data.version == 0 ? upgrades.playerMovement.transform.eulerAngles.y : data.playerYaw;
+        upgrades.playerMovement.RestorePosition(data.playerPosition, yaw);
+        upgrades.playerHealth.RestoreHealth(data.playerMaxHealth, data.playerHealth);
+        Debug.Log("Game loaded.", this);
+    }
+
+    bool IsValid(GameSaveData data)
+    {
+        if (data == null || !IsPositionValid(data.playerPosition) ||
+            !IsNonNegative(data.playerHealth) || data.playerHealth == 0f ||
+            !IsNonNegative(data.playerMaxHealth) || data.playerHealth > data.playerMaxHealth)
+            return false;
+
+        // The original save only recorded the player's position and health.
+        if (data.version == 0) return true;
+
+        if (data.version != SaveVersion || data.coins < 0 ||
+            !IsFinite(data.playerYaw) || !IsNonNegative(data.survivalTime) || !IsNonNegative(data.nextWaveDelay) ||
+            data.upgradeLevels == null || data.upgradeLevels.Length != 5 ||
+            data.monsters == null || data.droppedCoins == null)
+            return false;
+
+        foreach (MonsterData monster in data.monsters)
+        {
+            if (monster == null || !MonsterSpawner.IsEnemyPrefab(FindPrefab(monster.type)) ||
+                !IsPositionValid(monster.position) || !IsFinite(monster.yaw) ||
+                !IsNonNegative(monster.health) || monster.health == 0f ||
+                !IsNonNegative(monster.maxHealth) || monster.health > monster.maxHealth)
+                return false;
+        }
+
+        return data.droppedCoins.TrueForAll(IsPositionValid);
+    }
+
+    GameObject FindPrefab(string type) =>
+        Array.Find(spawner.monsterPrefabs, prefab => prefab != null && prefab.name == type);
+
+    static bool IsFinite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
+    static bool IsNonNegative(float value) => IsFinite(value) && value >= 0f;
+    static bool IsPositionValid(Vector3 value) => IsFinite(value.x) && IsFinite(value.y) && IsFinite(value.z);
+
+    static void ClearObjects<T>(T[] objects) where T : Component
+    {
+        foreach (T component in objects)
+        {
+            component.gameObject.SetActive(false);
+            Destroy(component.gameObject);
+        }
     }
 }

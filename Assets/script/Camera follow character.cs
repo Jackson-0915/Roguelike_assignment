@@ -4,26 +4,27 @@ public class CameraFollow : MonoBehaviour
 {
     public Transform target;
     public Vector3 offset = new Vector3(0f, 10f, -8f);
-    public float smoothSpeed = 5f;
+    [Min(0f)] public float smoothSpeed = 5f;
 
-    void Start() // ★ 新增這個 Start
+    void Start()
     {
-        if (target != null)
-        {
-            // 遊戲一開始，直接把攝影機瞬移到目標位置，不要平滑移動
-            Vector3 desiredPosition = target.position + offset;
-            transform.position = desiredPosition;
-            transform.LookAt(target);
-        }
+        if (target == null) return;
+        transform.position = target.position + offset;
+        SetViewAngle();
     }
+
     void LateUpdate()
     {
         if (target == null) return;
+        float blend = 1f - Mathf.Exp(-smoothSpeed * Time.deltaTime);
+        transform.position = Vector3.Lerp(transform.position, target.position + offset, blend);
+        SetViewAngle();
+    }
 
-        Vector3 desiredPosition = target.position + offset;
-        Vector3 smoothedPosition = Vector3.Lerp(transform.position, desiredPosition, smoothSpeed * Time.deltaTime);
-        transform.position = smoothedPosition;
-
-        transform.LookAt(target);
+    void SetViewAngle()
+    {
+        // Keep the view steady while the camera catches up to the player.
+        if (offset.sqrMagnitude > 0.001f)
+            transform.rotation = Quaternion.LookRotation(-offset);
     }
 }

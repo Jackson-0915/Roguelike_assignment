@@ -1,12 +1,14 @@
 ﻿using UnityEngine;
 
+[DefaultExecutionOrder(100)]
 public class WeaponSystem : MonoBehaviour
 {
     [System.Serializable]
     public struct WeaponData
     {
         public string weaponName;
-        public GameObject model;    
+        public GameObject model;
+        public Transform firePoint;
         public float baseDamage;
         public float baseFireRate;
         [Header("霰弹枪设置")]
@@ -25,23 +27,20 @@ public class WeaponSystem : MonoBehaviour
 
     public GameObject bulletPrefab;
     public Transform firePoint;
-    private float nextFireTime = 0f;
+    public Animator animator;
+    private float nextFireTime;
+    private PlayerMovement player;
 
-    void Start()
+    void Awake()
     {
-        if (weaponLibrary != null && weaponLibrary.Length > 0)
-        {
-            SwitchWeaponModel(0);
-        }
-        else
-        {
-            Debug.LogError("empty");
-        }
+        player = GetComponent<PlayerMovement>();
+        if (weaponLibrary != null && weaponLibrary.Length > 0) SwitchWeaponModel(0);
     }
 
-    void Update()
+    void LateUpdate()
     {
-        if (Input.GetMouseButton(0) && Time.time >= nextFireTime && fireRate > 0)
+        if (GameManager.IsGameplayBlocked) return;
+        if ((Input.GetMouseButtonDown(0) || Input.GetMouseButton(0)) && Time.time >= nextFireTime && fireRate > 0)
         {
             Shoot();
             nextFireTime = Time.time + fireRate;
@@ -50,7 +49,8 @@ public class WeaponSystem : MonoBehaviour
 
     public void SwitchWeaponModel(int level)
     {
-        if (weaponLibrary == null || level >= weaponLibrary.Length) return;
+        if (weaponLibrary == null || level < 0 || level >= weaponLibrary.Length) return;
+        WeaponData weapon = weaponLibrary[level];
 
         for (int i = 0; i < weaponLibrary.Length; i++)
         {
@@ -58,28 +58,44 @@ public class WeaponSystem : MonoBehaviour
                 weaponLibrary[i].model.SetActive(i == level);
         }
 
-       
-        damage = weaponLibrary[level].baseDamage;
-        fireRate = weaponLibrary[level].baseFireRate;
-        currentPelletCount = weaponLibrary[level].pelletCount;
-        currentSpreadAngle = weaponLibrary[level].spreadAngle;
+        damage = weapon.baseDamage;
+        fireRate = weapon.baseFireRate;
+        currentPelletCount = weapon.pelletCount;
+        currentSpreadAngle = weapon.spreadAngle;
+        firePoint = weapon.firePoint;
+        if (firePoint == null && weapon.model != null)
+            firePoint = weapon.model.transform.Find("FirePoint");
+        if (firePoint == null)
+            Debug.LogWarning($"Missing FirePoint for {weapon.weaponName}.", this);
+    }
 
-        Transform newFirePoint = weaponLibrary[level].model.transform.Find("FirePoint");
-        if (newFirePoint != null) firePoint = newFirePoint;
-
-        Debug.Log("change weapon:" + weaponLibrary[level].weaponName);
+    public void ResetCooldown()
+    {
+        nextFireTime = Time.time;
     }
 
     void Shoot()
     {
         if (bulletPrefab == null || firePoint == null) return;
+        if (animator != null) animator.SetTrigger("Shoot");
+
+        Vector3 muzzlePosition = firePoint.position;
+        Quaternion aimRotation = firePoint.rotation;
+        if (player != null && PlayerMovement.TryGetAimPoint(muzzlePosition.y, out Vector3 target))
+        {
+            Vector3 direction = target - muzzlePosition;
+            if (direction.sqrMagnitude > 0.04f)
+                aimRotation = Quaternion.LookRotation(direction);
+            else
+                aimRotation = player.transform.rotation;
+        }
 
         for (int i = 0; i < Mathf.Max(1, currentPelletCount); i++)
         {
             float randomOffset = Random.Range(-currentSpreadAngle / 2f, currentSpreadAngle / 2f);
-            Quaternion bulletRotation = firePoint.rotation * Quaternion.Euler(0, randomOffset, 0);
+            Quaternion bulletRotation = aimRotation * Quaternion.Euler(0, randomOffset, 0);
 
-            GameObject bulletObj = Instantiate(bulletPrefab, firePoint.position, bulletRotation);
+            GameObject bulletObj = Instantiate(bulletPrefab, muzzlePosition, bulletRotation);
 
             Bullet bulletScript = bulletObj.GetComponent<Bullet>();
             if (bulletScript != null)

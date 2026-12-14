@@ -9,6 +9,7 @@ public class Bullet : MonoBehaviour
 
     [Header("特效設定")]
     public GameObject hitEffectPrefab;
+    private bool hasHit;
 
     void Start()
     {
@@ -22,21 +23,15 @@ public class Bullet : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Enemy"))
-        {
-            MonsterHealth monster = other.GetComponent<MonsterHealth>();
-            if (monster != null)
-            {
-                monster.TakeDamage(damage); // 这里的 damage 是枪传进来的实时数值
-            }
-            SpawnHitEffect();
-            Destroy(gameObject);
-        }
-        else if (other.CompareTag("Wall") || other.CompareTag("Ground"))
-        {
-            SpawnHitEffect();
-            Destroy(gameObject);
-        }
+        if (hasHit) return;
+
+        MonsterHealth monster = other.GetComponentInParent<MonsterHealth>();
+        if (monster == null && !other.CompareTag("Wall") && !other.CompareTag("Ground")) return;
+
+        hasHit = true;
+        if (monster != null) monster.TakeDamage(damage);
+        SpawnHitEffect();
+        Destroy(gameObject);
     }
 
     void SpawnHitEffect()

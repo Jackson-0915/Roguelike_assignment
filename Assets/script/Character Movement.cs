@@ -1,92 +1,113 @@
-﻿
-using UnityEngine;
+﻿using UnityEngine;
 
 [RequireComponent(typeof(CharacterController))]
 public class PlayerMovement : MonoBehaviour
 {
-    [Header("數值設定")]
-    public float walkSpeed = 5f;
-    public float runSpeed = 8f;
+    public float walkSpeed = 4.2f;
+    public float runSpeed = 6.6f;
     public float gravity = 20f;
 
-    [Header("元件設定")]
+    [Header("Movement Feel")]
+    [Min(0.01f)] public float accelerationTime = 0.14f;
+    [Min(0.01f)] public float brakingTime = 0.09f;
+    [Min(0.01f)] public float turnSmoothTime = 0.055f;
+    [Range(0.1f, 1f)] public float strafeSpeedMultiplier = 0.84f;
+    [Range(0.1f, 1f)] public float backwardSpeedMultiplier = 0.72f;
     public Animator soldierAnimator;
 
     private CharacterController controller;
-    private Vector3 moveInput;
-    private Vector3 velocity;
-    private float currentSpeed;
+    private Vector3 horizontalMotion;
+    private float verticalSpeed;
+    private float turnVelocity;
 
     void Awake()
     {
         controller = GetComponent<CharacterController>();
+    }
 
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = false;
+    void OnDisable()
+    {
+        horizontalMotion = Vector3.zero;
+        turnVelocity = 0f;
     }
 
     void Update()
     {
-        if (Cursor.lockState != CursorLockMode.None)
-        {
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = false; 
-        }
+        if (GameManager.IsGameplayBlocked) return;
 
-        RotateToMouse();
-
-        HandleMovementInput();
+        Vector2 axes = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
+        Vector2 input = Vector2.ClampMagnitude(axes, 1f);
+        float speed = Input.GetKey(KeyCode.LeftShift) ? runSpeed : walkSpeed;
+        if (TryGetAimPoint(transform.position.y, out Vector3 aimPoint))
+            RotateToward(aimPoint, Time.deltaTime);
+        MoveCharacter(input, speed, Time.deltaTime);
     }
 
-    void HandleMovementInput()
+    public void RestorePosition(Vector3 position, float yaw)
     {
-        float h = Input.GetAxisRaw("Horizontal");
-        float v = Input.GetAxisRaw("Vertical");
-
-        moveInput = new Vector3(h, 0f, v).normalized;
-        bool isSprinting = Input.GetKey(KeyCode.LeftShift);
-        currentSpeed = isSprinting ? runSpeed : walkSpeed;
+        controller.enabled = false;
+        transform.SetPositionAndRotation(position, Quaternion.Euler(0f, yaw, 0f));
+        controller.enabled = true;
+        horizontalMotion = Vector3.zero;
+        verticalSpeed = 0f;
+        turnVelocity = 0f;
     }
 
-    void RotateToMouse()
+    public static bool TryGetAimPoint(float height, out Vector3 point)
     {
-        if (Camera.main == null) return;
+        point = Vector3.zero;
+        Camera camera = Camera.main;
+        if (camera == null) return false;
 
-        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-        Plane groundPlane = new Plane(Vector3.up, transform.position);
+        Ray ray = camera.ScreenPointToRay(UICrosshair.AimScreenPosition);
+        Plane plane = new Plane(Vector3.up, new Vector3(0f, height, 0f));
+        if (!plane.Raycast(ray, out float distance)) return false;
 
-        Vector3 targetPoint;
-
-        if (groundPlane.Raycast(ray, out float hitDist))
-        {
-            targetPoint = ray.GetPoint(hitDist);
-        }
-        else
-        {
-            
-            targetPoint = ray.GetPoint(1000f);
-        }
-
-        
-
-        Vector3 lookDir = targetPoint - transform.position;
-        lookDir.y = 0; 
-
-        if (lookDir.sqrMagnitude > 0.01f)
-        {
-            transform.rotation = Quaternion.LookRotation(lookDir);
-        }
+        point = ray.GetPoint(distance);
+        return true;
     }
 
-    void FixedUpdate()
+    void RotateToward(Vector3 aimPoint, float deltaTime)
     {
-        Vector3 motion = moveInput * currentSpeed;
+        Vector3 direction = aimPoint - transform.position;
+        direction.y = 0f;
+        if (direction.sqrMagnitude < 0.12f) return;
 
-        if (controller.isGrounded && velocity.y < 0) velocity.y = -2f;
-        else velocity.y -= gravity * Time.fixedDeltaTime;
-
-        motion.y = velocity.y;
-        controller.Move(motion * Time.fixedDeltaTime);
+        float targetYaw = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg;
+        float yaw = Mathf.SmoothDampAngle(transform.eulerAngles.y, targetYaw,
+            ref turnVelocity, turnSmoothTime, 1600f, deltaTime);
+        transform.rotation = Quaternion.Euler(0f, yaw, 0f);
     }
-    
+
+    void MoveCharacter(Vector2 input, float desiredSpeed, float deltaTime)
+    {
+        Vector3 worldInput = new Vector3(input.x, 0f, input.y);
+        Vector3 localInput = transform.InverseTransformDirection(worldInput).normalized;
+        float forwardMultiplier = localInput.z < 0f ? backwardSpeedMultiplier : 1f;
+        float speedLimit = desiredSpeed * Mathf.Lerp(forwardMultiplier, strafeSpeedMultiplier,
+            localInput.x * localInput.x);
+        Vector3 targetMotion = worldInput * speedLimit;
+        float responseTime = input.sqrMagnitude > 0f ? accelerationTime : brakingTime;
+        float maxSpeed = Mathf.Max(walkSpeed, runSpeed);
+        horizontalMotion = Vector3.MoveTowards(horizontalMotion, targetMotion, maxSpeed / responseTime * deltaTime);
+
+        verticalSpeed = controller.isGrounded && verticalSpeed < 0f ? -2f : verticalSpeed - gravity * deltaTime;
+        controller.Move((horizontalMotion + Vector3.up * verticalSpeed) * deltaTime);
+
+        if (soldierAnimator == null) return;
+        Vector3 horizontalVelocity = controller.velocity;
+        horizontalVelocity.y = 0f;
+        Vector3 localVelocity = transform.InverseTransformDirection(horizontalVelocity);
+        Vector3 blend = Vector3.ClampMagnitude(localVelocity / Mathf.Max(speedLimit, 0.01f), 1f);
+        soldierAnimator.SetFloat("InputX", blend.x, 0.06f, deltaTime);
+        soldierAnimator.SetFloat("InputZ", blend.z, 0.06f, deltaTime);
+
+        // Ground-relative stride speeds measured on this avatar in the four locomotion clips at 1x.
+        Vector3 direction = localVelocity.normalized;
+        float straightStride = direction.z < 0f ? 2.4f : 3.9f;
+        float strideSpeed = Mathf.Lerp(straightStride, 2.9f, direction.x * direction.x);
+        float strideRate = Mathf.Clamp(localVelocity.magnitude / strideSpeed, 0.65f, 3f);
+        float playbackSpeed = Mathf.Lerp(1f, strideRate, blend.magnitude);
+        soldierAnimator.SetFloat("LocomotionSpeed", playbackSpeed, 0.1f, deltaTime);
+    }
 }

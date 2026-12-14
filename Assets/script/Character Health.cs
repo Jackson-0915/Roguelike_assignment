@@ -73,29 +73,31 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
+    public void RestoreHealth(float maximum, float current)
+    {
+        maxHealth = maximum;
+        currentHealth = Mathf.Clamp(current, 0f, maximum);
+        UpdateUI();
+    }
+
     void Die()
     {
         if (isDead) return;
         isDead = true;
 
-        Debug.Log("Player has died!");
-
-        // Trigger the death animation
-        if (animator != null) animator.SetTrigger("Dead");
-
-        // Disable player controls upon death
-        if (playerControlScript != null) playerControlScript.enabled = false;
-
-        // Stop the survival timer and save the best time
-        if (GameClocktimer != null)
+        if (animator != null && animator.runtimeAnimatorController != null)
         {
-            float finalScore = GameClocktimer.StopTimer();
-            if (finalScore > PlayerPrefs.GetFloat("BestTime", 0))
-                PlayerPrefs.SetFloat("BestTime", finalScore);
+            animator.updateMode = AnimatorUpdateMode.UnscaledTime;
+            animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            int upperBody = animator.GetLayerIndex("UpperBody");
+            if (upperBody >= 0) animator.SetLayerWeight(upperBody, 0f);
+            animator.SetTrigger("Dead");
         }
 
-        // Trigger Game Over logic via the GameManager
-        GameManager gm = FindObjectOfType<GameManager>();
-        if (gm != null) gm.TriggerGameOver();
+        if (playerControlScript != null) playerControlScript.enabled = false;
+        if (GameClocktimer != null) GameClocktimer.StopTimer();
+
+        GameManager game = FindObjectOfType<GameManager>();
+        if (game != null) game.TriggerGameOver();
     }
 }

@@ -18,14 +18,35 @@ public class MonsterSpawner : MonoBehaviour
     private float nextSpawnTime;
     private float gameTimer;
 
-    void Start()
+    public float SecondsUntilNextWave => Mathf.Max(0f, nextSpawnTime - gameTimer);
+
+    void Awake()
     {
         nextSpawnTime = 5f;
     }
 
+    public void RestoreWave(float elapsed, float delay)
+    {
+        gameTimer = elapsed;
+        nextSpawnTime = elapsed + delay;
+    }
+
+    public MonsterHealth Spawn(GameObject prefab, Vector3 position, Quaternion rotation)
+    {
+        GameObject monster = Instantiate(prefab, position, rotation);
+        monster.GetComponent<MonsterMovement>().player = player;
+        return monster.GetComponent<MonsterHealth>();
+    }
+
+    public static bool IsEnemyPrefab(GameObject prefab)
+    {
+        return prefab != null && prefab.TryGetComponent<MonsterMovement>(out _) &&
+            prefab.TryGetComponent<MonsterHealth>(out _);
+    }
+
     void Update()
     {
-        if (player == null || monsterPrefabs == null || monsterPrefabs.Length == 0) return;
+        if (GameManager.IsGameplayBlocked || player == null || monsterPrefabs == null || monsterPrefabs.Length == 0) return;
 
         gameTimer += Time.deltaTime;
 
@@ -56,20 +77,24 @@ public class MonsterSpawner : MonoBehaviour
         int randomIndex = Random.Range(0, monsterPrefabs.Length);
         GameObject selectedMonster = monsterPrefabs[randomIndex];
 
-        Vector2 randomPoint = Random.insideUnitCircle.normalized;
-        float randomDist = Random.Range(minSpawnRadius, maxSpawnRadius);
-        Vector3 spawnPos = player.position + new Vector3(randomPoint.x, 0, randomPoint.y) * randomDist;
-
-        NavMeshHit hit;
-        if (NavMesh.SamplePosition(spawnPos, out hit, 10f, NavMesh.AllAreas))
+        if (!IsEnemyPrefab(selectedMonster))
         {
-            GameObject newMonster = Instantiate(selectedMonster, hit.position, Quaternion.identity);
-            MonsterMovement aiScript = newMonster.GetComponent<MonsterMovement>();
+            Debug.LogWarning("Enemy prefabs need MonsterMovement and MonsterHealth on their root.", this);
+            return;
+        }
 
-            if (aiScript != null)
-            {
-                aiScript.player = this.player;
-            }
+        float radius = maxSpawnRadius;
+        MonsterMovement movement = selectedMonster.GetComponent<MonsterMovement>();
+        float chaseDistance = Mathf.Max(0f, movement.chaseRange - 0.5f);
+        radius = Mathf.Min(radius, chaseDistance);
+        Vector2 direction = Random.insideUnitCircle.normalized;
+        float distance = Random.Range(Mathf.Min(minSpawnRadius, radius), radius);
+        Vector3 spawnPosition = player.position + new Vector3(direction.x, 0, direction.y) * distance;
+
+        if (NavMesh.SamplePosition(spawnPosition, out NavMeshHit hit, 10f, NavMesh.AllAreas) &&
+            Vector3.Distance(player.position, hit.position) <= movement.chaseRange)
+        {
+            Spawn(selectedMonster, hit.position, Quaternion.identity);
         }
     }
 }
