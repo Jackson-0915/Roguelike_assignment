@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.AI;
 
 public class MonsterSpawner : MonoBehaviour
@@ -15,6 +16,8 @@ public class MonsterSpawner : MonoBehaviour
     public float spawnInterval = 10f;
     public int amountPerWave = 1;
 
+    [Min(1)] public int maxActiveEnemies = 64;
+    private readonly List<MonsterHealth> spawned = new List<MonsterHealth>();
     private float nextSpawnTime;
     private float gameTimer;
 
@@ -35,7 +38,9 @@ public class MonsterSpawner : MonoBehaviour
     {
         GameObject monster = Instantiate(prefab, position, rotation);
         monster.GetComponent<MonsterMovement>().player = player;
-        return monster.GetComponent<MonsterHealth>();
+        var health = monster.GetComponent<MonsterHealth>();
+        spawned.Add(health);
+        return health;
     }
 
     public static bool IsEnemyPrefab(GameObject prefab)
@@ -66,7 +71,21 @@ public class MonsterSpawner : MonoBehaviour
 
     void SpawnWave()
     {
-        for (int i = 0; i < amountPerWave; i++)
+        // Retire distant stragglers outside every chase radius. Never award loot for this.
+        float retireDistance = Mathf.Max(90f, maxSpawnRadius * 2f);
+        for (int i = spawned.Count - 1; i >= 0; i--)
+        {
+            MonsterHealth enemy = spawned[i];
+            if (enemy != null && enemy.isActiveAndEnabled && !enemy.IsDead)
+            {
+                if ((enemy.transform.position - player.position).sqrMagnitude < retireDistance * retireDistance)
+                    continue;
+                Destroy(enemy.gameObject);
+            }
+            spawned.RemoveAt(i);
+        }
+
+        for (int i = 0; i < amountPerWave && spawned.Count < maxActiveEnemies; i++)
         {
             SpawnMonster();
         }
@@ -87,14 +106,18 @@ public class MonsterSpawner : MonoBehaviour
         MonsterMovement movement = selectedMonster.GetComponent<MonsterMovement>();
         float chaseDistance = Mathf.Max(0f, movement.chaseRange - 0.5f);
         radius = Mathf.Min(radius, chaseDistance);
-        Vector2 direction = Random.insideUnitCircle.normalized;
-        float distance = Random.Range(Mathf.Min(minSpawnRadius, radius), radius);
-        Vector3 spawnPosition = player.position + new Vector3(direction.x, 0, direction.y) * distance;
-
-        if (NavMesh.SamplePosition(spawnPosition, out NavMeshHit hit, 10f, NavMesh.AllAreas) &&
-            Vector3.Distance(player.position, hit.position) <= movement.chaseRange)
+        for (int attempt = 0; attempt < 5; attempt++)
         {
+            Vector2 direction = Random.insideUnitCircle.normalized;
+            float distance = Random.Range(Mathf.Min(minSpawnRadius, radius), radius);
+            Vector3 candidate = player.position + new Vector3(direction.x, 0, direction.y) * distance;
+            if (!NavMesh.SamplePosition(candidate, out NavMeshHit hit, 4f, NavMesh.AllAreas)) continue;
+            float actualDistance = Vector3.Distance(player.position, hit.position);
+            if (actualDistance > movement.chaseRange || actualDistance < radius * 0.65f) continue;
+            if (Physics.CheckCapsule(hit.position + Vector3.up * 0.6f, hit.position + Vector3.up * 1.8f,
+                0.4f, Physics.AllLayers, QueryTriggerInteraction.Ignore)) continue;
             Spawn(selectedMonster, hit.position, Quaternion.identity);
+            return;
         }
     }
 }

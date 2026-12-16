@@ -7,6 +7,7 @@ public class timer : MonoBehaviour
     public bool startOnPlay = true;
     public float currentSurvivalTime;
     private bool isRunning;
+    private int displayedSecond = -1;
 
     void Start()
     {
@@ -23,12 +24,10 @@ public class timer : MonoBehaviour
 
     void UpdateUI()
     {
-        if (timerText != null)
-        {
-            int minutes = Mathf.FloorToInt(currentSurvivalTime / 60);
-            int seconds = Mathf.FloorToInt(currentSurvivalTime % 60);
-            timerText.text = $"{minutes:00}:{seconds:00}";
-        }
+        int elapsed = Mathf.FloorToInt(currentSurvivalTime);
+        if (timerText == null || displayedSecond == elapsed) return;
+        displayedSecond = elapsed;
+        timerText.text = $"{elapsed / 60:00}:{elapsed % 60:00}";
     }
 
     public void RestoreTime(float seconds)

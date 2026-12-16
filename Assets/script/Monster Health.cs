@@ -28,9 +28,11 @@ public class MonsterHealth : MonoBehaviour
         UpdateHealthUI();
     }
 
+    private static timer survivalTimer;
+
     void CalculateHealth()
     {
-        timer survivalTimer = FindObjectOfType<timer>();
+        if (survivalTimer == null) survivalTimer = FindObjectOfType<timer>();
         float survivalTime = survivalTimer != null ? survivalTimer.currentSurvivalTime : Time.timeSinceLevelLoad;
         float timeInMinutes = survivalTime / 60f;
         maxHealth = baseHealth + (timeInMinutes * healthPerMinute);
