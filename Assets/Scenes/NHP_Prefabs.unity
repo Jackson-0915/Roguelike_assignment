@@ -21255,6 +21255,7 @@ GameObject:
   - component: {fileID: 2076856376}
   - component: {fileID: 2076856378}
   - component: {fileID: 2076856380}
+  - component: {fileID: 2076856381}
   m_Layer: 3
   m_Name: Terrain
   m_TagString: Ground
@@ -21262,6 +21263,19 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
   m_IsActive: 1
+--- !u!114 &2076856381
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2076856374}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c7e765c6e7641ca8b30f29ffed7c8be, type: 3}
+  m_Name: TreeCollision
+  m_EditorClassIdentifier:
+  placedTrees: {fileID: 355057133}
 --- !u!218 &2076856376
 Terrain:
   m_ObjectHideFlags: 0
