@@ -38,7 +38,13 @@ public class MonsterMovement : MonoBehaviour
     private Animator animator;
     private float nextAttackTime = 0f;
     private float turnSmoothVelocity;
+    private float nextPathUpdate;
+    private Vector3 lastDestination;
+    private Vector3 previousPosition;
+    private float lastStepTime;
     private CharacterController playerBody;
+    private static readonly int RunningId = Animator.StringToHash("IsRunning");
+    private static readonly int StrideId = Animator.StringToHash("StrideRate");
 
     void Start()
     {
@@ -55,7 +61,13 @@ public class MonsterMovement : MonoBehaviour
             }
             animator = childAnimator;
         }
-        if (animator != null) animator.applyRootMotion = false;
+        if (animator != null)
+        {
+            animator.applyRootMotion = false;
+            animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+        }
+        previousPosition = transform.position;
+        lastStepTime = float.NegativeInfinity;
         if (player == null || !player.gameObject.scene.IsValid())
         {
             PlayerHealth target = FindObjectOfType<PlayerHealth>();
@@ -87,18 +99,28 @@ public class MonsterMovement : MonoBehaviour
 
     void Update()
     {
-        if (player == null || !agent.isOnNavMesh || GameManager.IsGameplayBlocked) return;
+        Vector3 step = transform.position - previousPosition;
+        previousPosition = transform.position;
+        if (player == null || !agent.isOnNavMesh || GameManager.IsGameplayBlocked || Time.deltaTime <= 0f) return;
+        step.y = 0f;
+        float speed = step.magnitude / Time.deltaTime;
+        // Navigation can push a stopped agent aside. Animate the displacement
+        // even when the AI is at the attack boundary or avoiding another agent.
+        bool stepping = speed > 0.04f;
+        if (stepping) lastStepTime = Time.time;
+        bool moving = stepping || (!agent.isStopped && Time.time - lastStepTime < 0.08f);
+        SetRunning(moving, speed);
 
         float distance = Vector3.Distance(transform.position, player.position);
 
 
         if (distance <= attackRange && CanAttack())
         {
-            HandleAttackState();
+            HandleAttackState(stepping);
         }
         else if (distance <= chaseRange)
         {
-            HandleChaseState();
+            HandleChaseState(stepping ? step / Time.deltaTime : agent.velocity);
         }
         else
         {
@@ -107,35 +129,43 @@ public class MonsterMovement : MonoBehaviour
     }
 
 
-    void SetRunning(bool running)
+    // Ground contact speed of the chase clip at 1x on the Insurgent avatar.
+    const float StrideSpeed = 4.38f;
+
+    void SetRunning(bool moving, float speed)
     {
         if (animator != null && animator.runtimeAnimatorController != null)
-            animator.SetBool("IsRunning", running);
-    }
-
-    void HandleChaseState()
-    {
-        agent.isStopped = false;
-        agent.SetDestination(player.position);
-        SetRunning(agent.velocity.sqrMagnitude > 0.01f);
-
-        if (agent.velocity.magnitude > 0.1f)
         {
-            Vector3 direction = agent.steeringTarget - transform.position;
-            RotateSmoothly(direction);
+            animator.SetBool(RunningId, moving);
+            if (moving && speed > 0.04f)
+                animator.SetFloat(StrideId, Mathf.Clamp(speed / StrideSpeed, 0.12f, 2f));
         }
     }
 
-    void HandleAttackState()
+    void HandleChaseState(Vector3 velocity)
     {
-        agent.isStopped = true;
-        SetRunning(false);
+        bool resume = agent.isStopped;
+        if (resume) agent.isStopped = false;
+        Vector3 target = player.position;
+        // Reuse the current path until the target moves or navigation changes.
+        if (resume || (!agent.pathPending && Time.time >= nextPathUpdate &&
+            (!agent.hasPath || agent.isPathStale || (target - lastDestination).sqrMagnitude > 0.04f)))
+        {
+            if (agent.SetDestination(target)) lastDestination = target;
+            nextPathUpdate = Time.time + 0.12f;
+        }
+        RotateSmoothly(velocity);
+    }
+
+    void HandleAttackState(bool stepping)
+    {
+        if (!agent.isStopped) agent.isStopped = true;
 
         Vector3 dirToPlayer = player.position - transform.position;
         dirToPlayer.y = 0;
         RotateSmoothly(dirToPlayer);
 
-        if (Time.time >= nextAttackTime && CanAttack())
+        if (!stepping && Time.time >= nextAttackTime && CanAttack())
         {
             if (enemyType == EnemyType.Melee)
             {
@@ -157,8 +187,7 @@ public class MonsterMovement : MonoBehaviour
 
     void HandleIdleState()
     {
-        agent.isStopped = true;
-        SetRunning(false);
+        if (!agent.isStopped) agent.isStopped = true;
     }
 
    
