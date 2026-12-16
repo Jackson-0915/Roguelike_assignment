@@ -79,28 +79,47 @@ public class PlayerMovement : MonoBehaviour
         transform.rotation = Quaternion.Euler(0f, yaw, 0f);
     }
 
-    void MoveCharacter(Vector2 input, float desiredSpeed, float deltaTime)
+    internal void MoveCharacter(Vector2 input, float desiredSpeed, float deltaTime)
     {
-        Vector3 worldInput = new Vector3(input.x, 0f, input.y);
-        Vector3 localInput = transform.InverseTransformDirection(worldInput).normalized;
+        // Keep acceleration in the player's frame so a held key turns with the avatar.
+        Vector3 localInput = new Vector3(input.x, 0f, input.y);
         float forwardMultiplier = localInput.z < 0f ? backwardSpeedMultiplier : 1f;
         float speedLimit = desiredSpeed * Mathf.Lerp(forwardMultiplier, strafeSpeedMultiplier,
-            localInput.x * localInput.x);
-        Vector3 targetMotion = worldInput * speedLimit;
+            localInput.normalized.x * localInput.normalized.x);
+        Vector3 targetMotion = localInput * speedLimit;
         float responseTime = input.sqrMagnitude > 0f ? accelerationTime : brakingTime;
         float maxSpeed = Mathf.Max(walkSpeed, runSpeed);
         horizontalMotion = Vector3.MoveTowards(horizontalMotion, targetMotion, maxSpeed / responseTime * deltaTime);
 
         verticalSpeed = controller.isGrounded && verticalSpeed < 0f ? -2f : verticalSpeed - gravity * deltaTime;
-        controller.Move((horizontalMotion + Vector3.up * verticalSpeed) * deltaTime);
+        Vector3 previous = transform.position;
+        // Split long frames so even upgraded sprint speeds resolve narrow
+        // obstacles before reaching their far side. Keep contacts across steps.
+        Vector3 displacement = (transform.TransformDirection(horizontalMotion) + Vector3.up * verticalSpeed) * deltaTime;
+        int steps = Mathf.Max(1, Mathf.CeilToInt(horizontalMotion.magnitude * deltaTime / (controller.radius * 0.5f)));
+        CollisionFlags contacts = CollisionFlags.None;
+        for (int i = 0; i < steps; i++)
+            contacts |= controller.Move(displacement / steps);
+
+        if (deltaTime <= 0f) return;
+        Vector3 actualVelocity = (transform.position - previous) / deltaTime;
+        Vector3 horizontalVelocity = actualVelocity;
+        horizontalVelocity.y = 0f;
+        // Discard momentum into walls so releasing or turning cannot cause a lurch.
+        if ((contacts & CollisionFlags.Sides) != 0 &&
+            horizontalVelocity.sqrMagnitude < horizontalMotion.sqrMagnitude)
+            horizontalMotion = transform.InverseTransformDirection(horizontalVelocity);
 
         if (soldierAnimator == null) return;
-        Vector3 horizontalVelocity = controller.velocity;
-        horizontalVelocity.y = 0f;
+        // Match stride length to the surface distance on inclines, excluding falls.
+        if (controller.isGrounded && horizontalVelocity.sqrMagnitude > 0.01f)
+            horizontalVelocity = horizontalVelocity.normalized *
+                Mathf.Min(actualVelocity.magnitude, horizontalVelocity.magnitude * 1.4142f);
         Vector3 localVelocity = transform.InverseTransformDirection(horizontalVelocity);
         Vector3 blend = Vector3.ClampMagnitude(localVelocity / Mathf.Max(speedLimit, 0.01f), 1f);
-        soldierAnimator.SetFloat("InputX", blend.x, 0.06f, deltaTime);
-        soldierAnimator.SetFloat("InputZ", blend.z, 0.06f, deltaTime);
+        float damping = horizontalVelocity.sqrMagnitude < 0.01f ? 0f : 0.06f;
+        soldierAnimator.SetFloat("InputX", blend.x, damping, deltaTime);
+        soldierAnimator.SetFloat("InputZ", blend.z, damping, deltaTime);
 
         // Ground-relative stride speeds measured on this avatar in the four locomotion clips at 1x.
         Vector3 direction = localVelocity.normalized;
