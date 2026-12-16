@@ -52,7 +52,7 @@ public class MonsterSpawner : MonoBehaviour
 
         
         int intervalStage = Mathf.FloorToInt(gameTimer / 120f);
-        spawnInterval = Mathf.Max(3f, 10f - intervalStage);
+        spawnInterval = Mathf.Max(4f, 10f - intervalStage);
 
         
         amountPerWave = Mathf.Min(6, 1 + Mathf.FloorToInt(gameTimer / 300f));

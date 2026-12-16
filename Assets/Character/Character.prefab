@@ -489,15 +489,19 @@ MonoBehaviour:
   - weaponName: pistol
     model: {fileID: 4975136707897402141}
     firePoint: {fileID: 1706779429468833692}
-    baseDamage: 10
-    baseFireRate: 1.3
+    statCost: 5
+    evolutionCost: 20
+    baseDamage: 20
+    baseFireRate: 0.65
     pelletCount: 1
     spreadAngle: 0
     leftWristOffset: {x: -0.09, y: -0.09, z: 0.14}
   - weaponName: MK22
     model: {fileID: 6322100653946264530}
     firePoint: {fileID: 7654263061512475260}
-    baseDamage: 90
+    statCost: 10
+    evolutionCost: 30
+    baseDamage: 85
     baseFireRate: 0.5
     pelletCount: 1
     spreadAngle: 0
@@ -505,15 +509,19 @@ MonoBehaviour:
   - weaponName: Edge
     model: {fileID: 3852269382093940804}
     firePoint: {fileID: 1855434371579165259}
-    baseDamage: 160
-    baseFireRate: 1
+    statCost: 15
+    evolutionCost: 50
+    baseDamage: 180
+    baseFireRate: 0.5
     pelletCount: 1
     spreadAngle: 1
     leftWristOffset: {x: -0.09, y: -0.045, z: 0.13}
   - weaponName: UZI
     model: {fileID: 5205085401511703716}
     firePoint: {fileID: 614080763697492886}
-    baseDamage: 140
+    statCost: 20
+    evolutionCost: 80
+    baseDamage: 130
     baseFireRate: 0.2
     pelletCount: 1
     spreadAngle: 2
@@ -521,48 +529,60 @@ MonoBehaviour:
   - weaponName: MP5
     model: {fileID: 179926225174378502}
     firePoint: {fileID: 2922290529672439295}
-    baseDamage: 170
-    baseFireRate: 0.4
+    statCost: 30
+    evolutionCost: 120
+    baseDamage: 250
+    baseFireRate: 0.2
     pelletCount: 1
     spreadAngle: 1
     leftWristOffset: {x: -0.09, y: 0.005, z: 0.36}
   - weaponName: Shotgun-1
     model: {fileID: 5132358401166677567}
     firePoint: {fileID: 4344064091439336986}
-    baseDamage: 60
-    baseFireRate: 1.5
+    statCost: 40
+    evolutionCost: 170
+    baseDamage: 125
+    baseFireRate: 0.45
     pelletCount: 8
-    spreadAngle: 35
+    spreadAngle: 18
     leftWristOffset: {x: -0.09, y: 0.005, z: 0.36}
   - weaponName: shotgun-2
     model: {fileID: 6112616704314695602}
     firePoint: {fileID: 6546667136968346635}
-    baseDamage: 80
-    baseFireRate: 1.3
+    statCost: 50
+    evolutionCost: 220
+    baseDamage: 165
+    baseFireRate: 0.4
     pelletCount: 11
-    spreadAngle: 60
+    spreadAngle: 24
     leftWristOffset: {x: -0.09, y: -0.01, z: 0.4}
   - weaponName: Riftgun-1
     model: {fileID: 4955099435592010866}
     firePoint: {fileID: 7802009262298806620}
+    statCost: 60
+    evolutionCost: 270
     baseDamage: 600
-    baseFireRate: 0.8
+    baseFireRate: 0.32
     pelletCount: 1
-    spreadAngle: 3
+    spreadAngle: 2
     leftWristOffset: {x: -0.09, y: -0.025, z: 0.41}
   - weaponName: Riftgun-2
     model: {fileID: 242537860085370013}
     firePoint: {fileID: 6787934324759446354}
+    statCost: 70
+    evolutionCost: 320
     baseDamage: 800
-    baseFireRate: 0.7
+    baseFireRate: 0.25
     pelletCount: 1
     spreadAngle: 0
     leftWristOffset: {x: -0.09, y: -0.05, z: 0.35}
   - weaponName: AK47
     model: {fileID: 5834524848190452918}
     firePoint: {fileID: 2792133660748846880}
+    statCost: 80
+    evolutionCost: 0
     baseDamage: 1200
-    baseFireRate: 0.7
+    baseFireRate: 0.2
     pelletCount: 1
     spreadAngle: 0
     leftWristOffset: {x: -0.09, y: -0.015, z: 0.4}

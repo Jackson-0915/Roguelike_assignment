@@ -11,20 +11,15 @@ public class UpgradeManager : MonoBehaviour
     public WeaponSystem weaponSystem;
     public PlayerHealth playerHealth;
 
-    [Header("属性计价 (Atk/Rate/Speed/Health)")]
-    public int basePrice = 10;     
-    public int priceStep = 15;      
-    public float weaponPriceMultiplier = 2.0f;
-
-    [Header("武器进化计价")]
-    public int weaponEvoBasePrice = 100;    
-    public float weaponEvoExponent = 2.5f;  
+    [Header("Movement and health costs")]
+    public int basePrice = 10;
+    public int priceStep = 15;
 
     private int speedLv, healthLv, attackLv, fireRateLv, weaponLv = 0;
 
     private const int STAT_MAX = 5;      
     private const int OTHER_MAX = 20;   
-    private const int UNLOCK_REQ = 5;    
+    private const int UNLOCK_REQ = STAT_MAX;
 
     [Header("按钮文字引用 (TMP)")]
     public TextMeshProUGUI speedTxt, healthTxt, attackTxt, fireRateTxt, weaponTxt;
@@ -42,16 +37,16 @@ public class UpgradeManager : MonoBehaviour
         baseRunSpeed = playerMovement.runSpeed;
     }
 
-    int GetStatCost(int lv, int wLv)
-    {
-        int basicCost = basePrice + (lv * priceStep);
-        return Mathf.RoundToInt(basicCost * (1 + wLv * weaponPriceMultiplier));
-    }
+    int PlayerStatCost(int level) => basePrice + level * priceStep;
 
-   
-    int GetWeaponEvoCost(int wLv)
+    WeaponSystem.WeaponData CurrentWeapon => weaponSystem.weaponLibrary[weaponLv];
+
+    // Purchases and save restoration must produce the same stats, even on fast weapons.
+    void ApplyWeaponStats()
     {
-        return Mathf.RoundToInt(weaponEvoBasePrice * Mathf.Pow(weaponEvoExponent, wLv));
+        var weapon = CurrentWeapon;
+        weaponSystem.damage = weapon.baseDamage + attackLv * 10f;
+        weaponSystem.fireRate = Mathf.Max(0.05f, weapon.baseFireRate * (1f - 0.04f * fireRateLv));
     }
 
     void Start()
@@ -86,8 +81,7 @@ public class UpgradeManager : MonoBehaviour
         fireRateLv = Mathf.Clamp(levels[3], 0, STAT_MAX);
         weaponLv = Mathf.Clamp(levels[4], 0, weaponSystem.weaponLibrary.Length - 1);
         weaponSystem.SwitchWeaponModel(weaponLv);
-        weaponSystem.damage += attackLv * 10f;
-        weaponSystem.fireRate = Mathf.Max(0.05f, weaponSystem.fireRate - fireRateLv * 0.02f);
+        ApplyWeaponStats();
         ApplySpeedUpgrade();
         UpdateAllUI();
     }
@@ -101,10 +95,10 @@ public class UpgradeManager : MonoBehaviour
     public void UpgradeAttack()
     {
         if (weaponSystem == null || UICoinsAmount.Instance == null) return;
-        if (attackLv < STAT_MAX && UICoinsAmount.Instance.SpendCoins(GetStatCost(attackLv, weaponLv)))
+        if (attackLv < STAT_MAX && UICoinsAmount.Instance.SpendCoins(CurrentWeapon.statCost))
         {
-            weaponSystem.damage += 10f;
             attackLv++;
+            ApplyWeaponStats();
             UpdateAllUI();
         }
     }
@@ -112,14 +106,11 @@ public class UpgradeManager : MonoBehaviour
     public void UpgradeFireRate()
     {
         if (weaponSystem == null || UICoinsAmount.Instance == null) return;
-        if (fireRateLv < STAT_MAX && weaponSystem.fireRate > 0.05f)
+        if (fireRateLv < STAT_MAX && UICoinsAmount.Instance.SpendCoins(CurrentWeapon.statCost))
         {
-            if (UICoinsAmount.Instance.SpendCoins(GetStatCost(fireRateLv, weaponLv)))
-            {
-                weaponSystem.fireRate = Mathf.Max(0.05f, weaponSystem.fireRate - 0.02f);
-                fireRateLv++;
-                UpdateAllUI();
-            }
+            fireRateLv++;
+            ApplyWeaponStats();
+            UpdateAllUI();
         }
     }
 
@@ -129,10 +120,8 @@ public class UpgradeManager : MonoBehaviour
 
         if (attackLv < UNLOCK_REQ || fireRateLv < UNLOCK_REQ) return;
 
-        int evoCost = GetWeaponEvoCost(weaponLv);
-
         if (weaponLv < weaponSystem.weaponLibrary.Length - 1 &&
-            UICoinsAmount.Instance.SpendCoins(evoCost))
+            UICoinsAmount.Instance.SpendCoins(CurrentWeapon.evolutionCost))
         {
             weaponLv++;
             weaponSystem.SwitchWeaponModel(weaponLv);
@@ -144,42 +133,41 @@ public class UpgradeManager : MonoBehaviour
         }
     }
 
-
     void UpdateAllUI()
     {
-        SetText(speedTxt, "Move Speed", speedLv, OTHER_MAX, 0);
-        SetText(healthTxt, "Health", healthLv, OTHER_MAX, 0);
-        SetText(attackTxt, "Atk Damage", attackLv, STAT_MAX, weaponLv);
-        SetText(fireRateTxt, "Fire Rate", fireRateLv, STAT_MAX, weaponLv);
+        SetText(speedTxt, "Move Speed", speedLv, OTHER_MAX, PlayerStatCost(speedLv));
+        SetText(healthTxt, "Health", healthLv, OTHER_MAX, PlayerStatCost(healthLv));
+        if (weaponSystem == null || weaponSystem.weaponLibrary == null ||
+            weaponLv >= weaponSystem.weaponLibrary.Length) return;
+        SetText(attackTxt, "Atk Damage", attackLv, STAT_MAX, CurrentWeapon.statCost);
+        SetText(fireRateTxt, "Fire Rate", fireRateLv, STAT_MAX, CurrentWeapon.statCost);
 
-        if (weaponTxt != null && weaponSystem != null)
+        if (weaponTxt == null) return;
+        if (weaponLv >= weaponSystem.weaponLibrary.Length - 1)
         {
-            if (attackLv < UNLOCK_REQ || fireRateLv < UNLOCK_REQ)
-                weaponTxt.text = $"Weapon Evolution\n<color=red>Need Atk/Rate Lv.5</color>";
-            else if (weaponLv >= weaponSystem.weaponLibrary.Length - 1)
-                weaponTxt.text = $"Weapon Evolution\n<color=red>MAX TIER</color>";
-            else
-                weaponTxt.text = $"Weapon Evolution\n<color=yellow>${GetWeaponEvoCost(weaponLv)}</color>";
+            weaponTxt.text = "Weapon Evolution\n<color=yellow>MAX TIER</color>";
+            return;
         }
+        string next = weaponSystem.weaponLibrary[weaponLv + 1].weaponName;
+        string requirement = attackLv < UNLOCK_REQ || fireRateLv < UNLOCK_REQ
+            ? "<color=red>Need Atk/Rate Lv.5</color>" : "<color=yellow>Ready</color>";
+        weaponTxt.text = $"{next}  ${CurrentWeapon.evolutionCost}\n{requirement}";
     }
 
-    void SetText(TextMeshProUGUI txt, string label, int lv, int max, int wLv)
+    void SetText(TextMeshProUGUI txt, string label, int lv, int max, int currentCost)
     {
         if (txt == null) return;
         if (lv >= max) txt.text = $"{label}\n<color=red>MAX</color>";
         else
         {
-            int currentCost = GetStatCost(lv, wLv);
             txt.text = $"{label} Lv.{lv + 1}\n<color=yellow>${currentCost}</color>";
         }
     }
 
-
-
     public void UpgradeSpeed()
     {
         if (playerMovement == null || UICoinsAmount.Instance == null) return;
-        if (speedLv < OTHER_MAX && UICoinsAmount.Instance.SpendCoins(GetStatCost(speedLv, 0))) 
+        if (speedLv < OTHER_MAX && UICoinsAmount.Instance.SpendCoins(PlayerStatCost(speedLv)))
         {
             speedLv++;
             ApplySpeedUpgrade();
@@ -190,7 +178,7 @@ public class UpgradeManager : MonoBehaviour
     public void UpgradeHealth()
     {
         if (playerHealth == null || UICoinsAmount.Instance == null) return;
-        if (healthLv < OTHER_MAX && UICoinsAmount.Instance.SpendCoins(GetStatCost(healthLv, 0)))
+        if (healthLv < OTHER_MAX && UICoinsAmount.Instance.SpendCoins(PlayerStatCost(healthLv)))
         {
             playerHealth.UpgradeMaxHealth(30f);
             healthLv++;

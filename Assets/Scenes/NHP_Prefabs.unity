@@ -17571,9 +17571,6 @@ MonoBehaviour:
   playerHealth: {fileID: 1332009184}
   basePrice: 10
   priceStep: 15
-  weaponPriceMultiplier: 2
-  weaponEvoBasePrice: 100
-  weaponEvoExponent: 2.5
   speedTxt: {fileID: 1221442529}
   healthTxt: {fileID: 1179257314}
   attackTxt: {fileID: 1730270320}

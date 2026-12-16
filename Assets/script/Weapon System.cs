@@ -9,6 +9,8 @@ public class WeaponSystem : MonoBehaviour
         public string weaponName;
         public GameObject model;
         public Transform firePoint;
+        [Min(1)] public int statCost;
+        [Min(0)] public int evolutionCost;
         public float baseDamage;
         public float baseFireRate;
         [Header("霰弹枪设置")]

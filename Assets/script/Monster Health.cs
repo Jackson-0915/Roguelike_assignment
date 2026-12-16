@@ -12,7 +12,7 @@ public class MonsterHealth : MonoBehaviour
 
     [Header("血量成長設定")]
     public float baseHealth = 50f;
-    public float healthPerMinute = 30f;
+    public float healthPerMinute = 18f;
 
     // 內部變數
     private float maxHealth;
