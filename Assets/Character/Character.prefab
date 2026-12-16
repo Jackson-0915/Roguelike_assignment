@@ -27,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 179926225174378502}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.0999, z: 0.2331}
+  m_LocalPosition: {x: 0, y: 0.0299, z: 0.2331}
   m_LocalScale: {x: 0.37, y: 0.37, z: 0.37}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -493,6 +493,7 @@ MonoBehaviour:
     baseFireRate: 1.3
     pelletCount: 1
     spreadAngle: 0
+    leftWristOffset: {x: -0.09, y: -0.09, z: 0.14}
   - weaponName: MK22
     model: {fileID: 6322100653946264530}
     firePoint: {fileID: 7654263061512475260}
@@ -500,6 +501,7 @@ MonoBehaviour:
     baseFireRate: 0.5
     pelletCount: 1
     spreadAngle: 0
+    leftWristOffset: {x: -0.09, y: -0.045, z: 0.15}
   - weaponName: Edge
     model: {fileID: 3852269382093940804}
     firePoint: {fileID: 1855434371579165259}
@@ -507,6 +509,7 @@ MonoBehaviour:
     baseFireRate: 1
     pelletCount: 1
     spreadAngle: 1
+    leftWristOffset: {x: -0.09, y: -0.045, z: 0.13}
   - weaponName: UZI
     model: {fileID: 5205085401511703716}
     firePoint: {fileID: 614080763697492886}
@@ -514,6 +517,7 @@ MonoBehaviour:
     baseFireRate: 0.2
     pelletCount: 1
     spreadAngle: 2
+    leftWristOffset: {x: -0.09, y: -0.025, z: 0.15}
   - weaponName: MP5
     model: {fileID: 179926225174378502}
     firePoint: {fileID: 2922290529672439295}
@@ -521,6 +525,7 @@ MonoBehaviour:
     baseFireRate: 0.4
     pelletCount: 1
     spreadAngle: 1
+    leftWristOffset: {x: -0.09, y: 0.005, z: 0.36}
   - weaponName: Shotgun-1
     model: {fileID: 5132358401166677567}
     firePoint: {fileID: 4344064091439336986}
@@ -528,6 +533,7 @@ MonoBehaviour:
     baseFireRate: 1.5
     pelletCount: 8
     spreadAngle: 35
+    leftWristOffset: {x: -0.09, y: 0.005, z: 0.36}
   - weaponName: shotgun-2
     model: {fileID: 6112616704314695602}
     firePoint: {fileID: 6546667136968346635}
@@ -535,6 +541,7 @@ MonoBehaviour:
     baseFireRate: 1.3
     pelletCount: 11
     spreadAngle: 60
+    leftWristOffset: {x: -0.09, y: -0.01, z: 0.4}
   - weaponName: Riftgun-1
     model: {fileID: 4955099435592010866}
     firePoint: {fileID: 7802009262298806620}
@@ -542,6 +549,7 @@ MonoBehaviour:
     baseFireRate: 0.8
     pelletCount: 1
     spreadAngle: 3
+    leftWristOffset: {x: -0.09, y: -0.025, z: 0.41}
   - weaponName: Riftgun-2
     model: {fileID: 242537860085370013}
     firePoint: {fileID: 6787934324759446354}
@@ -549,6 +557,7 @@ MonoBehaviour:
     baseFireRate: 0.7
     pelletCount: 1
     spreadAngle: 0
+    leftWristOffset: {x: -0.09, y: -0.05, z: 0.35}
   - weaponName: AK47
     model: {fileID: 5834524848190452918}
     firePoint: {fileID: 2792133660748846880}
@@ -556,6 +565,7 @@ MonoBehaviour:
     baseFireRate: 0.7
     pelletCount: 1
     spreadAngle: 0
+    leftWristOffset: {x: -0.09, y: -0.015, z: 0.4}
   damage: 0
   fireRate: 0
   currentPelletCount: 1
@@ -829,7 +839,7 @@ Transform:
   m_GameObject: {fileID: 3852269382093940804}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.0368, z: 0.207}
+  m_LocalPosition: {x: 0, y: -0.0032, z: 0.207}
   m_LocalScale: {x: 0.46, y: 0.46, z: 0.46}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -944,7 +954,7 @@ Transform:
   m_GameObject: {fileID: 4955099435592010866}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.07, z: 0.168}
+  m_LocalPosition: {x: 0, y: 0.03, z: 0.258}
   m_LocalScale: {x: 0.35, y: 0.35, z: 0.35}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -1112,7 +1122,7 @@ Transform:
   m_GameObject: {fileID: 5132358401166677567}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.0638, z: 0.3074}
+  m_LocalPosition: {x: 0, y: 0.0138, z: 0.4874}
   m_LocalScale: {x: 0.29, y: 0.29, z: 0.29}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -1196,7 +1206,7 @@ Transform:
   m_GameObject: {fileID: 5205085401511703716}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.0637, z: -0.049}
+  m_LocalPosition: {x: 0, y: -0.0163, z: -0.049}
   m_LocalScale: {x: 0.49, y: 0.49, z: 0.49}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -1364,7 +1374,7 @@ Transform:
   m_GameObject: {fileID: 6112616704314695602}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.0435, z: 0.4495}
+  m_LocalPosition: {x: 0, y: 0.0235, z: 0.4995}
   m_LocalScale: {x: 0.29, y: 0.29, z: 0.29}
   m_ConstrainProportionsScale: 1
   m_Children:

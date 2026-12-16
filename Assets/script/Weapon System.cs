@@ -13,6 +13,7 @@ public class WeaponSystem : MonoBehaviour
         public float baseFireRate;
         [Header("霰弹枪设置")]
         public int pelletCount;     
+        public Vector3 leftWristOffset;
         public float spreadAngle;   
     }
 
@@ -30,10 +31,13 @@ public class WeaponSystem : MonoBehaviour
     public Animator animator;
     private float nextFireTime;
     private PlayerMovement player;
+    private SupportHand supportHand;
 
     void Awake()
     {
         player = GetComponent<PlayerMovement>();
+        if (animator != null && animator.isHuman)
+            supportHand = animator.gameObject.AddComponent<SupportHand>();
         if (weaponLibrary != null && weaponLibrary.Length > 0) SwitchWeaponModel(0);
     }
 
@@ -56,6 +60,12 @@ public class WeaponSystem : MonoBehaviour
         {
             if (weaponLibrary[i].model != null)
                 weaponLibrary[i].model.SetActive(i == level);
+        }
+
+        if (supportHand != null)
+        {
+            supportHand.grip = weapon.model != null ? weapon.model.transform.parent : null;
+            supportHand.offset = weapon.leftWristOffset;
         }
 
         damage = weapon.baseDamage;
