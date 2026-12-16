@@ -17,11 +17,12 @@ public class MonsterAttack : MonoBehaviour
 
     void Update()
     {
-        if (playerHealth == null) return;
+        if (playerHealth == null || GameManager.IsGameplayBlocked) return;
 
         float distance = Vector3.Distance(transform.position, playerHealth.transform.position);
 
-        if (distance <= attackRange && Time.time >= nextAttackTime)
+        if (distance <= attackRange && Time.time >= nextAttackTime &&
+            !CombatPath.Blocked(transform.position + Vector3.up, playerHealth.transform.position))
         {
             playerHealth.TakeDamage(damage);
             nextAttackTime = Time.time + attackRate;

@@ -18,6 +18,69 @@ public class PlayerHealth : MonoBehaviour
     public timer GameClocktimer;              // Reference to the Timer script
 
     private bool isDead = false;
+    private readonly System.Collections.Generic.HashSet<Collider> hitAreas = new System.Collections.Generic.HashSet<Collider>();
+
+    public bool CanBeHitByProjectile(Collider area)
+    {
+        return hitAreas.Count == 0 ? area is CharacterController : hitAreas.Contains(area);
+    }
+
+    public bool WithinMeleeStrike(Vector3 origin, Vector3 forward, float reach)
+    {
+        float depth = Vector3.Dot(transform.position - origin, forward);
+        if (depth <= 0f || depth > reach) return false;
+        Vector3 strike = origin + forward * depth;
+        const float swingRadius = 0.32f;
+        if (hitAreas.Count == 0)
+            return (transform.position - strike).sqrMagnitude <= swingRadius * swingRadius;
+        foreach (Collider part in hitAreas)
+            if ((part.ClosestPoint(strike) - strike).sqrMagnitude <= swingRadius * swingRadius)
+                return true;
+        return false;
+    }
+
+    // Each segment follows its animated parent. The movement capsule and pickup
+    // trigger remain independent of the visible pose.
+    void AddSegment(HumanBodyBones from, HumanBodyBones to, float radius)
+    {
+        Transform bone = animator.GetBoneTransform(from);
+        Transform end = animator.GetBoneTransform(to);
+        if (bone == null || end == null) return;
+        Vector3 span = bone.InverseTransformPoint(end.position);
+        if (span.sqrMagnitude < 0.0001f) return;
+        var part = new GameObject("Hit area " + from);
+        part.layer = gameObject.layer;
+        part.transform.SetParent(bone, false);
+        part.transform.localPosition = span * 0.5f;
+        part.transform.localRotation = Quaternion.FromToRotation(Vector3.up, span);
+        var shape = part.AddComponent<CapsuleCollider>();
+        shape.isTrigger = true;
+        shape.radius = radius;
+        shape.height = span.magnitude + radius;
+        hitAreas.Add(shape);
+    }
+
+    void BuildHitAreas()
+    {
+        if (animator == null || !animator.isHuman) return;
+        AddSegment(HumanBodyBones.Hips, HumanBodyBones.Chest, 0.19f);
+        AddSegment(HumanBodyBones.Chest, HumanBodyBones.Neck, 0.21f);
+        AddSegment(HumanBodyBones.LeftUpperLeg, HumanBodyBones.LeftLowerLeg, 0.10f);
+        AddSegment(HumanBodyBones.RightUpperLeg, HumanBodyBones.RightLowerLeg, 0.10f);
+        AddSegment(HumanBodyBones.LeftLowerLeg, HumanBodyBones.LeftFoot, 0.085f);
+        AddSegment(HumanBodyBones.RightLowerLeg, HumanBodyBones.RightFoot, 0.085f);
+        AddSegment(HumanBodyBones.LeftUpperArm, HumanBodyBones.LeftLowerArm, 0.075f);
+        AddSegment(HumanBodyBones.RightUpperArm, HumanBodyBones.RightLowerArm, 0.075f);
+        AddSegment(HumanBodyBones.LeftLowerArm, HumanBodyBones.LeftHand, 0.065f);
+        AddSegment(HumanBodyBones.RightLowerArm, HumanBodyBones.RightHand, 0.065f);
+        Transform head = animator.GetBoneTransform(HumanBodyBones.Head);
+        if (head == null) return;
+        var sphere = head.gameObject.AddComponent<SphereCollider>();
+        sphere.isTrigger = true;
+        sphere.center = head.InverseTransformVector(Vector3.up * 0.12f);
+        sphere.radius = 0.15f;
+        hitAreas.Add(sphere);
+    }
 
     void Awake()
     {
@@ -30,6 +93,7 @@ public class PlayerHealth : MonoBehaviour
 
         if (animator == null)
             animator = GetComponentInChildren<Animator>();
+        BuildHitAreas();
     }
 
     public void TakeDamage(float amount)

@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 
+[RequireComponent(typeof(BoxCollider))]
 public class Bullet : MonoBehaviour
 {
     [Header("子彈設定")]
@@ -10,6 +11,9 @@ public class Bullet : MonoBehaviour
     [Header("特效設定")]
     public GameObject hitEffectPrefab;
     private bool hasHit;
+    private BoxCollider hitBox;
+
+    void Awake() => hitBox = GetComponent<BoxCollider>();
 
     void Start()
     {
@@ -18,7 +22,9 @@ public class Bullet : MonoBehaviour
 
     void Update()
     {
-        transform.Translate(Vector3.forward * speed * Time.deltaTime);
+        if (hasHit || Time.deltaTime <= 0f) return;
+        Collider hit = CombatPath.Sweep<MonsterHealth>(hitBox, speed * Time.deltaTime);
+        if (hit != null) OnTriggerEnter(hit);
     }
 
     void OnTriggerEnter(Collider other)
@@ -26,7 +32,7 @@ public class Bullet : MonoBehaviour
         if (hasHit) return;
 
         MonsterHealth monster = other.GetComponentInParent<MonsterHealth>();
-        if (monster == null && !other.CompareTag("Wall") && !other.CompareTag("Ground")) return;
+        if (monster == null && !CombatPath.IsCover(other)) return;
 
         hasHit = true;
         if (monster != null) monster.TakeDamage(damage);

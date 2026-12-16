@@ -38,6 +38,7 @@ public class MonsterMovement : MonoBehaviour
     private Animator animator;
     private float nextAttackTime = 0f;
     private float turnSmoothVelocity;
+    private CharacterController playerBody;
 
     void Start()
     {
@@ -62,19 +63,26 @@ public class MonsterMovement : MonoBehaviour
         }
 
 
+        if (player != null) playerBody = player.GetComponent<CharacterController>();
         agent.speed = moveSpeed;
         agent.updateRotation = false; 
         agent.updatePosition = true;
 
-        if (enemyType == EnemyType.Melee)
-        {
-            
-            agent.stoppingDistance = 1.5f;
-        }
-        else
-        {
-            agent.stoppingDistance = attackRange - 1.0f;
-        }
+        // Update stops the agent when an attack is possible. Keep following
+        // the path around corners even inside the nominal attack range.
+        agent.stoppingDistance = 0.1f;
+    }
+
+    Vector3 TargetPoint => playerBody != null && playerBody.transform == player
+        ? playerBody.bounds.center : player.position;
+
+    bool CanAttack()
+    {
+        Vector3 chest = transform.position + Vector3.up;
+        Vector3 target = TargetPoint;
+        if (CombatPath.Blocked(chest, target)) return false;
+        return enemyType == EnemyType.Melee || (gunTip != null &&
+            !CombatPath.Blocked(chest, gunTip.position) && !CombatPath.Blocked(gunTip.position, target));
     }
 
     void Update()
@@ -84,7 +92,7 @@ public class MonsterMovement : MonoBehaviour
         float distance = Vector3.Distance(transform.position, player.position);
 
 
-        if (distance <= attackRange)
+        if (distance <= attackRange && CanAttack())
         {
             HandleAttackState();
         }
@@ -127,11 +135,16 @@ public class MonsterMovement : MonoBehaviour
         dirToPlayer.y = 0;
         RotateSmoothly(dirToPlayer);
 
-        if (Time.time >= nextAttackTime)
+        if (Time.time >= nextAttackTime && CanAttack())
         {
             if (enemyType == EnemyType.Melee)
             {
-                PerformMeleeAttack();
+                // Keep turning without spending the cooldown on a sideways swing.
+                var health = player.GetComponent<PlayerHealth>();
+                if (health == null || !health.WithinMeleeStrike(transform.position + Vector3.up,
+                    transform.forward, attackRange)) return;
+                if (animator != null && animator.runtimeAnimatorController != null) animator.SetTrigger("Attack");
+                health.TakeDamage(damage);
             }
             else
             {
@@ -149,18 +162,6 @@ public class MonsterMovement : MonoBehaviour
     }
 
    
-    void PerformMeleeAttack()
-    {
-        if (animator != null && animator.runtimeAnimatorController != null) animator.SetTrigger("Attack");
-
-       
-        float dist = Vector3.Distance(transform.position, player.position);
-        if (dist <= attackRange)
-        {
-            DealDamageToPlayer(); 
-        }
-    }
-
     void PerformRangedAttack()
     {
         if (animator != null && animator.runtimeAnimatorController != null) animator.SetTrigger("Shoot");
@@ -170,7 +171,7 @@ public class MonsterMovement : MonoBehaviour
         if (bulletPrefab != null && gunTip != null)
         {
             
-            Vector3 targetPoint = player.position + Vector3.up * 1.5f;
+            Vector3 targetPoint = TargetPoint;
             Vector3 aimDir = (targetPoint - gunTip.position).normalized;
 
             
@@ -189,15 +190,6 @@ public class MonsterMovement : MonoBehaviour
         }
     }
 
-    void DealDamageToPlayer()
-    {
-        var ph = player.GetComponent<PlayerHealth>();
-        if (ph != null)
-        {
-            ph.TakeDamage(damage);
-        }
-        Debug.Log(enemyType + " hit player");
-    }
 
     void RotateSmoothly(Vector3 direction)
     {
