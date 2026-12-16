@@ -1,29 +1,42 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class CoinPickUp : MonoBehaviour
 {
+    public const int BaseValue = 5;
+    const float MergeDistance = 1.5f;
+    static readonly Collider[] Nearby = new Collider[32];
+
+    public int Value { get; private set; } = BaseValue;
     public bool Collected { get; private set; }
 
-    // Note: Since 'Is Trigger' is enabled on the collider, 
-    // we must use OnTriggerEnter instead of OnCollisionEnter.
+    public static void Drop(GameObject prefab, Vector3 position, int value = BaseValue)
+    {
+        // Consolidate piles only when they are on the same side of cover.
+        int count = Physics.OverlapSphereNonAlloc(position, MergeDistance, Nearby,
+            Physics.AllLayers, QueryTriggerInteraction.Collide);
+        for (int i = 0; i < count; i++)
+        {
+            if (!Nearby[i].TryGetComponent<CoinPickUp>(out var pile) || pile.Collected) continue;
+            Vector3 other = pile.transform.position;
+            if ((other - position).sqrMagnitude > MergeDistance * MergeDistance ||
+                CombatPath.Blocked(position, other)) continue;
+            pile.Value += value;
+            return;
+        }
+
+        var drop = Instantiate(prefab, position, Quaternion.identity);
+        drop.GetComponent<CoinPickUp>().Value = value;
+    }
+
     void OnTriggerEnter(Collider other)
     {
-        // Check if the object entering the trigger is tagged as "Player"
-        if (!Collected && other.GetComponentInParent<PlayerHealth>() != null)
-        {
-            Collected = true;
-            // --- Logic for Economy System ---
-            // Call the AddCoin function from the UICoinsAmount singleton instance.
-            // This increments the player's total coin count by 5.
-            if (UICoinsAmount.Instance != null)
-            {
-                UICoinsAmount.Instance.AddCoin(5);
-            }
+        if (Collected || UICoinsAmount.Instance == null) return;
+        var player = other.GetComponentInParent<PlayerHealth>();
+        if (player == null) return;
 
-            // Destroy the coin object after it is collected to remove it from the scene.
-            Destroy(gameObject);
-        }
+        Collected = true;
+        UICoinsAmount.Instance.AddCoin(Value);
+        player.Heal(4f * Value / BaseValue);
+        Destroy(gameObject);
     }
 }

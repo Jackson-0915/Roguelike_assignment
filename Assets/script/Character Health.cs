@@ -18,6 +18,7 @@ public class PlayerHealth : MonoBehaviour
     public timer GameClocktimer;              // Reference to the Timer script
 
     private bool isDead = false;
+    private float nextDamageTime;
     private readonly System.Collections.Generic.HashSet<Collider> hitAreas = new System.Collections.Generic.HashSet<Collider>();
 
     public bool CanBeHitByProjectile(Collider area)
@@ -82,6 +83,13 @@ public class PlayerHealth : MonoBehaviour
         hitAreas.Add(sphere);
     }
 
+    public void Heal(float amount)
+    {
+        if (isDead || amount <= 0f || currentHealth >= maxHealth) return;
+        currentHealth = Mathf.Min(maxHealth, currentHealth + amount);
+        UpdateUI();
+    }
+
     void Awake()
     {
         currentHealth = maxHealth;
@@ -98,8 +106,9 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(float amount)
     {
-        if (isDead) return;
-
+        if (isDead || amount <= 0f || Time.time < nextDamageTime) return;
+        // Overlapping hits from a single wave should leave time to dodge.
+        nextDamageTime = Time.time + 0.6f;
         currentHealth -= amount;
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
 
@@ -139,6 +148,7 @@ public class PlayerHealth : MonoBehaviour
 
     public void RestoreHealth(float maximum, float current)
     {
+        nextDamageTime = 0f;
         maxHealth = maximum;
         currentHealth = Mathf.Clamp(current, 0f, maximum);
         UpdateUI();

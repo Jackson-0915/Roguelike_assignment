@@ -71,7 +71,7 @@ public class MonsterHealth : MonoBehaviour
     {
         IsDead = true;
         if (coinPrefab != null)
-            Instantiate(coinPrefab, transform.position + dropOffset, Quaternion.identity);
+            CoinPickUp.Drop(coinPrefab, transform.position + dropOffset);
 
         Destroy(gameObject);
     }
