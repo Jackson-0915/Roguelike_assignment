@@ -10,7 +10,28 @@ public class SaveManager : MonoBehaviour
     public timer survivalTimer;
     public GameObject droppedCoinPrefab;
 
-    static string SavePath => Path.Combine(Application.persistentDataPath, "FullGameSave.json");
+    private string notice;
+    private float noticeUntil;
+
+    void Notify(string message)
+    {
+        notice = message;
+        noticeUntil = Time.unscaledTime + 3f;
+    }
+
+    void OnGUI()
+    {
+        if (Time.unscaledTime >= noticeUntil) return;
+        GUI.Box(new Rect((Screen.width - 320f) / 2f, Screen.height * 0.8f, 320f, 36f), notice);
+    }
+
+#if UNITY_EDITOR
+    internal static string TestPath;
+    static string SavePath => TestPath ?? DefaultPath;
+#else
+    static string SavePath => DefaultPath;
+#endif
+    static string DefaultPath => Path.Combine(Application.persistentDataPath, "FullGameSave.json");
     public static bool HasSave => File.Exists(SavePath);
 
     void Start()
@@ -38,7 +59,12 @@ public class SaveManager : MonoBehaviour
 
     public void SaveGame()
     {
-        if (GameManager.IsGameplayBlocked || !HasSceneReferences()) return;
+        if (GameManager.IsGameplayBlocked) return;
+        if (!HasSceneReferences())
+        {
+            Notify("Save failed. Game data unavailable.");
+            return;
+        }
 
         PlayerHealth player = upgrades.playerHealth;
         GameSaveData data = new GameSaveData
@@ -68,17 +94,21 @@ public class SaveManager : MonoBehaviour
                 position = monster.transform.position,
                 yaw = monster.transform.eulerAngles.y,
                 health = monster.currentHealth,
-                maxHealth = monster.MaxHealth
+                maxHealth = monster.MaxHealth,
+                remainingAttackDelay = monster.GetComponent<MonsterMovement>().RemainingAttackDelay
             });
         }
 
         foreach (CoinPickUp coin in FindObjectsOfType<CoinPickUp>())
         {
-            if (!coin.Collected) data.droppedCoins.Add(coin.transform.position);
+            if (coin.Collected) continue;
+            data.droppedCoins.Add(coin.transform.position);
+            data.droppedCoinValues.Add(coin.Value);
         }
 
         if (!IsValid(data))
         {
+            Notify("Save failed. Invalid game state.");
             Debug.LogWarning("The current game state could not be saved.", this);
             return;
         }
@@ -86,20 +116,27 @@ public class SaveManager : MonoBehaviour
         try
         {
             string temporaryPath = SavePath + ".tmp";
-            File.WriteAllText(temporaryPath, JsonUtility.ToJson(data, true));
+            File.WriteAllText(temporaryPath, JsonUtility.ToJson(data));
             if (HasSave) File.Replace(temporaryPath, SavePath, null);
             else File.Move(temporaryPath, SavePath);
+            Notify("Game saved.");
             Debug.Log("Game saved.", this);
         }
         catch (Exception exception) when (exception is IOException || exception is UnauthorizedAccessException)
         {
+            Notify("Save failed. Could not write file.");
             Debug.LogWarning($"Could not save the game: {exception.Message}", this);
         }
     }
 
     public void LoadGame()
     {
-        if (GameManager.IsGameplayBlocked || !HasSceneReferences() || !HasSave) return;
+        if (GameManager.IsGameplayBlocked) return;
+        if (!HasSceneReferences() || !HasSave)
+        {
+            Notify(HasSave ? "Load failed. Game data unavailable." : "No saved game found.");
+            return;
+        }
 
         GameSaveData data;
         try
@@ -109,15 +146,21 @@ public class SaveManager : MonoBehaviour
         catch (Exception exception) when (exception is IOException || exception is UnauthorizedAccessException ||
                                          exception is ArgumentException)
         {
+            Notify("Load failed. Could not read file.");
             Debug.LogWarning($"Could not read the save: {exception.Message}", this);
             return;
         }
 
         if (!IsValid(data))
         {
+            Notify("Load failed. Invalid or incompatible save.");
             Debug.LogWarning("The save is invalid or uses an unsupported version.", this);
             return;
         }
+
+        var forest = FindObjectOfType<TreeCollision>();
+        if (forest != null)
+            data.playerPosition = forest.ClearSavedPosition(data.playerPosition, 0f, 0.5f);
 
         if (data.version == SaveVersion)
         {
@@ -133,18 +176,26 @@ public class SaveManager : MonoBehaviour
 
             foreach (MonsterData monster in data.monsters)
             {
-                MonsterHealth restored = spawner.Spawn(FindPrefab(monster.type), monster.position,
+                Vector3 spawnPosition = forest != null
+                    ? forest.ClearSavedPosition(monster.position, 1f, 0.8f) : monster.position;
+                MonsterHealth restored = spawner.Spawn(FindPrefab(monster.type), spawnPosition,
                     Quaternion.Euler(0f, monster.yaw, 0f));
                 restored.RestoreHealth(monster.maxHealth, monster.health);
+                restored.GetComponent<MonsterMovement>().RemainingAttackDelay = monster.remainingAttackDelay;
             }
 
-            foreach (Vector3 position in data.droppedCoins)
-                Instantiate(droppedCoinPrefab, position, Quaternion.identity);
+            for (int i = 0; i < data.droppedCoins.Count; i++)
+            {
+                int value = data.droppedCoinValues == null || data.droppedCoinValues.Count == 0
+                    ? CoinPickUp.BaseValue : data.droppedCoinValues[i];
+                CoinPickUp.Drop(droppedCoinPrefab, data.droppedCoins[i], value);
+            }
         }
 
         float yaw = data.version == 0 ? upgrades.playerMovement.transform.eulerAngles.y : data.playerYaw;
         upgrades.playerMovement.RestorePosition(data.playerPosition, yaw);
         upgrades.playerHealth.RestoreHealth(data.playerMaxHealth, data.playerHealth);
+        Notify("Game loaded.");
         Debug.Log("Game loaded.", this);
     }
 
@@ -168,11 +219,22 @@ public class SaveManager : MonoBehaviour
         {
             if (monster == null || !MonsterSpawner.IsEnemyPrefab(FindPrefab(monster.type)) ||
                 !IsPositionValid(monster.position) || !IsFinite(monster.yaw) ||
+                !IsNonNegative(monster.remainingAttackDelay) ||
                 !IsNonNegative(monster.health) || monster.health == 0f ||
                 !IsNonNegative(monster.maxHealth) || monster.health > monster.maxHealth)
                 return false;
         }
 
+        if (data.droppedCoinValues != null && data.droppedCoinValues.Count != 0)
+        {
+            if (data.droppedCoinValues.Count != data.droppedCoins.Count) return false;
+            long total = data.coins;
+            foreach (int value in data.droppedCoinValues)
+            {
+                total += value;
+                if (value <= 0 || total > int.MaxValue) return false;
+            }
+        }
         return data.droppedCoins.TrueForAll(IsPositionValid);
     }
 

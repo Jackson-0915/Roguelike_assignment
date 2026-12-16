@@ -9,6 +9,7 @@ public class MonsterData
     public float yaw;
     public float health;
     public float maxHealth;
+    public float remainingAttackDelay;
 }
 
 [System.Serializable]
@@ -24,5 +25,7 @@ public class GameSaveData
     public int coins;
     public int[] upgradeLevels;
     public List<MonsterData> monsters = new List<MonsterData>();
+    // Legacy saves store positions only, each worth one pickup.
+    public List<int> droppedCoinValues = new List<int>();
     public List<Vector3> droppedCoins = new List<Vector3>();
 }

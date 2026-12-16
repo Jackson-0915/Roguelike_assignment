@@ -36,7 +36,12 @@ public class MonsterMovement : MonoBehaviour
 
     private NavMeshAgent agent;
     private Animator animator;
-    private float nextAttackTime = 0f;
+    private float nextAttackTime;
+    public float RemainingAttackDelay
+    {
+        get => Mathf.Max(0f, nextAttackTime - Time.time);
+        set => nextAttackTime = Time.time + Mathf.Clamp(value, 0f, attackCooldown);
+    }
     private float turnSmoothVelocity;
     private float nextPathUpdate;
     private Vector3 lastDestination;
