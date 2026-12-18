@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,11 +10,14 @@ public class CombatFeedback : Graphic
     public bool ShowingKill => kill && hitUntil > Time.time;
     public bool ShowingHit => hitUntil > Time.time;
     public Vector2 AttackDirection { get; private set; }
+    public int PickupTotal { get; private set; }
 
     RectTransform dot;
+    TextMeshProUGUI receipt;
     AudioSource speaker;
-    AudioClip fire, impact, finish, hurt;
-    float shotUntil, hitUntil, hurtUntil, nextImpact;
+    AudioClip fire, impact, finish, hurt, pickup;
+    float shotUntil, hitUntil, hurtUntil, pickupUntil, nextImpact, nextPickup;
+    float healed;
     bool kill, wasDrawing;
     public static void Create(Canvas parent, RectTransform aim)
     {
@@ -26,12 +30,21 @@ public class CombatFeedback : Graphic
         ui.rectTransform.anchorMin = Vector2.zero;
         ui.rectTransform.anchorMax = Vector2.one;
         ui.rectTransform.sizeDelta = Vector2.zero;
+        ui.receipt = new GameObject("Pickup total", typeof(RectTransform)).AddComponent<TextMeshProUGUI>();
+        ui.receipt.transform.SetParent(root.transform, false);
+        ui.receipt.rectTransform.sizeDelta = new Vector2(420, 44);
+        ui.receipt.raycastTarget = false;
+        ui.receipt.alignment = TextAlignmentOptions.Center;
+        ui.receipt.fontSize = 26;
+        ui.receipt.fontStyle = FontStyles.Bold;
+        ui.receipt.enabled = false;
         ui.speaker = root.AddComponent<AudioSource>();
         ui.speaker.playOnAwake = false;
         ui.fire = Tone("Shot", 150, 55, .115f, .65f);
         ui.impact = Tone("Hit", 640, 250, .07f, .38f);
         ui.finish = Tone("Kill", 1050, 480, .16f, .18f);
         ui.hurt = Tone("Damage", 125, 42, .24f, .24f);
+        ui.pickup = Tone("Coin", 920, 1460, .15f, 0);
     }
 
     // A short decaying frequency sweep. Keep gameplay's random sequence untouched.
@@ -60,14 +73,17 @@ public class CombatFeedback : Graphic
         Destroy(impact);
         Destroy(finish);
         Destroy(hurt);
+        Destroy(pickup);
         base.OnDestroy();
     }
 
     public void ClearFeedback()
     {
-        shotUntil = hitUntil = hurtUntil = nextImpact = 0;
+        shotUntil = hitUntil = hurtUntil = pickupUntil = nextImpact = nextPickup = 0;
+        PickupTotal = 0;
         AttackDirection = Vector2.zero;
         speaker.Stop();
+        receipt.enabled = false;
         SetVerticesDirty();
     }
 
@@ -99,12 +115,34 @@ public class CombatFeedback : Graphic
         speaker.PlayOneShot(hurt, .4f);
     }
 
+    public void Collect(int coins, float recovery)
+    {
+        if (Time.time >= pickupUntil)
+        {
+            PickupTotal = 0;
+            healed = 0;
+        }
+        PickupTotal += coins;
+        healed += recovery;
+        pickupUntil = Time.time + .85f;
+        receipt.text = $"<color=#FFDC61>+{PickupTotal} Coins</color>" +
+            (healed > 0 ? $"   <color=#7DFFAC>+{healed:0.#} HP</color>" : "");
+        if (Time.time < nextPickup) return;
+        speaker.PlayOneShot(pickup, .16f);
+        nextPickup = Time.time + .085f;
+    }
+
     void LateUpdate()
     {
         bool playing = !GameManager.IsGameplayBlocked;
         bool drawing = playing && (Time.time < shotUntil || ShowingHit || Time.time < hurtUntil);
         if (drawing || wasDrawing) SetVerticesDirty();
         wasDrawing = drawing;
+        float left = pickupUntil - Time.time;
+        receipt.enabled = playing && left > 0;
+        if (!receipt.enabled) return;
+        receipt.alpha = Mathf.Clamp01(left / .25f);
+        receipt.rectTransform.anchoredPosition = Vector2.down * (84 + left * 30);
     }
 
     static void Strip(VertexHelper mesh, Vector2 a, Vector2 b, Vector2 width, Color start, Color end)
