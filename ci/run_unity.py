@@ -8,6 +8,7 @@ import tempfile
 
 from verify_unity import verify_gameplay, verify_player
 from performance import measure
+from release import package, publish
 
 
 def output(*args):
@@ -78,6 +79,7 @@ if __name__ == "__main__":
     parser.add_argument("sha", help="Full reviewed commit SHA at HEAD")
     parser.add_argument("--report", action="store_true", help="Publish the result to GitHub")
     parser.add_argument("--stress", action="store_true", help="Require reference GPU performance")
+    parser.add_argument("--publish", metavar="vX.Y.Z", help="Publish a new GitHub Release from main")
     args = parser.parse_args()
     if args.sha != output("git", "rev-parse", "HEAD"):
         parser.error("Review and check out the exact commit first")
@@ -86,7 +88,8 @@ if __name__ == "__main__":
     if args.report:
         report(args.sha, "pending", "Running Unity gameplay checks and Windows build")
     try:
-        passed, fps, player = validate(args.sha, args.editor, args.stress)
+        passed, fps, player = validate(args.sha, args.editor, args.stress or bool(args.publish))
+        artifacts = package(player, args.sha)
     except (Exception, KeyboardInterrupt):
         if args.report:
             report(args.sha, "failure", "Unity validation failed or was interrupted")
@@ -94,3 +97,5 @@ if __name__ == "__main__":
     if args.report:
         extra = f", {fps} FPS" if fps else ""
         report(args.sha, "success", f"{passed} gameplay checks passed, Win64 player verified{extra}")
+    if args.publish:
+        publish(args.publish, args.sha, artifacts)
