@@ -56,6 +56,7 @@ public class GameManager : MonoBehaviour
         if (timerScript != null && upgradeManager != null)
         {
             gameObject.AddComponent<WorldCycle>().Setup(this);
+            gameObject.AddComponent<Construction>().Setup(upgradeManager);
         }
         if (newRecordText != null) newRecordText.SetActive(false);
     }
@@ -86,6 +87,7 @@ public class GameManager : MonoBehaviour
     {
         state = next;
         bool playing = next == GameState.Playing;
+        if (!playing && Construction.Current != null) Construction.Current.Cancel();
         Time.timeScale = playing ? 1f : 0f;
         Cursor.lockState = playing ? CursorLockMode.Confined : CursorLockMode.None;
         Cursor.visible = !playing;

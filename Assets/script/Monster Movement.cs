@@ -44,6 +44,7 @@ public class MonsterMovement : MonoBehaviour
     }
     private float turnSmoothVelocity;
     private float nextPathUpdate;
+    private float nextBreachCheck;
     SkinnedMeshRenderer body;
     Material full, simple;
     MeshRenderer weaponRenderer;
@@ -143,8 +144,9 @@ public class MonsterMovement : MonoBehaviour
         Vector3 target = TargetPoint;
         if (enemyType == EnemyType.Ranged && WorldCycle.Current != null &&
             Vector3.Distance(chest, target) > WorldCycle.Current.SightRange) return false;
+        if (enemyType == EnemyType.Melee) return !CombatPath.MeleeBlocked(chest, target);
         if (CombatPath.Blocked(chest, target)) return false;
-        return enemyType == EnemyType.Melee || (gunTip != null &&
+        return (gunTip != null &&
             !CombatPath.Blocked(chest, gunTip.position) && !CombatPath.Blocked(gunTip.position, target));
     }
 
@@ -166,6 +168,11 @@ public class MonsterMovement : MonoBehaviour
         SetDetail(distance);
 
 
+        if (distance <= chaseRange && Time.time >= nextBreachCheck)
+        {
+            if (TryBreach()) return;
+            nextBreachCheck = Time.time + .09f;
+        }
         if (distance <= attackRange && CanAttack())
         {
             HandleAttackState(stepping);
@@ -180,6 +187,38 @@ public class MonsterMovement : MonoBehaviour
         }
     }
 
+
+    internal bool TryBreach()
+    {
+        if (GameManager.IsGameplayBlocked || Construction.Current == null ||
+            Construction.Current.Pieces.Count == 0) return false;
+        Vector3 chest = transform.position + Vector3.up;
+        Vector3 delta = TargetPoint - chest;
+        float reach = enemyType == EnemyType.Melee ? attackRange : Mathf.Min(attackRange,
+            WorldCycle.Current == null ? attackRange : WorldCycle.Current.SightRange);
+        var cover = CombatPath.FirstCover(chest, chest + Vector3.ClampMagnitude(delta, reach));
+        if (cover == null && enemyType == EnemyType.Melee)
+        {
+            var waist = chest - Vector3.up * .55f;
+            cover = CombatPath.FirstCover(waist, waist + Vector3.ClampMagnitude(delta, reach));
+        }
+        if (cover == null || !cover.TryGetComponent<BuildPiece>(out var wall)) return false;
+        if (!agent.isStopped) agent.isStopped = true;
+        SetRunning(false, 0);
+        delta.y = 0;
+        RotateSmoothly(delta);
+        if (Time.time < nextAttackTime || Vector3.Dot(transform.forward, delta.normalized) < .75f) return true;
+        if (enemyType == EnemyType.Melee)
+        {
+            if (animator != null && animator.runtimeAnimatorController != null) animator.SetTrigger("Attack");
+            wall.Damage(damage);
+        }
+        else if (gunTip != null && !CombatPath.Blocked(chest, gunTip.position))
+            PerformRangedAttack();
+        else return false;
+        nextAttackTime = Time.time + attackCooldown;
+        return true;
+    }
 
     // Ground contact speed of the chase clip at 1x on the Insurgent avatar.
     const float StrideSpeed = 4.38f;

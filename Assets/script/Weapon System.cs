@@ -45,7 +45,7 @@ public class WeaponSystem : MonoBehaviour
 
     void LateUpdate()
     {
-        if (GameManager.IsGameplayBlocked) return;
+        if (GameManager.IsGameplayBlocked || (Construction.Current != null && Construction.Current.Busy)) return;
         if ((Input.GetMouseButtonDown(0) || Input.GetMouseButton(0)) && Time.time >= nextFireTime && fireRate > 0)
         {
             Shoot();

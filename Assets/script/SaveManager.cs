@@ -86,6 +86,7 @@ public class SaveManager : MonoBehaviour
             upgradeLevels = upgrades.GetUpgradeLevels()
         };
 
+        if (Construction.Current != null) Construction.Current.Save(data);
         foreach (MonsterHealth monster in FindObjectsOfType<MonsterHealth>())
         {
             if (monster.IsDead) continue;
@@ -164,6 +165,7 @@ public class SaveManager : MonoBehaviour
             return;
         }
 
+        if (data.version == SaveVersion && Construction.Current != null) Construction.Current.Restore(data);
         var forest = FindObjectOfType<TreeCollision>();
         if (forest != null)
             data.playerPosition = forest.ClearSavedPosition(data.playerPosition, 0f, 0.5f);
@@ -221,6 +223,7 @@ public class SaveManager : MonoBehaviour
         if (data.version == 0) return true;
 
         if (data.version != SaveVersion || data.coins < 0 ||
+            (Construction.Current != null && !Construction.Current.IsValid(data)) ||
             data.kills < 0 || data.earned < 0 || data.lampMode < 0 || data.lampMode > 2 ||
             !IsNonNegative(data.remainingProtection) || !IsNonNegative(data.remainingFireDelay) ||
             !IsFinite(data.playerYaw) || !IsNonNegative(data.survivalTime) || !IsNonNegative(data.nextWaveDelay) ||

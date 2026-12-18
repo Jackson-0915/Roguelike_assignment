@@ -14,6 +14,13 @@ public static class CombatPath
     }
 
     public static bool Blocked(Vector3 from, Vector3 to)
+        => FirstCover(from, to) != null;
+
+    // The line through a window is open to bullets but its sill blocks a melee swing.
+    public static bool MeleeBlocked(Vector3 from, Vector3 to) =>
+        Blocked(from, to) || Blocked(from - Vector3.up * .55f, to - Vector3.up * .55f);
+
+    public static Collider FirstCover(Vector3 from, Vector3 to)
     {
         // Sight and melee use solid cover. Body hit triggers are only needed by projectile sweeps.
         Vector3 path = to - from;
@@ -26,9 +33,15 @@ public static class CombatPath
                 Physics.AllLayers, QueryTriggerInteraction.Ignore);
             count = hits.Length;
         }
+        float nearest = float.PositiveInfinity;
+        Collider result = null;
         for (int i = 0; i < count; i++)
-            if (IsCover(hits[i].collider)) return true;
-        return false;
+        {
+            if (hits[i].distance >= nearest || !IsCover(hits[i].collider)) continue;
+            nearest = hits[i].distance;
+            result = hits[i].collider;
+        }
+        return result;
     }
 
     public static Collider Sweep<T>(BoxCollider box, float distance) where T : Component

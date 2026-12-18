@@ -36,6 +36,7 @@ public class MonsterBullet : MonoBehaviour
         if (player == null && !CombatPath.IsCover(other)) return;
         hasHit = true;
         if (player != null) player.TakeDamage(damage, -transform.forward);
+        else if (other.TryGetComponent<BuildPiece>(out var wall)) wall.Damage(damage);
         ProjectilePool.Release(gameObject);
     }
 }
