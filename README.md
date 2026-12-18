@@ -167,3 +167,9 @@
 ```
 
 [測試程式](Assets/RunChecks.cs) 使用獨立的 `Library/CheckSave.json`，會刻意寫入無效 JSON 測試讀檔失敗。成功時 `Library/Checks.log` 會出現 `CHECKS PASSED`。十張持握近照儲存在 `Library/Grip0.png` 至 `Library/Grip9.png`。
+
+## GitHub Actions 專案檢查
+
+每次推送、向 `main` 提交或更新 PR 時，GitHub Actions 會檢查合併衝突標記、資產與資料夾的 `.meta`、GUID 格式及唯一性、Build Settings 啟用場景的路徑與 GUID，以及套件清單與鎖定檔的相依關係。空資料夾可以只保留資料夾的 `.meta`。
+
+在專案根目錄執行 `python ci/check_project.py` 即可重跑，需安裝 Git 和 Python 3。新增的資產和 `.meta` 請先用 `git add` 加入追蹤。這項檢查不會啟動 Unity、編譯 C# 或執行遊戲測試。
