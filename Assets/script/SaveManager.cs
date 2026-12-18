@@ -179,8 +179,8 @@ public class SaveManager : MonoBehaviour
             upgrades.RestoreUpgradeLevels(data.upgradeLevels);
             ClearObjects(FindObjectsOfType<MonsterHealth>());
             ClearObjects(FindObjectsOfType<CoinPickUp>());
-            ClearObjects(FindObjectsOfType<Bullet>());
-            ClearObjects(FindObjectsOfType<MonsterBullet>());
+            foreach (var bullet in FindObjectsOfType<Bullet>()) ProjectilePool.Release(bullet.gameObject);
+            foreach (var bullet in FindObjectsOfType<MonsterBullet>()) ProjectilePool.Release(bullet.gameObject);
             upgrades.weaponSystem.RestoreCooldown(data.remainingFireDelay);
 
             foreach (MonsterData monster in data.monsters)

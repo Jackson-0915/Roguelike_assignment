@@ -116,7 +116,7 @@ public class WeaponSystem : MonoBehaviour
             float randomOffset = Random.Range(-currentSpreadAngle / 2f, currentSpreadAngle / 2f);
             Quaternion bulletRotation = aimRotation * Quaternion.Euler(0, randomOffset, 0);
 
-            GameObject bulletObj = Instantiate(bulletPrefab, muzzlePosition, bulletRotation);
+            GameObject bulletObj = ProjectilePool.Spawn(bulletPrefab, muzzlePosition, bulletRotation);
 
             Bullet bulletScript = bulletObj.GetComponent<Bullet>();
             if (bulletScript != null)

@@ -15,14 +15,17 @@ public class Bullet : MonoBehaviour
 
     void Awake() => hitBox = GetComponent<BoxCollider>();
 
-    void Start()
+    float expires;
+    void OnEnable()
     {
-        Destroy(gameObject, lifeTime);
+        hasHit = false;
+        expires = Time.time + lifeTime;
     }
 
     void Update()
     {
         if (hasHit || Time.deltaTime <= 0f) return;
+        if (Time.time >= expires) { ProjectilePool.Release(gameObject); return; }
         Collider hit = CombatPath.Sweep<MonsterHealth>(hitBox, speed * Time.deltaTime);
         if (hit != null) OnTriggerEnter(hit);
     }
@@ -41,14 +44,12 @@ public class Bullet : MonoBehaviour
             CombatFeedback.Current?.Hit(monster.IsDead);
         }
         SpawnHitEffect();
-        Destroy(gameObject);
+        ProjectilePool.Release(gameObject);
     }
 
     void SpawnHitEffect()
     {
         if (hitEffectPrefab != null)
-        {
-            Instantiate(hitEffectPrefab, transform.position, transform.rotation);
-        }
+            ProjectilePool.Impact(hitEffectPrefab, transform.position, transform.rotation);
     }
 }

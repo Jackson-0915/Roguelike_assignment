@@ -211,7 +211,7 @@ public class MonsterMovement : MonoBehaviour
             Vector3 aimDir = (targetPoint - gunTip.position).normalized;
 
             
-            GameObject bullet = Instantiate(bulletPrefab, gunTip.position, Quaternion.LookRotation(aimDir));
+            GameObject bullet = ProjectilePool.Spawn(bulletPrefab, gunTip.position, Quaternion.LookRotation(aimDir));
 
             
             MonsterBullet bulletScript = bullet.GetComponent<MonsterBullet>();

@@ -11,11 +11,17 @@ public class MonsterBullet : MonoBehaviour
 
     void Awake() => hitBox = GetComponent<BoxCollider>();
 
-    void Start() => Destroy(gameObject, lifeTime);
+    float expires;
+    void OnEnable()
+    {
+        hasHit = false;
+        expires = Time.time + lifeTime;
+    }
 
     void Update()
     {
         if (hasHit || Time.deltaTime <= 0f) return;
+        if (Time.time >= expires) { ProjectilePool.Release(gameObject); return; }
         Collider hit = CombatPath.Sweep<PlayerHealth>(hitBox, speed * Time.deltaTime);
         if (hit != null) OnTriggerEnter(hit);
     }
@@ -30,6 +36,6 @@ public class MonsterBullet : MonoBehaviour
         if (player == null && !CombatPath.IsCover(other)) return;
         hasHit = true;
         if (player != null) player.TakeDamage(damage, -transform.forward);
-        Destroy(gameObject);
+        ProjectilePool.Release(gameObject);
     }
 }
