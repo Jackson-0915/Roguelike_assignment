@@ -29,7 +29,7 @@ public class MonsterBullet : MonoBehaviour
         if (player != null && !player.CanBeHitByProjectile(other)) return;
         if (player == null && !CombatPath.IsCover(other)) return;
         hasHit = true;
-        if (player != null) player.TakeDamage(damage);
+        if (player != null) player.TakeDamage(damage, -transform.forward);
         Destroy(gameObject);
     }
 }

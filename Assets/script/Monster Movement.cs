@@ -179,7 +179,7 @@ public class MonsterMovement : MonoBehaviour
                 if (health == null || !health.WithinMeleeStrike(transform.position + Vector3.up,
                     transform.forward, attackRange)) return;
                 if (animator != null && animator.runtimeAnimatorController != null) animator.SetTrigger("Attack");
-                health.TakeDamage(damage);
+                health.TakeDamage(damage, transform.position - health.transform.position);
             }
             else
             {

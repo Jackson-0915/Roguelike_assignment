@@ -100,6 +100,7 @@ public class WeaponSystem : MonoBehaviour
         Vector3 muzzlePosition = firePoint.position;
         // The animated muzzle can extend through cover at point-blank range.
         if (CombatPath.Blocked(transform.position, muzzlePosition)) return;
+        CombatFeedback.Current?.Shot();
         Quaternion aimRotation = firePoint.rotation;
         if (player != null && PlayerMovement.TryGetAimPoint(muzzlePosition.y, out Vector3 target))
         {

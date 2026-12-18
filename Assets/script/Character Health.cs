@@ -106,9 +106,12 @@ public class PlayerHealth : MonoBehaviour
         BuildHitAreas();
     }
 
-    public void TakeDamage(float amount)
+    public void TakeDamage(float amount) => TakeDamage(amount, Vector3.zero);
+
+    public void TakeDamage(float amount, Vector3 towardSource)
     {
-        if (isDead || amount <= 0f || Time.time < nextDamageTime) return;
+        if (GameManager.IsGameplayBlocked || isDead || amount <= 0f || Time.time < nextDamageTime) return;
+        CombatFeedback.Current?.Damage(towardSource);
         // Overlapping hits from a single wave should leave time to dodge.
         nextDamageTime = Time.time + ProtectionDuration;
         currentHealth -= amount;

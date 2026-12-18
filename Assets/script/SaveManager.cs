@@ -198,6 +198,7 @@ public class SaveManager : MonoBehaviour
         upgrades.playerMovement.RestorePosition(data.playerPosition, yaw);
         upgrades.playerHealth.RestoreHealth(data.playerMaxHealth, data.playerHealth,
             data.version == 0 ? 0f : data.remainingProtection);
+        CombatFeedback.Current?.ClearFeedback();
         Notify("Game loaded.");
         Debug.Log("Game loaded.", this);
     }

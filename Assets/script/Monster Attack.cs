@@ -24,7 +24,7 @@ public class MonsterAttack : MonoBehaviour
         if (distance <= attackRange && Time.time >= nextAttackTime &&
             !CombatPath.Blocked(transform.position + Vector3.up, playerHealth.transform.position))
         {
-            playerHealth.TakeDamage(damage);
+            playerHealth.TakeDamage(damage, transform.position - playerHealth.transform.position);
             nextAttackTime = Time.time + attackRate;
         }
     }

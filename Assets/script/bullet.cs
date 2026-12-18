@@ -35,7 +35,11 @@ public class Bullet : MonoBehaviour
         if (monster == null && !CombatPath.IsCover(other)) return;
 
         hasHit = true;
-        if (monster != null) monster.TakeDamage(damage);
+        if (monster != null && !monster.IsDead && damage > 0)
+        {
+            monster.TakeDamage(damage);
+            CombatFeedback.Current?.Hit(monster.IsDead);
+        }
         SpawnHitEffect();
         Destroy(gameObject);
     }
