@@ -173,3 +173,16 @@
 每次推送、向 `main` 提交或更新 PR 時，GitHub Actions 會檢查合併衝突標記、資產與資料夾的 `.meta`、GUID 格式及唯一性、Build Settings 啟用場景的路徑與 GUID，以及套件清單與鎖定檔的相依關係。空資料夾可以只保留資料夾的 `.meta`。
 
 在專案根目錄執行 `python ci/check_project.py` 即可重跑，需安裝 Git 和 Python 3。新增的資產和 `.meta` 請先用 `git add` 加入追蹤。這項檢查不會啟動 Unity、編譯 C# 或執行遊戲測試。
+
+## 合併前的 Unity 驗證
+
+`main` 要求分支跟上最新主線，且 `integrity` 和 `unity-win64` 都成功。前者由 GitHub Actions 自動執行，後者由維護者在已啟用 Unity 2022.3.53f1 的 Windows 電腦手動啟動。請先審核整個 PR，包含編輯器腳本、套件及 CI 程式。只在可信任的提交上執行，避免讓公開 PR 直接在本機執行程式。
+
+切換至 PR 最新提交後，在專案根目錄用 PowerShell 執行。需安裝 Python 3、Git、tar 及已登入且有寫入狀態權限的 GitHub CLI。若 Unity 安裝路徑不同，可設定 `UNITY_EDITOR` 環境變數指向 Unity.exe。
+
+```powershell
+git log -1 --oneline
+python -B ci/run_unity.py (git rev-parse HEAD) --report
+```
+
+腳本會匯出該提交的 Unity 專案，在獨立資料夾編譯並執行 `RunChecks.Launch`，接著建置及檢查 Windows 64 位元版本。記錄與遊戲保存在 `Builds/CI/` 下，失敗時保留工作副本供除錯。移除 `--report` 可只在本機測試。新增提交後必須重新驗證。這個狀態由有權限的維護者回報，GitHub 不會獨立驗證本機記錄。
