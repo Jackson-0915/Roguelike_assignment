@@ -13,6 +13,17 @@ def output(*args):
     return subprocess.check_output(args, text=True).strip()
 
 
+def clean_project(project):
+    # Unity's PackageCache can exceed MAX_PATH even on a normal checkout.
+    root = Path("Builds/CI").resolve()
+    if project.resolve().parent.parent != root or project.name != "Project" or project.is_symlink():
+        raise ValueError("Unexpected CI project path")
+    path = str(project.resolve())
+    if os.name == "nt":
+        path = "\\\\?\\UNC\\" + path[2:] if path.startswith("\\\\") else "\\\\?\\" + path
+    shutil.rmtree(path)
+
+
 def run_editor(editor, project, log, *args):
     print(f"Starting Unity, log: {log}", flush=True)
     subprocess.run([editor, "-batchmode", "-projectPath", project, "-logFile", log,
@@ -42,7 +53,7 @@ def validate(sha, editor):
     run_editor(editor, project, build, "-quit", "-buildWindows64Player", player / "NoBackup.exe")
     verify_player(build, player)
     print(f"Verified Win64 player: {player}")
-    shutil.rmtree(project)
+    clean_project(project)
     return count
 
 
