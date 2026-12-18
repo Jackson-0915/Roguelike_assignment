@@ -19,6 +19,45 @@ public class CombatFeedback : Graphic
     float shotUntil, hitUntil, hurtUntil, pickupUntil, nextImpact, nextPickup;
     float healed;
     bool kill, wasDrawing;
+    MonsterSpawner spawner;
+    Camera view;
+    readonly Vector2[] directions = new Vector2[8];
+    readonly float[] nearest = new float[8];
+    public int WarningCount { get; private set; }
+
+    protected override void Start()
+    {
+        base.Start();
+        spawner = FindObjectOfType<MonsterSpawner>();
+        view = Camera.main;
+    }
+
+    public void ScanEdges()
+    {
+        WarningCount = 0;
+        System.Array.Clear(nearest, 0, nearest.Length);
+        if (spawner == null || view == null || GameManager.IsGameplayBlocked) return;
+        var enemies = spawner.Enemies;
+        for (int i = 0; i < enemies.Count; i++)
+        {
+            var enemy = enemies[i];
+            if (enemy == null || !enemy.isActiveAndEnabled || enemy.IsDead) continue;
+            Vector3 chest = enemy.transform.position + Vector3.up;
+            float distance = (chest - spawner.player.position).sqrMagnitude;
+            if (distance > 28 * 28) continue;
+            Vector3 p = view.WorldToViewportPoint(chest);
+            if (p.z > 0 && p.x >= 0 && p.x <= 1 && p.y >= 0 && p.y <= 1) continue;
+            Vector2 dir = new Vector2((p.x - .5f) * view.aspect, p.y - .5f);
+            if (p.z <= 0) dir = -dir;
+            if (dir.sqrMagnitude < .0001f) continue;
+            int index = (Mathf.RoundToInt(Mathf.Atan2(dir.y, dir.x) * 4 / Mathf.PI) + 8) % 8;
+            if (nearest[index] == 0) WarningCount++;
+            else if (nearest[index] <= distance) continue;
+            nearest[index] = distance;
+            directions[index] = dir.normalized;
+        }
+    }
+
     public static void Create(Canvas parent, RectTransform aim)
     {
         var root = new GameObject("Combat feedback", typeof(RectTransform), typeof(CanvasRenderer));
@@ -135,7 +174,8 @@ public class CombatFeedback : Graphic
     void LateUpdate()
     {
         bool playing = !GameManager.IsGameplayBlocked;
-        bool drawing = playing && (Time.time < shotUntil || ShowingHit || Time.time < hurtUntil);
+        ScanEdges();
+        bool drawing = playing && (WarningCount > 0 || Time.time < shotUntil || ShowingHit || Time.time < hurtUntil);
         if (drawing || wasDrawing) SetVerticesDirty();
         wasDrawing = drawing;
         float left = pickupUntil - Time.time;
@@ -190,6 +230,20 @@ public class CombatFeedback : Graphic
             Color shadow = new Color(0, 0, 0, .7f * mark.a);
             Strip(mesh, inner, outer, normal * 3, shadow, shadow);
             Strip(mesh, inner, outer, normal * (kill ? 2 : 1.5f), mark, mark);
+        }
+        for (int i = 0; i < nearest.Length; i++)
+        {
+            if (nearest[i] <= 0) continue;
+            Vector2 dir = directions[i];
+            float edge = Mathf.Max(Mathf.Abs(dir.x) / (half.x - 22), Mathf.Abs(dir.y) / (half.y - 22));
+            Vector2 point = dir / edge;
+            Color warning = nearest[i] < 16 * 16 ? new Color(1, .26f, .09f) : new Color(1, .77f, .17f);
+            Vector2 side = Vector2.Perpendicular(dir) * 11;
+            int n = mesh.currentVertCount;
+            mesh.AddVert(point, warning, Vector2.zero);
+            mesh.AddVert(point - dir * 20 + side, warning, Vector2.zero);
+            mesh.AddVert(point - dir * 20 - side, warning, Vector2.zero);
+            mesh.AddTriangle(n, n + 1, n + 2);
         }
         if (pain <= 0 || AttackDirection == Vector2.zero) return;
         Vector2 tip = AttackDirection * 124;

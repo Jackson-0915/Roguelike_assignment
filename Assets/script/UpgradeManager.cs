@@ -40,6 +40,8 @@ public class UpgradeManager : MonoBehaviour
     int PlayerStatCost(int level) => basePrice + level * priceStep;
 
     WeaponSystem.WeaponData CurrentWeapon => weaponSystem.weaponLibrary[weaponLv];
+    public string WeaponName => CurrentWeapon.weaponName;
+    TextMeshProUGUI comparison;
 
     // Purchases and save restoration must produce the same stats, even on fast weapons.
     void ApplyWeaponStats()
@@ -63,7 +65,13 @@ public class UpgradeManager : MonoBehaviour
     {
         if (upgradePanel != null) upgradePanel.SetActive(visible);
         if (crosshairUI != null) crosshairUI.SetActive(showCrosshair);
-        if (visible) UpdateAllUI();
+        if (visible && upgradePanel != null)
+        {
+            if (comparison == null)
+                comparison = GameManager.Panel(upgradePanel.transform, "Weapon preview",
+                    new Vector2(1, .5f), new Vector2(298, -70), new Vector2(540, 290), 29);
+            UpdateAllUI();
+        }
     }
 
     public int[] GetUpgradeLevels() => new[] { speedLv, healthLv, attackLv, fireRateLv, weaponLv };
@@ -136,6 +144,7 @@ public class UpgradeManager : MonoBehaviour
             weaponLv >= weaponSystem.weaponLibrary.Length) return;
         SetText(attackTxt, "Atk Damage", attackLv, STAT_MAX, CurrentWeapon.statCost);
         SetText(fireRateTxt, "Fire Rate", fireRateLv, STAT_MAX, CurrentWeapon.statCost);
+        if (comparison != null) comparison.text = Preview();
 
         if (weaponTxt == null) return;
         if (weaponLv >= weaponSystem.weaponLibrary.Length - 1)
@@ -148,6 +157,17 @@ public class UpgradeManager : MonoBehaviour
             ? "<color=red>Need Atk/Rate Lv.5</color>"
             : PurchaseStatus(CurrentWeapon.evolutionCost, "Ready");
         weaponTxt.text = $"{next}  ${CurrentWeapon.evolutionCost}\n{requirement}";
+    }
+
+    public string Preview()
+    {
+        string Stats(string name, float damage, int count, float delay) =>
+            $"<color=#FFD37A>{name}</color>\n{damage:0.#} DMG x {Mathf.Max(1, count)}    /    {1f / Mathf.Max(.05f, delay):0.##} shots/s";
+        string current = Stats(WeaponName, weaponSystem.damage, CurrentWeapon.pelletCount, weaponSystem.fireRate);
+        if (weaponLv + 1 >= weaponSystem.weaponLibrary.Length) return current + "\n\nMAX TIER";
+        var next = weaponSystem.weaponLibrary[weaponLv + 1];
+        return current + "\n\n<size=75%>AFTER EVOLUTION   /   ATK & RATE RESET</size>\n" +
+            Stats(next.weaponName, next.baseDamage, next.pelletCount, next.baseFireRate);
     }
 
     static string PurchaseStatus(int cost, string available)

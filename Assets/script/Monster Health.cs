@@ -72,6 +72,7 @@ public class MonsterHealth : MonoBehaviour
     void Die()
     {
         IsDead = true;
+        GameManager.RecordKill();
         if (coinPrefab != null)
             CoinPickUp.Drop(coinPrefab, transform.position + dropOffset);
 

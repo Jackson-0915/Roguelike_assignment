@@ -25,6 +25,7 @@ public class GameSaveData
     public float survivalTime;
     public float nextWaveDelay;
     public int coins;
+    public int kills, earned;
     public int[] upgradeLevels;
     public List<MonsterData> monsters = new List<MonsterData>();
     // Legacy saves store positions only, each worth one pickup.

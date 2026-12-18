@@ -79,6 +79,8 @@ public class SaveManager : MonoBehaviour
             survivalTime = survivalTimer.currentSurvivalTime,
             nextWaveDelay = spawner.SecondsUntilNextWave,
             coins = UICoinsAmount.Instance.GetCurrentCoins(),
+            kills = GameManager.Kills,
+            earned = GameManager.Earned,
             upgradeLevels = upgrades.GetUpgradeLevels()
         };
 
@@ -167,6 +169,7 @@ public class SaveManager : MonoBehaviour
         if (data.version == SaveVersion)
         {
             survivalTimer.RestoreTime(data.survivalTime);
+            GameManager.RestoreStats(data.kills, data.earned);
             spawner.RestoreWave(data.survivalTime, data.nextWaveDelay);
             UICoinsAmount.Instance.SetCoins(data.coins);
             upgrades.RestoreUpgradeLevels(data.upgradeLevels);
@@ -214,6 +217,7 @@ public class SaveManager : MonoBehaviour
         if (data.version == 0) return true;
 
         if (data.version != SaveVersion || data.coins < 0 ||
+            data.kills < 0 || data.earned < 0 ||
             !IsNonNegative(data.remainingProtection) || !IsNonNegative(data.remainingFireDelay) ||
             !IsFinite(data.playerYaw) || !IsNonNegative(data.survivalTime) || !IsNonNegative(data.nextWaveDelay) ||
             data.upgradeLevels == null || data.upgradeLevels.Length != 5 ||

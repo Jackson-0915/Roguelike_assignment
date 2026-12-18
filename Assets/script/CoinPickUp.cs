@@ -65,6 +65,7 @@ public class CoinPickUp : MonoBehaviour
         if (UICoinsAmount.Instance == null || player.currentHealth <= 0) return;
         Collected = true;
         UICoinsAmount.Instance.AddCoin(Value);
+        GameManager.RecordPickup(Value);
         float before = player.currentHealth;
         player.Heal(4f * Value / BaseValue);
         CombatFeedback.Current?.Collect(Value, player.currentHealth - before);

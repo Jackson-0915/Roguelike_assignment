@@ -18,6 +18,7 @@ public class MonsterSpawner : MonoBehaviour
 
     [Min(1)] public int maxActiveEnemies = 64;
     private readonly List<MonsterHealth> spawned = new List<MonsterHealth>();
+    public IReadOnlyList<MonsterHealth> Enemies => spawned;
     private float nextSpawnTime;
     private float gameTimer;
 
