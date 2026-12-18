@@ -53,6 +53,10 @@ public class GameManager : MonoBehaviour
     {
         RestoreStats(0, 0);
         SetState(GameState.Playing);
+        if (timerScript != null && upgradeManager != null)
+        {
+            gameObject.AddComponent<WorldCycle>().Setup(this);
+        }
         if (newRecordText != null) newRecordText.SetActive(false);
     }
 

@@ -81,6 +81,8 @@ public class SaveManager : MonoBehaviour
             coins = UICoinsAmount.Instance.GetCurrentCoins(),
             kills = GameManager.Kills,
             earned = GameManager.Earned,
+            weatherSeed = WorldCycle.Current != null ? WorldCycle.Current.Seed : 0,
+            lampMode = WorldCycle.Current != null ? WorldCycle.Current.LampMode : 0,
             upgradeLevels = upgrades.GetUpgradeLevels()
         };
 
@@ -170,6 +172,8 @@ public class SaveManager : MonoBehaviour
         {
             survivalTimer.RestoreTime(data.survivalTime);
             GameManager.RestoreStats(data.kills, data.earned);
+            if (WorldCycle.Current != null)
+                WorldCycle.Current.Restore(data.weatherSeed, data.lampMode);
             spawner.RestoreWave(data.survivalTime, data.nextWaveDelay);
             UICoinsAmount.Instance.SetCoins(data.coins);
             upgrades.RestoreUpgradeLevels(data.upgradeLevels);
@@ -217,7 +221,7 @@ public class SaveManager : MonoBehaviour
         if (data.version == 0) return true;
 
         if (data.version != SaveVersion || data.coins < 0 ||
-            data.kills < 0 || data.earned < 0 ||
+            data.kills < 0 || data.earned < 0 || data.lampMode < 0 || data.lampMode > 2 ||
             !IsNonNegative(data.remainingProtection) || !IsNonNegative(data.remainingFireDelay) ||
             !IsFinite(data.playerYaw) || !IsNonNegative(data.survivalTime) || !IsNonNegative(data.nextWaveDelay) ||
             data.upgradeLevels == null || data.upgradeLevels.Length != 5 ||

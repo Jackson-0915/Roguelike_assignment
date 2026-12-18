@@ -97,6 +97,8 @@ public class MonsterMovement : MonoBehaviour
     {
         Vector3 chest = transform.position + Vector3.up;
         Vector3 target = TargetPoint;
+        if (enemyType == EnemyType.Ranged && WorldCycle.Current != null &&
+            Vector3.Distance(chest, target) > WorldCycle.Current.SightRange) return false;
         if (CombatPath.Blocked(chest, target)) return false;
         return enemyType == EnemyType.Melee || (gunTip != null &&
             !CombatPath.Blocked(chest, gunTip.position) && !CombatPath.Blocked(gunTip.position, target));
