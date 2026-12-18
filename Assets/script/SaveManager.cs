@@ -168,8 +168,8 @@ public class SaveManager : MonoBehaviour
         {
             survivalTimer.RestoreTime(data.survivalTime);
             spawner.RestoreWave(data.survivalTime, data.nextWaveDelay);
-            upgrades.RestoreUpgradeLevels(data.upgradeLevels);
             UICoinsAmount.Instance.SetCoins(data.coins);
+            upgrades.RestoreUpgradeLevels(data.upgradeLevels);
             ClearObjects(FindObjectsOfType<MonsterHealth>());
             ClearObjects(FindObjectsOfType<CoinPickUp>());
             ClearObjects(FindObjectsOfType<Bullet>());

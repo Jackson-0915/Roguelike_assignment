@@ -26,9 +26,19 @@ public class GameManager : MonoBehaviour
         if (newRecordText != null) newRecordText.SetActive(false);
     }
 
+    void OnApplicationFocus(bool focused)
+    {
+        if (!focused && !Application.isBatchMode) PauseGame();
+    }
+
     void Update()
     {
-        if (!Input.GetKeyDown(KeyCode.Escape)) return;
+        if (!Input.GetKeyDown(KeyCode.Escape))
+        {
+            if (Input.GetKeyDown(KeyCode.Tab) && upgradeManager != null)
+                ToggleUpgradeMenu();
+            return;
+        }
 
         switch (state)
         {

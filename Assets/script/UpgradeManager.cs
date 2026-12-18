@@ -54,11 +54,6 @@ public class UpgradeManager : MonoBehaviour
         UpdateAllUI();
     }
 
-    void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.Tab)) ToggleMenu();
-    }
-
     public void ToggleMenu()
     {
         if (gameManager != null) gameManager.ToggleUpgradeMenu();
@@ -150,8 +145,17 @@ public class UpgradeManager : MonoBehaviour
         }
         string next = weaponSystem.weaponLibrary[weaponLv + 1].weaponName;
         string requirement = attackLv < UNLOCK_REQ || fireRateLv < UNLOCK_REQ
-            ? "<color=red>Need Atk/Rate Lv.5</color>" : "<color=yellow>Ready</color>";
+            ? "<color=red>Need Atk/Rate Lv.5</color>"
+            : PurchaseStatus(CurrentWeapon.evolutionCost, "Ready");
         weaponTxt.text = $"{next}  ${CurrentWeapon.evolutionCost}\n{requirement}";
+    }
+
+    static string PurchaseStatus(int cost, string available)
+    {
+        int balance = UICoinsAmount.Instance != null ? UICoinsAmount.Instance.GetCurrentCoins() : 0;
+        return balance < cost
+            ? $"<color=#FF9977>Need ${cost - balance} more</color>"
+            : $"<color=yellow>{available}</color>";
     }
 
     void SetText(TextMeshProUGUI txt, string label, int lv, int max, int currentCost)
@@ -160,7 +164,8 @@ public class UpgradeManager : MonoBehaviour
         if (lv >= max) txt.text = $"{label}\n<color=red>MAX</color>";
         else
         {
-            txt.text = $"{label} Lv.{lv + 1}\n<color=yellow>${currentCost}</color>";
+            string price = PurchaseStatus(currentCost, $"${currentCost}");
+            txt.text = $"{label} Lv.{lv + 1}\n{price}";
         }
     }
 
