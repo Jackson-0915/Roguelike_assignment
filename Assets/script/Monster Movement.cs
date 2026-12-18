@@ -44,6 +44,50 @@ public class MonsterMovement : MonoBehaviour
     }
     private float turnSmoothVelocity;
     private float nextPathUpdate;
+    SkinnedMeshRenderer body;
+    Material full, simple;
+    MeshRenderer weaponRenderer;
+    Material weaponFull, weaponSimple;
+    bool simplified;
+    MonsterSpawner spawner;
+    float nextDetailUpdate;
+
+    public void SetupRendering(MonsterSpawner source)
+    {
+        spawner = source;
+        body = GetComponentInChildren<SkinnedMeshRenderer>();
+        if (body == null) return;
+        full = body.sharedMaterial;
+        simple = source.CrowdMaterial(full);
+        if (enemyType == EnemyType.Ranged && gunTip != null)
+        {
+            weaponRenderer = gunTip.GetComponentInParent<MeshRenderer>();
+            if (weaponRenderer != null)
+            {
+                weaponFull = weaponRenderer.sharedMaterial;
+                weaponSimple = source.CrowdMaterial(weaponFull);
+            }
+        }
+    }
+
+    void SetDetail(float distance)
+    {
+        if (body == null || full == simple || Time.time < nextDetailUpdate) return;
+        nextDetailUpdate = Time.time + .25f;
+        int count = spawner.CrowdSize();
+        bool useSimple = count >= 40 || count >= 24 && distance > (simplified ? 4f : 5f);
+        if (useSimple == simplified) return;
+        simplified = useSimple;
+        body.sharedMaterial = simplified ? simple : full;
+        body.quality = simplified ? SkinQuality.Bone2 : SkinQuality.Auto;
+        body.shadowCastingMode = simplified ? UnityEngine.Rendering.ShadowCastingMode.Off :
+            UnityEngine.Rendering.ShadowCastingMode.On;
+        if (weaponRenderer != null)
+        {
+            weaponRenderer.sharedMaterial = simplified ? weaponSimple : weaponFull;
+            weaponRenderer.shadowCastingMode = body.shadowCastingMode;
+        }
+    }
     private Vector3 lastDestination;
     private Vector3 previousPosition;
     private float lastStepTime;
@@ -119,6 +163,7 @@ public class MonsterMovement : MonoBehaviour
         SetRunning(moving, speed);
 
         float distance = Vector3.Distance(transform.position, player.position);
+        SetDetail(distance);
 
 
         if (distance <= attackRange && CanAttack())

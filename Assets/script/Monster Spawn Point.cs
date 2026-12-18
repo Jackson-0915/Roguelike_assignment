@@ -19,6 +19,36 @@ public class MonsterSpawner : MonoBehaviour
     [Min(1)] public int maxActiveEnemies = 64;
     private readonly List<MonsterHealth> spawned = new List<MonsterHealth>();
     public IReadOnlyList<MonsterHealth> Enemies => spawned;
+    public int ActiveCount { get; private set; }
+    float countedAt = -1;
+
+    public int CrowdSize()
+    {
+        if (Time.time < countedAt + .25f) return ActiveCount;
+        countedAt = Time.time;
+        ActiveCount = 0;
+        foreach (var enemy in spawned)
+            if (enemy != null && enemy.isActiveAndEnabled && !enemy.IsDead) ActiveCount++;
+        return ActiveCount;
+    }
+    readonly Dictionary<Material, Material> crowdMaterials = new Dictionary<Material, Material>();
+    Shader crowdShader;
+
+    void OnDestroy()
+    {
+        foreach (var material in crowdMaterials.Values) Destroy(material);
+    }
+
+    internal Material CrowdMaterial(Material source)
+    {
+        if (source == null || crowdShader == null || !crowdShader.isSupported) return source;
+        if (!crowdMaterials.TryGetValue(source, out var material))
+        {
+            material = new Material(crowdShader) { mainTexture = source.mainTexture, color = source.color };
+            crowdMaterials.Add(source, material);
+        }
+        return material;
+    }
     private float nextSpawnTime;
     private float gameTimer;
 
@@ -26,6 +56,7 @@ public class MonsterSpawner : MonoBehaviour
 
     void Awake()
     {
+        crowdShader = Resources.Load<Shader>("Crowd");
         nextSpawnTime = 5f;
     }
 
@@ -40,6 +71,7 @@ public class MonsterSpawner : MonoBehaviour
         GameObject monster = Instantiate(prefab, position, rotation);
         monster.GetComponent<MonsterMovement>().player = player;
         var health = monster.GetComponent<MonsterHealth>();
+        monster.GetComponent<MonsterMovement>().SetupRendering(this);
         spawned.Add(health);
         return health;
     }

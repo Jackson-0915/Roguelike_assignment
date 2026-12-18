@@ -12,7 +12,10 @@ public sealed class TreeCollision : MonoBehaviour
 
     void Awake()
     {
-        TerrainData data = GetComponent<Terrain>().terrainData;
+        var terrain = GetComponent<Terrain>();
+        // Grass beyond the top-down camera's farthest visible ground adds no detail.
+        terrain.detailObjectDistance = Mathf.Min(terrain.detailObjectDistance, 48f);
+        TerrainData data = terrain.terrainData;
         TreePrototype[] prototypes = data.treePrototypes;
         var trunks = new CapsuleCollider[prototypes.Length];
         var isTree = new bool[prototypes.Length];
