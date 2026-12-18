@@ -44,8 +44,8 @@ public class SaveManager : MonoBehaviour
     void Update()
     {
         if (GameManager.IsGameplayBlocked) return;
-        if (Input.GetKeyDown(KeyCode.F5)) SaveGame();
         if (Input.GetKeyDown(KeyCode.F9)) LoadGame();
+        else if (Input.GetKeyDown(KeyCode.F5)) SaveGame();
     }
 
     bool HasSceneReferences()
@@ -72,14 +72,21 @@ public class SaveManager : MonoBehaviour
             version = SaveVersion,
             playerHealth = player.currentHealth,
             playerMaxHealth = player.maxHealth,
+            remainingProtection = player.RemainingProtection,
+            remainingFireDelay = upgrades.weaponSystem.RemainingFireDelay,
             playerPosition = player.transform.position,
             playerYaw = player.transform.eulerAngles.y,
             survivalTime = survivalTimer.currentSurvivalTime,
             nextWaveDelay = spawner.SecondsUntilNextWave,
             coins = UICoinsAmount.Instance.GetCurrentCoins(),
+            kills = GameManager.Kills,
+            earned = GameManager.Earned,
+            weatherSeed = WorldCycle.Current != null ? WorldCycle.Current.Seed : 0,
+            lampMode = WorldCycle.Current != null ? WorldCycle.Current.LampMode : 0,
             upgradeLevels = upgrades.GetUpgradeLevels()
         };
 
+        if (Construction.Current != null) Construction.Current.Save(data);
         foreach (MonsterHealth monster in FindObjectsOfType<MonsterHealth>())
         {
             if (monster.IsDead) continue;
@@ -158,6 +165,7 @@ public class SaveManager : MonoBehaviour
             return;
         }
 
+        if (data.version == SaveVersion && Construction.Current != null) Construction.Current.Restore(data);
         var forest = FindObjectOfType<TreeCollision>();
         if (forest != null)
             data.playerPosition = forest.ClearSavedPosition(data.playerPosition, 0f, 0.5f);
@@ -165,14 +173,17 @@ public class SaveManager : MonoBehaviour
         if (data.version == SaveVersion)
         {
             survivalTimer.RestoreTime(data.survivalTime);
+            GameManager.RestoreStats(data.kills, data.earned);
+            if (WorldCycle.Current != null)
+                WorldCycle.Current.Restore(data.weatherSeed, data.lampMode);
             spawner.RestoreWave(data.survivalTime, data.nextWaveDelay);
-            upgrades.RestoreUpgradeLevels(data.upgradeLevels);
             UICoinsAmount.Instance.SetCoins(data.coins);
+            upgrades.RestoreUpgradeLevels(data.upgradeLevels);
             ClearObjects(FindObjectsOfType<MonsterHealth>());
             ClearObjects(FindObjectsOfType<CoinPickUp>());
-            ClearObjects(FindObjectsOfType<Bullet>());
-            ClearObjects(FindObjectsOfType<MonsterBullet>());
-            upgrades.weaponSystem.ResetCooldown();
+            foreach (var bullet in FindObjectsOfType<Bullet>()) ProjectilePool.Release(bullet.gameObject);
+            foreach (var bullet in FindObjectsOfType<MonsterBullet>()) ProjectilePool.Release(bullet.gameObject);
+            upgrades.weaponSystem.RestoreCooldown(data.remainingFireDelay);
 
             foreach (MonsterData monster in data.monsters)
             {
@@ -194,7 +205,9 @@ public class SaveManager : MonoBehaviour
 
         float yaw = data.version == 0 ? upgrades.playerMovement.transform.eulerAngles.y : data.playerYaw;
         upgrades.playerMovement.RestorePosition(data.playerPosition, yaw);
-        upgrades.playerHealth.RestoreHealth(data.playerMaxHealth, data.playerHealth);
+        upgrades.playerHealth.RestoreHealth(data.playerMaxHealth, data.playerHealth,
+            data.version == 0 ? 0f : data.remainingProtection);
+        CombatFeedback.Current?.ClearFeedback();
         Notify("Game loaded.");
         Debug.Log("Game loaded.", this);
     }
@@ -210,6 +223,9 @@ public class SaveManager : MonoBehaviour
         if (data.version == 0) return true;
 
         if (data.version != SaveVersion || data.coins < 0 ||
+            (Construction.Current != null && !Construction.Current.IsValid(data)) ||
+            data.kills < 0 || data.earned < 0 || data.lampMode < 0 || data.lampMode > 2 ||
+            !IsNonNegative(data.remainingProtection) || !IsNonNegative(data.remainingFireDelay) ||
             !IsFinite(data.playerYaw) || !IsNonNegative(data.survivalTime) || !IsNonNegative(data.nextWaveDelay) ||
             data.upgradeLevels == null || data.upgradeLevels.Length != 5 ||
             data.monsters == null || data.droppedCoins == null)

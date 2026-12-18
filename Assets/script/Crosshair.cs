@@ -33,6 +33,7 @@ public class UICrosshair : MonoBehaviour
         dot = (RectTransform)transform;
         canvasRect = (RectTransform)dot.parent;
         canvas = GetComponentInParent<Canvas>();
+        if (canvas != null) CombatFeedback.Create(canvas, dot);
 
         Image image = GetComponent<Image>();
         image.raycastTarget = false;

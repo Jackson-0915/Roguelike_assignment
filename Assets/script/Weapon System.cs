@@ -45,7 +45,7 @@ public class WeaponSystem : MonoBehaviour
 
     void LateUpdate()
     {
-        if (GameManager.IsGameplayBlocked) return;
+        if (GameManager.IsGameplayBlocked || (Construction.Current != null && Construction.Current.Busy)) return;
         if ((Input.GetMouseButtonDown(0) || Input.GetMouseButton(0)) && Time.time >= nextFireTime && fireRate > 0)
         {
             Shoot();
@@ -81,9 +81,15 @@ public class WeaponSystem : MonoBehaviour
             Debug.LogWarning($"Missing FirePoint for {weapon.weaponName}.", this);
     }
 
-    public void ResetCooldown()
+    public float RemainingFireDelay => Mathf.Max(0f, nextFireTime - Time.time);
+
+    public void RestoreCooldown(float delay)
     {
-        nextFireTime = Time.time;
+        // An upgrade can shorten the interval while the previous shot is cooling down.
+        float longestInterval = fireRate;
+        foreach (var weapon in weaponLibrary)
+            longestInterval = Mathf.Max(longestInterval, weapon.baseFireRate);
+        nextFireTime = Time.time + Mathf.Clamp(delay, 0f, longestInterval);
     }
 
     void Shoot()
@@ -94,6 +100,7 @@ public class WeaponSystem : MonoBehaviour
         Vector3 muzzlePosition = firePoint.position;
         // The animated muzzle can extend through cover at point-blank range.
         if (CombatPath.Blocked(transform.position, muzzlePosition)) return;
+        CombatFeedback.Current?.Shot();
         Quaternion aimRotation = firePoint.rotation;
         if (player != null && PlayerMovement.TryGetAimPoint(muzzlePosition.y, out Vector3 target))
         {
@@ -109,7 +116,7 @@ public class WeaponSystem : MonoBehaviour
             float randomOffset = Random.Range(-currentSpreadAngle / 2f, currentSpreadAngle / 2f);
             Quaternion bulletRotation = aimRotation * Quaternion.Euler(0, randomOffset, 0);
 
-            GameObject bulletObj = Instantiate(bulletPrefab, muzzlePosition, bulletRotation);
+            GameObject bulletObj = ProjectilePool.Spawn(bulletPrefab, muzzlePosition, bulletRotation);
 
             Bullet bulletScript = bulletObj.GetComponent<Bullet>();
             if (bulletScript != null)

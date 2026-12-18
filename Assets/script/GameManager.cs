@@ -19,16 +19,61 @@ public class GameManager : MonoBehaviour
     public static bool isPaused => state == GameState.Paused;
     public static bool isGameOver => state == GameState.GameOver;
     public static bool IsGameplayBlocked => state != GameState.Playing;
+    public static int Kills { get; private set; }
+    public static int Earned { get; private set; }
+    public static void RecordKill() => Kills++;
+    public static void RecordPickup(int value) => Earned += value;
+    public static void RestoreStats(int kills, int earned)
+    {
+        Kills = kills;
+        Earned = earned;
+    }
+
+    public static TextMeshProUGUI Panel(Transform parent, string title, Vector2 anchor,
+        Vector2 position, Vector2 size, int fontSize)
+    {
+        var background = new GameObject(title, typeof(RectTransform)).AddComponent<UnityEngine.UI.Image>();
+        background.transform.SetParent(parent, false);
+        background.raycastTarget = false;
+        background.color = new Color(.035f, .065f, .105f, .86f);
+        var rect = background.rectTransform;
+        rect.anchorMin = rect.anchorMax = anchor;
+        rect.sizeDelta = size;
+        rect.anchoredPosition = position;
+        var label = new GameObject("Details", typeof(RectTransform)).AddComponent<TextMeshProUGUI>();
+        label.transform.SetParent(rect, false);
+        label.rectTransform.sizeDelta = size - new Vector2(16, 6);
+        label.alignment = TextAlignmentOptions.Center;
+        label.raycastTarget = false;
+        label.fontSize = fontSize;
+        return label;
+    }
 
     void Awake()
     {
+        RestoreStats(0, 0);
         SetState(GameState.Playing);
+        if (timerScript != null && upgradeManager != null)
+        {
+            gameObject.AddComponent<WorldCycle>().Setup(this);
+            gameObject.AddComponent<Construction>().Setup(upgradeManager);
+        }
         if (newRecordText != null) newRecordText.SetActive(false);
+    }
+
+    void OnApplicationFocus(bool focused)
+    {
+        if (!focused && !Application.isBatchMode) PauseGame();
     }
 
     void Update()
     {
-        if (!Input.GetKeyDown(KeyCode.Escape)) return;
+        if (!Input.GetKeyDown(KeyCode.Escape))
+        {
+            if (Input.GetKeyDown(KeyCode.Tab) && upgradeManager != null)
+                ToggleUpgradeMenu();
+            return;
+        }
 
         switch (state)
         {
@@ -42,6 +87,7 @@ public class GameManager : MonoBehaviour
     {
         state = next;
         bool playing = next == GameState.Playing;
+        if (!playing && Construction.Current != null) Construction.Current.Cancel();
         Time.timeScale = playing ? 1f : 0f;
         Cursor.lockState = playing ? CursorLockMode.Confined : CursorLockMode.None;
         Cursor.visible = !playing;
@@ -68,7 +114,13 @@ public class GameManager : MonoBehaviour
         if (timeText != null) timeText.text = "Survived : " + FormatTime(finalTime);
         if (bestTimeText != null) bestTimeText.text = "Best : " + FormatTime(bestTime);
         if (newRecordText != null) newRecordText.SetActive(newRecord);
+        if (gameOverUI != null && upgradeManager != null)
+            Panel(gameOverUI.transform, "Run totals", Vector2.one * .5f,
+                new Vector2(0, -68), new Vector2(820, 54), 27).text = Summary();
     }
+
+    public string Summary() =>
+        $"Kills  {Kills}     |     Coins earned  {Earned}     |     Weapon  {upgradeManager.WeaponName}";
 
     static string FormatTime(float seconds) =>
         $"{Mathf.FloorToInt(seconds / 60):00}:{Mathf.FloorToInt(seconds % 60):00}";
