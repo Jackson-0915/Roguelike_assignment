@@ -186,3 +186,15 @@ python -B ci/run_unity.py (git rev-parse HEAD) --report
 ```
 
 腳本會匯出該提交的 Unity 專案，在獨立資料夾編譯並執行 `RunChecks.Launch`，接著建置及檢查 Windows 64 位元版本。記錄與遊戲保存在 `Builds/CI/` 下，失敗時保留工作副本供除錯。移除 `--report` 可只在本機測試。新增提交後必須重新驗證。這個狀態由有權限的維護者回報，GitHub 不會獨立驗證本機記錄。
+
+## 效能回歸與版本發布
+
+使用 Python 3.9 以上。每次 Windows 驗證會另外建立 ZIP 並檢查 CRC，產生 SHA-256 校驗檔，排除偵錯資料及 Unity 的 DoNotShip 目錄。
+
+```powershell
+python -B ci/run_unity.py (git rev-parse HEAD) --report --stress
+```
+
+`--stress` 會在 Unity 2022.3.53f1 與 RTX 3060 Laptop GPU 上執行四屋 1080p 壓測。請接上電源並關閉其他高負載程式。以 87.8 FPS 為基準，平均低於 74.63 FPS 或 p95 幀時間高於 16.67 ms 會失敗。比較的是編輯器離屏渲染表現。結果保存在該次執行的 `HousingStress1080.txt`。更換硬體時請重建基準。一般 PR 可省略壓測。
+
+**公開發布** 僅在確定要發布新版本時，於最新 `main` 執行 `python -B ci/run_unity.py (git rev-parse HEAD) --publish v1.0.0`，版本號請替換為未使用的值。這會強制重跑壓測、遊戲檢查、建置與打包，核對遠端主線和 `integrity`，再自動建立公開 GitHub Release，附上 ZIP、校驗檔及版本說明。一般推送、合併或 `--report` 不會發布。
