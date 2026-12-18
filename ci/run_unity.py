@@ -7,6 +7,7 @@ import subprocess
 import tempfile
 
 from verify_unity import verify_gameplay, verify_player
+from performance import measure
 
 
 def output(*args):
@@ -31,7 +32,7 @@ def run_editor(editor, project, log, *args):
                    creationflags=subprocess.CREATE_NO_WINDOW)
 
 
-def validate(sha, editor):
+def validate(sha, editor, stress):
     folder = Path("Builds/CI").resolve()
     folder.mkdir(parents=True, exist_ok=True)
     run = Path(tempfile.mkdtemp(prefix=sha[:8] + "-", dir=folder))
@@ -44,9 +45,15 @@ def validate(sha, editor):
     subprocess.run(["tar", "-xf", archive, "-C", project], check=True)
     archive.unlink()
     tests = run / "Checks.log"
-    run_editor(editor, project, tests, "-executeMethod", "RunChecks.Launch")
+    flags = ["-stressConstruction", "-renderStress", "-stressHouses"] if stress else []
+    run_editor(editor, project, tests, "-executeMethod", "RunChecks.Launch", *flags)
     count = verify_gameplay(tests)
     print(f"{count} gameplay checks passed", flush=True)
+    fps = None
+    if stress:
+        report_file = run / "HousingStress1080.txt"
+        shutil.copyfile(project / "Library" / report_file.name, report_file)
+        fps = measure(report_file)
     player = run / "Player"
     player.mkdir()
     build = run / "Build.log"
@@ -54,7 +61,7 @@ def validate(sha, editor):
     verify_player(build, player)
     print(f"Verified Win64 player: {player}")
     clean_project(project)
-    return count
+    return count, fps, player
 
 
 def report(sha, state, description):
@@ -70,6 +77,7 @@ if __name__ == "__main__":
         "UNITY_EDITOR", "C:/Program Files/Unity 2022.3.53f1/Editor/Unity.exe"))
     parser.add_argument("sha", help="Full reviewed commit SHA at HEAD")
     parser.add_argument("--report", action="store_true", help="Publish the result to GitHub")
+    parser.add_argument("--stress", action="store_true", help="Require reference GPU performance")
     args = parser.parse_args()
     if args.sha != output("git", "rev-parse", "HEAD"):
         parser.error("Review and check out the exact commit first")
@@ -78,10 +86,11 @@ if __name__ == "__main__":
     if args.report:
         report(args.sha, "pending", "Running Unity gameplay checks and Windows build")
     try:
-        passed = validate(args.sha, args.editor)
+        passed, fps, player = validate(args.sha, args.editor, args.stress)
     except (Exception, KeyboardInterrupt):
         if args.report:
             report(args.sha, "failure", "Unity validation failed or was interrupted")
         raise
     if args.report:
-        report(args.sha, "success", f"{passed} gameplay checks passed, Win64 player verified")
+        extra = f", {fps} FPS" if fps else ""
+        report(args.sha, "success", f"{passed} gameplay checks passed, Win64 player verified{extra}")
