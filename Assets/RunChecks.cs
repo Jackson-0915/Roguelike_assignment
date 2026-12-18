@@ -210,10 +210,14 @@ public class RunChecks : MonoBehaviour
             upgrades.RestoreUpgradeLevels(upgrades.GetUpgradeLevels());
             Check(gun.damage == damage && Mathf.Approximately(gun.fireRate, interval) &&
                 Mathf.Approximately(interval, current.baseFireRate * 0.8f), "restored stats " + tier);
+            Check(upgrades.weaponTxt.text.Contains("Need $1 more"), "evolution shortfall " + tier);
             upgrades.UpgradeWeapon();
             Check(upgrades.GetUpgradeLevels()[4] == tier &&
                 wallet.GetCurrentCoins() == current.evolutionCost - 1, "short by one " + tier);
             wallet.AddCoin(1);
+            upgrades.SetMenuVisible(true, false);
+            Check(upgrades.weaponTxt.text.Contains("Ready"), "affordable evolution " + tier);
+            upgrades.SetMenuVisible(false, true);
             upgrades.UpgradeWeapon();
             Check(upgrades.GetUpgradeLevels().SequenceEqual(new[] {0, 0, 0, 0, tier + 1}) &&
                 wallet.GetCurrentCoins() == 0 && gun.weaponLibrary[tier + 1].model.activeSelf,
@@ -242,6 +246,36 @@ public class RunChecks : MonoBehaviour
         var divider = GameObject.CreatePrimitive(PrimitiveType.Cube);
         divider.transform.position = at + Vector3.forward * 0.5f;
         divider.transform.localScale = new Vector3(4, 4, 0.05f);
+        var feedback = CombatFeedback.Current;
+        Check(feedback != null && !feedback.raycastTarget, "feedback overlay available");
+        movement.enabled = false;
+        movement.RestorePosition(at, 0);
+        var hidden = Instantiate(save.droppedCoinPrefab, at + Vector3.forward, Quaternion.identity);
+        var nearby = Instantiate(save.droppedCoinPrefab, at + Vector3.right * 3, Quaternion.identity);
+        Physics.SyncTransforms();
+        yield return new WaitForFixedUpdate();
+        Check(nearby != null && nearby.transform.position.x < 3, "coin moves toward player");
+        for (int i = 0; i < 14; i++) yield return new WaitForFixedUpdate();
+        Check(hidden != null && hidden.transform.position == at + Vector3.forward &&
+            UICoinsAmount.Instance.GetCurrentCoins() == balance + 5 && feedback.PickupTotal == 5,
+            "magnet collects once and wall blocks pickup");
+        var receipt = feedback.GetComponentInChildren<TMPro.TextMeshProUGUI>(true);
+        yield return null;
+        Check(receipt.enabled && receipt.text.Contains("+5 Coins") && !receipt.text.Contains("HP"),
+            "full health does not show false healing");
+        save.upgrades.gameManager.PauseGame();
+        yield return null;
+        Check(!receipt.enabled, "pause hides pickup feedback");
+        save.upgrades.gameManager.ResumeGame();
+        movement.enabled = false;
+        yield return new WaitForSeconds(.9f);
+        yield return null;
+        Check(!receipt.enabled, "pickup feedback expires");
+        hidden.SetActive(false);
+        Destroy(hidden);
+        movement.RestorePosition(original, 0);
+        movement.enabled = true;
+        UICoinsAmount.Instance.SetCoins(balance);
         Physics.SyncTransforms();
         for (int i = 0; i < 100; i++)
             CoinPickUp.Drop(save.droppedCoinPrefab, at + Vector3.right * (i % 4 * 0.1f));
@@ -251,6 +285,7 @@ public class RunChecks : MonoBehaviour
         save.SaveGame();
         save.LoadGame();
         piles = FindObjectsOfType<CoinPickUp>();
+        Check(feedback.PickupTotal == 0, "load clears feedback");
         Check(piles.Length == 2 && piles.Sum(x => x.Value) == 505, "pile values after reload");
         string oldJson = JsonUtility.ToJson(new LegacyDropFixture
         {
@@ -278,6 +313,8 @@ public class RunChecks : MonoBehaviour
         yield return new WaitForFixedUpdate();
         movement.RestorePosition(original, 0);
         Check(UICoinsAmount.Instance.GetCurrentCoins() == balance + 10, "legacy coin pickup");
+        Check(feedback.PickupTotal == 10, "merged receipt");
+        Check(receipt.text.Contains("+8 HP"), "receipt shows actual recovery");
         Check(hp.currentHealth == hp.maxHealth - 2, "merged coin healing");
         hp.Heal(10);
         Check(hp.currentHealth == hp.maxHealth, "healing cap");
@@ -419,6 +456,465 @@ public class RunChecks : MonoBehaviour
         Time.captureFramerate = previousRate;
     }
 
+    static void CaptureWorld(string name)
+    {
+        if (!System.Environment.GetCommandLineArgs().Contains("-captureWorld")) return;
+        var camera = Camera.main;
+        var previous = RenderTexture.active;
+        var original = camera.targetTexture;
+        var target = RenderTexture.GetTemporary(960, 540, 24);
+        var texture = new Texture2D(960, 540, TextureFormat.RGB24, false);
+        try
+        {
+            camera.targetTexture = target;
+            camera.Render();
+            RenderTexture.active = target;
+            texture.ReadPixels(new Rect(0, 0, 960, 540), 0, 0);
+            File.WriteAllBytes($"Library/World-{name}.png", texture.EncodeToPNG());
+        }
+        finally
+        {
+            RenderTexture.active = previous;
+            camera.targetTexture = original;
+            RenderTexture.ReleaseTemporary(target);
+            Destroy(texture);
+        }
+    }
+
+    IEnumerator CheckWorld(SaveManager save)
+    {
+        var cycle = WorldCycle.Current;
+        var game = save.upgrades.gameManager;
+        var clock = save.survivalTimer;
+        int seed = cycle.Seed;
+        float start = clock.currentSurvivalTime;
+        void At(float seconds)
+        {
+            clock.RestoreTime(seconds);
+            cycle.Refresh();
+        }
+        cycle.Restore(0, 0);
+        At(0);
+        float noon = RenderSettings.sun.intensity;
+        CaptureWorld("Day");
+        Check(!cycle.Lamp.enabled && cycle.Conditions == WorldCycle.Weather.Clear, "day starts clear");
+        At(90);
+        Check(cycle.Rain.isPlaying && cycle.Rain.emission.rateOverTime.constant > 0, "rain emission");
+        At(165);
+        CaptureWorld("Fog");
+        Check(cycle.Conditions == WorldCycle.Weather.Fog && cycle.SightRange < 7 &&
+            RenderSettings.fogEndDistance < 40 && cycle.Lamp.enabled, "fog visibility and automatic lamp");
+        At(220);
+        Check(RenderSettings.sun.intensity < noon * .5f && RenderSettings.sun.intensity > noon * .33f &&
+            cycle.Lamp.enabled, "night lighting preserves visibility");
+        cycle.SetLamp(2);
+        CaptureWorld("Night");
+        cycle.SetLamp(1);
+        CaptureWorld("Light");
+        cycle.SetLamp(2);
+        Check(!cycle.Lamp.enabled, "manual light off");
+        At(250);
+        if (System.Environment.GetCommandLineArgs().Contains("-captureWorld"))
+        {
+            cycle.Rain.Simulate(.65f);
+            cycle.Rain.Play();
+            CaptureWorld("Storm");
+        }
+        Check(cycle.Conditions == WorldCycle.Weather.Storm && cycle.Rain.isPlaying, "storm");
+        game.PauseGame();
+        cycle.SetLamp(1);
+        yield return null;
+        Check(clock.currentSurvivalTime == 250 && !cycle.Lamp.enabled, "pause freezes clock and light controls");
+        game.ResumeGame();
+        cycle.SetLamp(0);
+        At(310);
+        Check(!cycle.Lamp.enabled && Mathf.Approximately(RenderSettings.sun.intensity, noon), "next sunrise");
+        At(start);
+        cycle.Restore(seed, 0);
+        var shot = save.upgrades.weaponSystem.bulletPrefab;
+        var enemyShot = save.spawner.monsterPrefabs.Select(p => p.GetComponent<MonsterMovement>())
+            .First(a => a.enemyType == EnemyType.Ranged).bulletPrefab;
+        Vector3 origin = Vector3.up * 450;
+        var wall = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        wall.transform.position = origin + Vector3.forward * 5;
+        foreach (var prefab in new[] { shot, enemyShot })
+        {
+            var first = ProjectilePool.Spawn(prefab, origin, Quaternion.identity);
+            first.SendMessage("OnTriggerEnter", wall.GetComponent<Collider>());
+            Check(!first.activeSelf, "round returned on impact " + prefab.name);
+            var reuse = ProjectilePool.Spawn(prefab, origin + Vector3.right, Quaternion.identity);
+            Check(first == reuse && reuse.activeSelf && reuse.transform.position == origin + Vector3.right,
+                "pool reuses round " + prefab.name);
+            reuse.SendMessage("OnTriggerEnter", wall.GetComponent<Collider>());
+            Check(!reuse.activeSelf, "reused projectile can hit again " + prefab.name);
+        }
+        Destroy(wall);
+        Check(save.upgrades.Preview().Contains("MK22") && save.upgrades.Preview().Contains("85 DMG"),
+            "next weapon shows base stats");
+        var expired = ProjectilePool.Spawn(shot, origin, Quaternion.identity);
+        var projectile = expired.GetComponent<Bullet>();
+        float lifetime = projectile.lifeTime;
+        projectile.lifeTime = .001f;
+        ProjectilePool.Release(expired);
+        expired = ProjectilePool.Spawn(shot, origin, Quaternion.identity);
+        projectile.lifeTime = lifetime;
+        yield return null;
+        yield return null;
+        Check(!expired.activeSelf, "missed projectile returns after timeout");
+        var volley = new GameObject[64];
+        for (int i = 0; i < volley.Length; i++)
+            volley[i] = ProjectilePool.Spawn(shot, origin, Quaternion.identity);
+        var available = volley.ToHashSet();
+        foreach (var item in volley) ProjectilePool.Release(item);
+        for (int i = 0; i < volley.Length; i++)
+        {
+            volley[i] = ProjectilePool.Spawn(shot, origin, Quaternion.identity);
+            available.Remove(volley[i]);
+        }
+        Check(available.Count == 0 && volley.Distinct().Count() == 64, "64 simultaneous rounds reused without duplicates");
+        foreach (var item in volley) ProjectilePool.Release(item);
+    }
+
+    IEnumerator CheckConstruction(SaveManager save)
+    {
+        var build = Construction.Current;
+        var forest = FindObjectOfType<TreeCollision>();
+        var movement = save.upgrades.playerMovement;
+        var origin = movement.transform.position;
+        var source = forest.GetComponent<Terrain>().terrainData;
+        int count = source.treeInstanceCount;
+        save.spawner.enabled = false;
+        save.SaveGame();
+        string initial = File.ReadAllText(SaveManager.TestPath);
+        bool Approach(bool placed, out int id)
+        {
+            id = 0;
+            var trunks = placed ? forest.placedTrees.GetComponentsInChildren<CapsuleCollider>() :
+                forest.GetComponentsInChildren<CapsuleCollider>();
+            foreach (var trunk in trunks)
+            {
+                var from = trunk.bounds.center - Vector3.forward * 2;
+                from.y = origin.y;
+                if (!NavMesh.SamplePosition(from, out var hit, 2, NavMesh.AllAreas)) continue;
+                movement.RestorePosition(hit.position + Vector3.up, 0);
+                Physics.SyncTransforms();
+                if (forest.FindTree(movement.transform.position, out id) && (id < 0) == placed) return true;
+            }
+            return false;
+        }
+        Check(Approach(false, out int tree), "reachable terrain tree");
+        build.Chop(tree, .6f);
+        Check(build.Wood == 0 && build.Busy, "chop requires sustained hold");
+        build.Chop(tree, .65f);
+        build.Chop(tree, 2);
+        Check(build.Wood == 6 && source.treeInstanceCount == count &&
+            forest.GetComponent<Terrain>().terrainData.treeInstanceCount == count - 1,
+            "chop awards once and preserves terrain asset");
+        Check(Approach(true, out int placed), "reachable scene tree");
+        build.Chop(placed, 1.3f);
+        Check(build.Wood == 12 && forest.Harvested.Count() == 2, "scene tree yields wood");
+        movement.RestorePosition(origin, 0);
+        Physics.SyncTransforms();
+        build.Begin(false);
+        Check(!build.TryPlace(origin, false, 0) && !build.TryPlace(origin + Vector3.forward * 14, true, 0)
+            && build.Wood == 12, "reject occupied and distant builds without charge");
+        Vector3 forward = Vector3.forward;
+        int rotation = 0;
+        for (; rotation < 4; rotation++)
+        {
+            forward = Quaternion.Euler(0, rotation * 90, 0) * Vector3.forward;
+            if (build.TryPlace(origin + forward * 3, false, rotation)) break;
+        }
+        Check(rotation < 4 && build.Wood == 8, "build wood wall");
+        Physics.SyncTransforms();
+        Check(!build.TryPlace(origin + forward * 3, false, rotation) && build.Wood == 8,
+            "reject overlapping wall");
+        build.Begin(true);
+        Check(build.TryPlace(origin - forward * 3, true, 0) && build.Pieces[1].Glow.enabled &&
+            build.Wood == 6, "place lit campfire");
+        build.Cancel();
+        var wall = build.Pieces[0];
+        Check(CombatPath.Blocked(origin, origin + forward * 6), "wall blocks line of fire");
+        var enemyShot = new GameObject("Wall damage check").AddComponent<MonsterBullet>();
+        enemyShot.SendMessage("OnTriggerEnter", wall.GetComponent<BoxCollider>());
+        Check(wall.Data.health == 70, "enemy round damages wall");
+        save.SaveGame();
+        wall.Damage(999);
+        save.LoadGame();
+        save.LoadGame();
+        Check(build.Wood == 6 && build.Pieces.Count == 2 && build.Pieces[0].Data.health == 70 &&
+            forest.Harvested.Count() == 2, "construction reload keeps durability without duplication");
+        yield return null;
+        yield return null;
+        CaptureWorld("Camp");
+        float day = save.survivalTimer.currentSurvivalTime;
+        int originalSeed = WorldCycle.Current.Seed;
+        save.survivalTimer.RestoreTime(220);
+        WorldCycle.Current.Restore(2, 2);
+        yield return null;
+        CaptureWorld("CampNight");
+        save.survivalTimer.RestoreTime(day);
+        WorldCycle.Current.Restore(originalSeed, 0);
+        var floor = build.Pieces[0].transform.position;
+        Check(NavMesh.Raycast(floor - forward * 2, floor + forward * 2, out _, NavMesh.AllAreas),
+            "wall carves navigation");
+        var prefab = save.spawner.monsterPrefabs.First(p => p.GetComponent<MonsterMovement>().enemyType == EnemyType.Melee);
+        var monster = save.spawner.Spawn(prefab, floor + forward * 1.65f, Quaternion.LookRotation(-forward));
+        var ai = monster.GetComponent<MonsterMovement>();
+        ai.RemainingAttackDelay = 1;
+        yield return null;
+        ai.RemainingAttackDelay = 0;
+        ai.damage = 35;
+        Check(ai.TryBreach() && build.Pieces[0].Data.health == 35, "melee strikes obstructing wall");
+        ai.TryBreach();
+        Check(build.Pieces[0].Data.health == 35, "breach respects cooldown");
+        ai.RemainingAttackDelay = 0;
+        ai.TryBreach();
+        Check(build.Pieces.Count == 1 && !CombatPath.Blocked(origin, origin + forward * 6),
+            "destroyed wall stops blocking shots");
+        yield return null;
+        yield return null;
+        yield return null;
+        Check(!ai.GetComponent<NavMeshAgent>().isStopped && !NavMesh.Raycast(floor - forward * 2,
+            floor + forward * 2, out _, NavMesh.AllAreas), "enemies resume pursuit after breach");
+        File.WriteAllText(SaveManager.TestPath, initial);
+        save.LoadGame();
+        Check(build.Wood == 0 && build.Pieces.Count == 0 && !forest.Harvested.Any() &&
+            forest.GetComponent<Terrain>().terrainData.treeInstanceCount == count, "earlier save restores forest");
+        save.spawner.enabled = true;
+        yield return null;
+    }
+
+    IEnumerator CheckHouse(SaveManager save)
+    {
+        var build = Construction.Current;
+        var move = save.upgrades.playerMovement;
+        var start = move.transform.position;
+        var floor = start - Vector3.up;
+        save.spawner.enabled = false;
+        save.SaveGame();
+        string previous = File.ReadAllText(SaveManager.TestPath);
+        build.Restore(new GameSaveData { wood = 40 });
+        build.SelectTool(4);
+        Check(build.Validate(floor, PieceKind.Foundation, 0, out _) == null, "flat base at starting site");
+        // Choose a flat site with clearance on every edge and space in front of the door.
+        for (int i = 0; i < 49; i++)
+        {
+            var candidate = start + new Vector3(i % 7 - 3, 0, i / 7 - 3);
+            if (Physics.OverlapBox(candidate + Vector3.forward, new Vector3(2, .85f, 3), Quaternion.identity,
+                ~(1 << 3), QueryTriggerInteraction.Ignore).Any(c => c.GetComponentInParent<PlayerHealth>() == null))
+                continue;
+            if (!NavMesh.SamplePosition(candidate - Vector3.up, out var site, .35f, NavMesh.AllAreas)) continue;
+            floor = site.position;
+            start = floor + Vector3.up;
+            move.RestorePosition(start, 0);
+            Physics.SyncTransforms();
+            break;
+        }
+        Check(!build.TryPlace(floor, PieceKind.Roof, 0) && build.Wood == 40, "roof requires foundation");
+        Check(build.TryPlace(floor, PieceKind.Foundation, 0) && build.Wood == 37, "build walkable base");
+        floor = build.Pieces[0].Data.position;
+        Check(!build.TryPlace(floor, PieceKind.Foundation, 0), "no stacked foundations");
+        Check(build.TryPlace(floor + Vector3.forward * 1.5f, PieceKind.Door, 0), "install door");
+        Check(build.TryPlace(floor + Vector3.right * 1.5f, PieceKind.Window, 1), "install window at corner");
+        Check(build.TryPlace(floor - Vector3.right * 1.5f, PieceKind.Wall, 1) &&
+            build.TryPlace(floor - Vector3.forward * 1.5f, PieceKind.Wall, 0), "enclose room");
+        Check(build.TryPlace(floor, PieceKind.Roof, 1) && !build.TryPlace(floor, PieceKind.Roof, 1),
+            "one roof per foundation");
+        var door = build.Pieces[1];
+        var window = build.Pieces[2];
+        var roof = build.Pieces[5];
+        Physics.SyncTransforms();
+        Check(CombatPath.Blocked(start, start + Vector3.forward * 3), "closed door stops fire");
+        Check(!CombatPath.Blocked(start, start + Vector3.right * 3) &&
+            CombatPath.MeleeBlocked(start, start + Vector3.right * 3), "window allows shots but blocks melee");
+        var round = ProjectilePool.Spawn(save.upgrades.weaponSystem.bulletPrefab, start, Quaternion.LookRotation(Vector3.right));
+        var box = round.GetComponent<BoxCollider>();
+        Check(CombatPath.Sweep<MonsterHealth>(box, 3) == null, "bullet traverses window");
+        round.transform.position = start - Vector3.up * .55f;
+        Check(CombatPath.Sweep<MonsterHealth>(box, 3).gameObject == window.gameObject, "bullet hits sill");
+        ProjectilePool.Release(round);
+        Check(door.ToggleDoor() && !CombatPath.Blocked(start, start + Vector3.forward * 3), "open door passage");
+        move.RestorePosition(start + Vector3.forward * 1.5f, 0);
+        Physics.SyncTransforms();
+        Check(!door.ToggleDoor() && door.Data.open, "prevent closing door on player");
+        move.RestorePosition(start, 0);
+        Physics.SyncTransforms();
+        Check(door.ToggleDoor() && !door.Data.open && door.ToggleDoor(), "clear doorway closes and reopens");
+        window.Damage(52);
+        int wood = build.Wood;
+        build.SelectTool(6);
+        Check(build.Repair(window) && window.Data.health == 68 && build.Wood == wood - 1,
+            "repair spends one wood");
+        Check(build.Repair(window) && !build.Repair(window) && build.Wood == wood - 2,
+            "full repair does not waste wood");
+        build.SelectTool(7);
+        Check(!build.Dismantle(build.Pieces[0]), "roof prevents base removal");
+        window.Damage(11);
+        save.SaveGame();
+        save.LoadGame();
+        yield return null;
+        yield return null;
+        Check(build.Pieces.Count == 6 && build.Pieces[1].Data.open && build.Pieces[2].Data.health == 69 &&
+            !build.Pieces[5].Visible && build.Wood == wood - 2, "load open door, damaged window and roof cutaway");
+        CaptureWorld("Inside");
+        Check(!NavMesh.Raycast(floor, floor + Vector3.forward * 3, out _, NavMesh.AllAreas),
+            "doorway traversable on navigation mesh");
+        for (int i = 0; i < 12; i++) move.GetComponent<CharacterController>().Move(Vector3.forward * .31f);
+        Check(move.transform.position.z > start.z + 3, "player walks through open door");
+        yield return null;
+        yield return null;
+        Check(build.Pieces[5].Visible, "roof returns outside");
+        CaptureWorld("House");
+        build.SelectTool(7);
+        roof = build.Pieces[5];
+        wood = build.Wood;
+        Check(build.Dismantle(roof) && !build.Dismantle(roof) && build.Wood == wood + 1, "single salvage refund");
+        Check(build.Dismantle(build.Pieces[0]), "remove uncovered floor");
+        File.WriteAllText(SaveManager.TestPath, previous);
+        save.LoadGame();
+        save.spawner.enabled = true;
+        yield return null;
+        yield return null;
+    }
+
+    IEnumerator StressConstruction(SaveManager save)
+    {
+        // Measure actual batch-mode frame pacing, independently of the simulation clock.
+        save.SaveGame();
+        var spawner = save.spawner;
+        spawner.enabled = false;
+        int oldWave = spawner.amountPerWave;
+        var oldRandom = Random.state;
+        Random.InitState(8241);
+        var build = Construction.Current;
+        var origin = spawner.player.position;
+        var prefab = save.upgrades.weaponSystem.bulletPrefab;
+        var output = new System.Text.StringBuilder();
+        var camera = Camera.main;
+        var previousTarget = camera.targetTexture;
+        var render = System.Environment.GetCommandLineArgs().Contains("-renderStress");
+        var houses = System.Environment.GetCommandLineArgs().Contains("-stressHouses");
+        var target = render ? RenderTexture.GetTemporary(1920, 1080, 24) : null;
+        if (render) camera.targetTexture = target;
+        output.AppendLine($"Unity {Application.unityVersion} | {SystemInfo.graphicsDeviceName} | " +
+            $"camera {camera.pixelWidth}x{camera.pixelHeight} | batchmode={Application.isBatchMode} | offscreen={render}");
+        for (int stage = 0; stage < 2; stage++)
+        {
+            bool heavy = stage == 1;
+            if (heavy)
+            {
+                var layout = new GameSaveData { structures = new System.Collections.Generic.List<StructureData>() };
+                for (int i = 0; i < 24; i++)
+                {
+                    float angle = i * 15 * Mathf.Deg2Rad;
+                    Vector3 offset = new Vector3(Mathf.Sin(angle), 0, Mathf.Cos(angle));
+                    bool fire = i % 4 == 0;
+                    layout.structures.Add(new StructureData { campfire = fire, health = BuildPiece.MaxHealth,
+                        position = origin - Vector3.up + offset * (fire ? 5 : 13),
+                        turns = Mathf.Abs(offset.x) > .7f ? 1 : 0 });
+                }
+                if (houses)
+                {
+                    foreach (float x in new[] { -7f, 7f })
+                    foreach (float z in new[] { -5f, 5f })
+                    {
+                        Vector3 centre = origin - Vector3.up + new Vector3(x, 0, z);
+                        void Part(PieceKind kind, Vector3 offset, int turns = 0)
+                        {
+                            layout.structures.Add(new StructureData { position = centre + offset, kind = kind,
+                                health = BuildPiece.MaxHealth, turns = turns, open = kind == PieceKind.Door && x < 0 });
+                        }
+                        Part(PieceKind.Foundation, Vector3.zero);
+                        Part(PieceKind.Roof, Vector3.zero);
+                        Part(PieceKind.Door, Vector3.back * 1.5f);
+                        Part(PieceKind.Window, Vector3.forward * 1.5f);
+                        Part(PieceKind.Wall, Vector3.left * 1.5f, 1);
+                        Part(PieceKind.Wall, Vector3.right * 1.5f, 1);
+                    }
+                }
+                build.Restore(layout);
+                Check(build.Pieces.Count == (houses ? 48 : 24), "stress structures");
+                Check(build.Pieces.All(p => p.GetComponent<MeshFilter>().sharedMesh.subMeshCount == 1 &&
+                    p.GetComponent<MeshRenderer>().sharedMaterial == build.Pieces[0].GetComponent<MeshRenderer>().sharedMaterial),
+                    "all structures use one shared palette");
+                save.survivalTimer.RestoreTime(232);
+                WorldCycle.Current.Restore(0, 0);
+                spawner.amountPerWave = 6;
+                var wave = typeof(MonsterSpawner).GetMethod("SpawnWave",
+                    System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+                for (int i = 0; i < 22; i++) wave.Invoke(spawner, null);
+                var crowd = FindObjectsOfType<MonsterHealth>();
+                Check(crowd.Length == 64, "stress population");
+                foreach (var enemy in crowd)
+                {
+                    enemy.RestoreHealth(100000, 100000);
+                    enemy.GetComponent<MonsterMovement>().damage = 1;
+                }
+            }
+            for (int i = 0; i < 45; i++)
+            {
+                yield return null;
+            }
+            float duration = heavy ? 30 : 6;
+            var frames = new System.Collections.Generic.List<double>(32000);
+            int shots = 0, beforeGC = System.GC.CollectionCount(0);
+            int renders = 0;
+            void CountCamera(Camera c) { if (c == camera) renders++; }
+            Camera.onPreCull += CountCamera;
+            double previous = 0, next = 0;
+            var watch = System.Diagnostics.Stopwatch.StartNew();
+            while (previous < duration)
+            {
+                if (heavy && previous >= next)
+                {
+                    next = previous + .15;
+                    for (int i = 0; i < 11; i++)
+                    {
+                        var rotation = Quaternion.Euler(0, (float)(previous * 105) + i * 3, 0);
+                        var bullet = ProjectilePool.Spawn(prefab, origin + rotation * Vector3.forward, rotation);
+                        bullet.GetComponent<Bullet>().damage = 10;
+                        shots++;
+                    }
+                }
+                yield return null;
+                double now = watch.Elapsed.TotalSeconds;
+                frames.Add((now - previous) * 1000);
+                previous = now;
+            }
+            int collections = System.GC.CollectionCount(0) - beforeGC;
+            Camera.onPreCull -= CountCamera;
+            if (render) Check(renders == frames.Count, "single camera render per frame");
+            frames.Sort();
+            string line = $"STRESS heavy={heavy} seconds={previous:F2} frames={frames.Count} fps={frames.Count/previous:F1} " +
+                $"p50={frames[frames.Count/2]:F2}ms p95={frames[(int)(frames.Count*.95)]:F2}ms " +
+                $"p99={frames[(int)(frames.Count*.99)]:F2}ms max={frames.Last():F2}ms " +
+                $"over16ms={frames.Count(ms => ms > 1000d/60)} renders={renders} " +
+                $"over33ms={frames.Count(ms => ms > 33.33)} gc0={collections} shots={shots} " +
+                $"enemies={FindObjectsOfType<MonsterHealth>().Length} piecesRemaining={build.Pieces.Count}";
+            Debug.Log(line);
+            output.AppendLine(line);
+        }
+        if (render)
+        {
+            camera.targetTexture = previousTarget;
+            RenderTexture.ReleaseTemporary(target);
+            CaptureWorld(houses ? "Settlement" : "Stress");
+        }
+        string scenario = houses ? "HousingStress" : "ConstructionStress";
+        File.WriteAllText($"Library/{scenario}{(render ? "1080" : "")}.txt", output.ToString());
+        Check(WorldCycle.Current.Conditions == WorldCycle.Weather.Storm && !GameManager.isGameOver &&
+            FindObjectsOfType<MonsterHealth>().Length == 64, "sustained storm combat");
+        spawner.amountPerWave = oldWave;
+        save.LoadGame();
+        Random.state = oldRandom;
+        spawner.enabled = true;
+        yield return null;
+        yield return null;
+        Check(build.Pieces.Count == 0 && FindObjectsOfType<Bullet>().Length == 0 &&
+            FindObjectsOfType<MonsterHealth>().Length == 0, "stress cleanup");
+    }
+
     IEnumerator Run()
     {
         yield return null;
@@ -426,8 +922,35 @@ public class RunChecks : MonoBehaviour
         yield return null;
         yield return null;
         var save = FindObjectOfType<SaveManager>();
+        foreach (var obj in FindObjectsOfType<GameObject>(true))
+            if (GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(obj) > 0)
+                Debug.LogWarning("Missing scene component on " + AnimationUtility.CalculateTransformPath(obj.transform, null));
+        var manager = FindObjectOfType<GameManager>();
+        manager.ToggleUpgradeMenu();
+        manager.PauseGame();
+        Check(save.upgrades.upgradePanel.activeSelf && !GameManager.isPaused && Time.timeScale == 0,
+            "focus loss preserves upgrades");
+        manager.ToggleUpgradeMenu();
+        manager.PauseGame();
+        manager.ToggleUpgradeMenu();
+        Check(GameManager.isPaused && !save.upgrades.upgradePanel.activeSelf && Time.timeScale == 0,
+            "pause blocks upgrades");
+        manager.ResumeGame();
+        Check(!GameManager.IsGameplayBlocked && Time.timeScale == 1 && save.upgrades.crosshairUI.activeSelf,
+            "resume restores gameplay");
+        var world = CheckWorld(save);
+        while (world.MoveNext()) yield return world.Current;
         var trees = CheckTrees(save);
         while (trees.MoveNext()) yield return trees.Current;
+        var construction = CheckConstruction(save);
+        while (construction.MoveNext()) yield return construction.Current;
+        var house = CheckHouse(save);
+        while (house.MoveNext()) yield return house.Current;
+        if (System.Environment.GetCommandLineArgs().Contains("-stressConstruction"))
+        {
+            var stress = StressConstruction(save);
+            while (stress.MoveNext()) yield return stress.Current;
+        }
         var piles = CheckCoinPiles(save);
         while (piles.MoveNext()) yield return piles.Current;
         CheckEconomy(save.upgrades);
@@ -478,12 +1001,27 @@ public class RunChecks : MonoBehaviour
             System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
         cooldown.SetValue(enemy.GetComponent<MonsterMovement>(), Time.time + 1.1f);
         Instantiate(save.droppedCoinPrefab,pos+Vector3.right*4,Quaternion.identity);
+        w.RestoreCooldown(0.35f);
+        WorldCycle.Current.Restore(73, 1);
+        GameManager.RestoreStats(17, 245);
+        u.playerHealth.RestoreHealth(u.playerHealth.maxHealth, hp, 0.25f);
         save.SaveGame();
         save.SaveGame();
         Check(SaveManager.HasSave, "save");
         UICoinsAmount.Instance.SetCoins(2);
+        WorldCycle.Current.Restore(24, 2);
+        GameManager.RestoreStats(0, 0);
+        var pendingRound = ProjectilePool.Spawn(w.bulletPrefab, pos, Quaternion.identity);
+        w.RestoreCooldown(0);
+        u.playerHealth.RestoreHealth(u.playerHealth.maxHealth, hp);
         u.playerMovement.RestorePosition(pos + Vector3.left * 2, 0);
         save.LoadGame();
+        u.playerHealth.TakeDamage(1);
+        Check(!pendingRound.activeSelf && WorldCycle.Current.Seed == 73 && WorldCycle.Current.Lamp.enabled &&
+            GameManager.Kills == 17 && GameManager.Earned == 245, "load restores weather, lamp and stats and clears rounds");
+        Check(Mathf.Abs(w.RemainingFireDelay - 0.35f) < 0.001f &&
+            Mathf.Abs(u.playerHealth.RemainingProtection - 0.25f) < 0.001f &&
+            u.playerHealth.currentHealth == hp, "quick load preserves player cooldowns");
         Check(UICoinsAmount.Instance.GetCurrentCoins() == coins &&
             Vector3.Distance(pos, w.transform.position) < 0.01f &&
             Mathf.Abs(Mathf.DeltaAngle(45f, w.transform.eulerAngles.y)) < 0.01f, "quick load");
@@ -514,6 +1052,9 @@ public class RunChecks : MonoBehaviour
         Check(CombatPath.Sweep<MonsterHealth>(box,4)==wall.GetComponent<Collider>() && box.transform.position.z<1,"player sweep");
         box.transform.position=start;
         Check(CombatPath.Sweep<PlayerHealth>(box,2)==wall.GetComponent<Collider>(),"enemy sweep");
+        var miss = Instantiate(u.weaponSystem.bulletPrefab, start, Quaternion.identity);
+        miss.SendMessage("OnTriggerEnter", wall.GetComponent<Collider>());
+        Check(!CombatFeedback.Current.ShowingHit, "cover impact has no hit marker");
         wall.SetActive(false);
         Check(!CombatPath.Blocked(start,start+Vector3.forward*4),"clear");
 
@@ -526,6 +1067,26 @@ public class RunChecks : MonoBehaviour
         ai.gunTip = box.transform;
         box.transform.position = start + Vector3.forward*0.25f;
         move.RestorePosition(start+Vector3.forward*1.8f,0);
+        var cameraTransform = Camera.main.transform;
+        Vector3 savedCamera = cameraTransform.position;
+        cameraTransform.position = start - cameraTransform.forward * 22;
+        var overlay = CombatFeedback.Current;
+        overlay.ScanEdges();
+        Check(overlay.WarningCount == 0, "visible enemy needs no edge warning");
+        ai.transform.position = start - Vector3.up - Vector3.forward * 20;
+        overlay.ScanEdges();
+        Check(overlay.WarningCount == 1, "offscreen approach warning");
+        ai.transform.position = start - Vector3.up;
+        cameraTransform.position = savedCamera;
+        ai.enemyType = EnemyType.Ranged;
+        ai.transform.position = start - Vector3.up - Vector3.forward * 7;
+        save.survivalTimer.RestoreTime(165);
+        WorldCycle.Current.Restore(0, 0);
+        Check(!(bool)canAttack.Invoke(ai, null), "fog prevents distant ranged attack");
+        save.survivalTimer.RestoreTime(30);
+        WorldCycle.Current.Restore(73, 1);
+        Check((bool)canAttack.Invoke(ai, null), "ranged sight returns after fog");
+        ai.transform.position = start - Vector3.up;
         foreach (EnemyType type in new[]{EnemyType.Melee, EnemyType.Ranged})
         {
             ai.enemyType = type;
@@ -557,12 +1118,32 @@ public class RunChecks : MonoBehaviour
         Check(health.currentHealth == beforeHit, "movement and pickup contacts cause no damage");
         shot.SendMessage("OnTriggerEnter", bodyHit);
         Check(health.currentHealth == beforeHit - shot.damage, "body contact damages player");
+        var feedback = CombatFeedback.Current;
+        Check(feedback.AttackDirection.y < -.9f, "incoming projectile direction");
+        health.TakeDamage(1, Vector3.right);
+        Check(feedback.AttackDirection.y < -.9f, "protected hit does not change feedback");
         health.RestoreHealth(health.maxHealth, beforeHit);
         move.RestorePosition(start + Vector3.forward * 5, 0);
         box.transform.position = start - Vector3.forward * 2;
         Physics.SyncTransforms();
-        Check(CombatPath.Sweep<MonsterHealth>(box, 4).GetComponentInParent<MonsterHealth>() != null,
-            "monster contact");
+        var contact = CombatPath.Sweep<MonsterHealth>(box, 4);
+        var victim = contact.GetComponentInParent<MonsterHealth>();
+        Check(victim != null, "monster contact");
+        victim.RestoreHealth(50, 20);
+        victim.coinPrefab = null;
+        box.GetComponent<Bullet>().damage = 10;
+        box.SendMessage("OnTriggerEnter", contact);
+        Check(feedback.ShowingHit && !feedback.ShowingKill && victim.currentHealth == 10, "hit marker");
+        var last = Instantiate(u.weaponSystem.bulletPrefab, box.transform.position, Quaternion.identity);
+        last.GetComponent<Bullet>().damage = 10;
+        last.SendMessage("OnTriggerEnter", contact);
+        Check(feedback.ShowingKill && victim.IsDead, "kill marker");
+        Check(GameManager.Kills == 18 && u.gameManager.Summary().Contains("MK22") &&
+            u.gameManager.Summary().Contains("245"), "end screen totals survive scene change");
+        feedback.Hit(false);
+        Check(feedback.ShowingKill, "kill takes priority over other pellets");
+        Canvas.ForceUpdateCanvases();
+        Check(feedback.canvasRenderer.GetMesh().vertexCount > 0, "feedback draws geometry");
         ai.gameObject.SetActive(false);
         box.gameObject.SetActive(false);
         move.enabled = false;
