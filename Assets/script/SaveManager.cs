@@ -44,8 +44,8 @@ public class SaveManager : MonoBehaviour
     void Update()
     {
         if (GameManager.IsGameplayBlocked) return;
-        if (Input.GetKeyDown(KeyCode.F5)) SaveGame();
         if (Input.GetKeyDown(KeyCode.F9)) LoadGame();
+        else if (Input.GetKeyDown(KeyCode.F5)) SaveGame();
     }
 
     bool HasSceneReferences()
@@ -72,6 +72,8 @@ public class SaveManager : MonoBehaviour
             version = SaveVersion,
             playerHealth = player.currentHealth,
             playerMaxHealth = player.maxHealth,
+            remainingProtection = player.RemainingProtection,
+            remainingFireDelay = upgrades.weaponSystem.RemainingFireDelay,
             playerPosition = player.transform.position,
             playerYaw = player.transform.eulerAngles.y,
             survivalTime = survivalTimer.currentSurvivalTime,
@@ -172,7 +174,7 @@ public class SaveManager : MonoBehaviour
             ClearObjects(FindObjectsOfType<CoinPickUp>());
             ClearObjects(FindObjectsOfType<Bullet>());
             ClearObjects(FindObjectsOfType<MonsterBullet>());
-            upgrades.weaponSystem.ResetCooldown();
+            upgrades.weaponSystem.RestoreCooldown(data.remainingFireDelay);
 
             foreach (MonsterData monster in data.monsters)
             {
@@ -194,7 +196,8 @@ public class SaveManager : MonoBehaviour
 
         float yaw = data.version == 0 ? upgrades.playerMovement.transform.eulerAngles.y : data.playerYaw;
         upgrades.playerMovement.RestorePosition(data.playerPosition, yaw);
-        upgrades.playerHealth.RestoreHealth(data.playerMaxHealth, data.playerHealth);
+        upgrades.playerHealth.RestoreHealth(data.playerMaxHealth, data.playerHealth,
+            data.version == 0 ? 0f : data.remainingProtection);
         Notify("Game loaded.");
         Debug.Log("Game loaded.", this);
     }
@@ -210,6 +213,7 @@ public class SaveManager : MonoBehaviour
         if (data.version == 0) return true;
 
         if (data.version != SaveVersion || data.coins < 0 ||
+            !IsNonNegative(data.remainingProtection) || !IsNonNegative(data.remainingFireDelay) ||
             !IsFinite(data.playerYaw) || !IsNonNegative(data.survivalTime) || !IsNonNegative(data.nextWaveDelay) ||
             data.upgradeLevels == null || data.upgradeLevels.Length != 5 ||
             data.monsters == null || data.droppedCoins == null)

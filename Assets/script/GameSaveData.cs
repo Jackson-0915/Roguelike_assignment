@@ -18,6 +18,8 @@ public class GameSaveData
     public int version;
     public float playerHealth;
     public float playerMaxHealth;
+    public float remainingProtection;
+    public float remainingFireDelay;
     public Vector3 playerPosition;
     public float playerYaw;
     public float survivalTime;

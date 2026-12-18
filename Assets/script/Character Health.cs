@@ -19,6 +19,8 @@ public class PlayerHealth : MonoBehaviour
 
     private bool isDead = false;
     private float nextDamageTime;
+    const float ProtectionDuration = 0.6f;
+    public float RemainingProtection => Mathf.Max(0f, nextDamageTime - Time.time);
     private readonly System.Collections.Generic.HashSet<Collider> hitAreas = new System.Collections.Generic.HashSet<Collider>();
 
     public bool CanBeHitByProjectile(Collider area)
@@ -108,7 +110,7 @@ public class PlayerHealth : MonoBehaviour
     {
         if (isDead || amount <= 0f || Time.time < nextDamageTime) return;
         // Overlapping hits from a single wave should leave time to dodge.
-        nextDamageTime = Time.time + 0.6f;
+        nextDamageTime = Time.time + ProtectionDuration;
         currentHealth -= amount;
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
 
@@ -146,9 +148,9 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
-    public void RestoreHealth(float maximum, float current)
+    public void RestoreHealth(float maximum, float current, float protection = 0f)
     {
-        nextDamageTime = 0f;
+        nextDamageTime = Time.time + Mathf.Clamp(protection, 0f, ProtectionDuration);
         maxHealth = maximum;
         currentHealth = Mathf.Clamp(current, 0f, maximum);
         UpdateUI();

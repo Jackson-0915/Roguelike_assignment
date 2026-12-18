@@ -81,9 +81,15 @@ public class WeaponSystem : MonoBehaviour
             Debug.LogWarning($"Missing FirePoint for {weapon.weaponName}.", this);
     }
 
-    public void ResetCooldown()
+    public float RemainingFireDelay => Mathf.Max(0f, nextFireTime - Time.time);
+
+    public void RestoreCooldown(float delay)
     {
-        nextFireTime = Time.time;
+        // An upgrade can shorten the interval while the previous shot is cooling down.
+        float longestInterval = fireRate;
+        foreach (var weapon in weaponLibrary)
+            longestInterval = Mathf.Max(longestInterval, weapon.baseFireRate);
+        nextFireTime = Time.time + Mathf.Clamp(delay, 0f, longestInterval);
     }
 
     void Shoot()
